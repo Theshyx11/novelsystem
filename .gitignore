@@ -1,0 +1,49 @@
+# 压缩文件
+*.zip
+*.rar
+*.7z
+
+# Office 文档（示例文件）
+*.docx
+*.doc
+*.xlsx
+
+# 工作区中的用户数据（保留目录结构，但排除实际内容）
+workspace/reference_works/*.txt
+workspace/dna_analysis/*.md
+workspace/master_prompt/*.md
+workspace/drafts/*.md
+workspace/novel/*.md
+workspace/feedback/*.md
+workspace/archive/
+
+# 但保留模板文件
+!workspace/feedback/feedback_template.md
+!workspace/golden_rules.md
+
+# 项目配置（可能包含个人信息）
+workspace/project_config.json
+
+# Claude Code 本地设置
+.claude/settings.local.json
+
+# 系统文件
+.DS_Store
+Thumbs.db
+nul
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+
+# 日志文件
+*.log
+
+# 临时文件
+*.tmp
+*.temp
