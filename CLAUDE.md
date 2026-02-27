@@ -5,7 +5,7 @@
 本项目旨在构建一个**模块化、可迭代、可追溯**的网文创作AI辅助系统。通过人机协作，以文件夹作为"外部记忆"和"生产车间"，将网文创作流程拆解为一系列可独立调用和优化的Agent模块。
 
 核心特点：
-- **18维度哲学分析**：基于维特根斯坦、福柯、德勒兹等哲学家理论，从神经奖励、叙事结构、权力关系等18个维度深度解析爆款内容
+- **19维度哲学分析**：基于维特根斯坦、福柯、德勒兹等哲学家理论，从神经奖励、叙事结构、权力关系、本能激活等19个维度深度解析爆款内容
 - **智能维度选择**：通过维特根斯坦分析师识别作品的"语言游戏"类型，动态选择最相关的分析维度
 - **逆向工程提示词**：将分析结果转化为可执行的创作指令
 - **闭环迭代机制**：通过人类反馈+AI对比，精准定位问题并迭代优化
@@ -17,11 +17,14 @@
 webnovel_agent_system/
 ├── CLAUDE.md                          # 项目说明书（本文件）
 ├── .claude/                           # Claude Code 配置目录
-│   └── agents/                        # Agent 配置文件（运行时调用）
+│   ├── agents/                        # Agent 配置文件（运行时调用）
+│   └── skills/                        # Skill 配置文件
+│       └── session-summary/           # 对话总结技能
 │       │
 │       │   # === 元分析层 ===
 │       ├── wittgenstein-analyzer.md   # 维特根斯坦分析师（语言游戏识别）
 │       ├── dimension-selector.md      # 维度选择器（智能路由）
+│       ├── dimension-analysis-team.md # 维度分析团队（一键编排）
 │       │
 │       │   # === Tier 1 通用维度（5个，总是调用） ===
 │       ├── neural-dimension.md        # 神经维度（多巴胺奖励）
@@ -40,6 +43,9 @@ webnovel_agent_system/
 │       ├── archetype-dimension.md     # 原型维度（荣格）
 │       ├── ritual-dimension.md        # 仪式维度（特纳）
 │       │
+│       │   # === Tier 2.5 本能维度（1个，跨游戏通用） ===
+│       ├── instinct-dimension.md      # 本能维度（进化心理学+维特根斯坦）
+│       │
 │       │   # === Tier 3 情境维度（5个，深度模式或手动指定） ===
 │       ├── space-dimension.md         # 空间维度（列斐伏尔）
 │       ├── time-dimension.md          # 时间维度（柏格森/海德格尔）
@@ -55,7 +61,11 @@ webnovel_agent_system/
 │       │   # === 迭代层 ===
 │       ├── comparison-agent.md        # 对比分析师
 │       ├── attribution-agent.md       # 定责分析师
-│       └── iteration-agent.md         # 迭代优化师
+│       ├── iteration-agent.md         # 迭代优化师
+│       │
+│       │   # === 诊断层（平台数据驱动） ===
+│       ├── platform-triage.md         # 数据分诊师（漏斗数据→症状定位）
+│       └── content-diagnostician.md   # 专科诊断师（内容对比→病因追溯）
 │
 ├── subagents/                         # 子智能体库（版本管理）
 │   │
@@ -68,7 +78,7 @@ webnovel_agent_system/
 │   │       ├── v1.md
 │   │       └── changelog.md
 │   │
-│   │   # === 维度分析层（18个Agent） ===
+│   │   # === 维度分析层（19个Agent） ===
 │   ├── dimension_analysis_layer/
 │   │   │   # Tier 1 通用维度（5个）
 │   │   ├── neural_dimension_analyzer/     # 神经维度
@@ -85,6 +95,8 @@ webnovel_agent_system/
 │   │   ├── desire_dimension_analyzer/     # 欲望维度
 │   │   ├── archetype_dimension_analyzer/  # 原型维度
 │   │   ├── ritual_dimension_analyzer/     # 仪式维度
+│   │   │   # Tier 2.5 本能维度（1个）
+│   │   ├── instinct_dimension_analyzer/   # 本能维度
 │   │   │   # Tier 3 情境维度（5个）
 │   │   ├── space_dimension_analyzer/      # 空间维度
 │   │   ├── time_dimension_analyzer/       # 时间维度
@@ -104,6 +116,19 @@ webnovel_agent_system/
 │       ├── attribution_agent/         # 定责分析师
 │       └── iteration_agent/           # 迭代优化师
 │
+│   │   # === 诊断层（2个Agent，平台数据驱动） ===
+│   ├── diagnosis_layer/
+│   │   ├── platform_triage/           # 数据分诊师
+│   │   │   ├── v1.md
+│   │   │   └── changelog.md
+│   │   └── content_diagnostician/     # 专科诊断师
+│   │       ├── v1.md
+│   │       └── changelog.md
+│
+│   │   # === 灵感层（1个Agent） ===
+│   └── inspiration_layer/
+│       └── inspiration_analyzer/      # 灵感分析师
+│
 ├── mcp/                               # MCP服务器配置
 ├── plugin/                            # 插件库
 ├── skill/                             # 技能库
@@ -112,7 +137,7 @@ webnovel_agent_system/
     ├── project_config.json            # 项目配置
     ├── reference_works/               # 对标作品存放目录
     │
-    ├── dimension_analysis/            # 维度分析报告（18维度）
+    ├── dimension_analysis/            # 维度分析报告（19维度）
     │   └── {work_id}/
     │       ├── wittgenstein_analysis_v{n}_{date}.md  # 语言游戏识别
     │       ├── dimension_selection_v{n}_{date}.md    # 维度选择结果
@@ -129,6 +154,7 @@ webnovel_agent_system/
     │       ├── desire_dimension_v{n}_{date}.md
     │       ├── archetype_dimension_v{n}_{date}.md
     │       ├── ritual_dimension_v{n}_{date}.md
+    │       ├── instinct_dimension_v{n}_{date}.md   # Tier 2.5（本能维度）
     │       ├── space_dimension_v{n}_{date}.md        # Tier 3（深度模式）
     │       ├── time_dimension_v{n}_{date}.md
     │       ├── body_dimension_v{n}_{date}.md
@@ -136,10 +162,29 @@ webnovel_agent_system/
     │       └── myth_dimension_v{n}_{date}.md
     │
     ├── master_prompt/                 # 主生成提示词
+    │   └── {work_id}/                # 按作品分子文件夹
+    │       └── {work_id}_master_prompt_v{n}.md
     ├── drafts/                        # 章节草稿
+    │   └── {work_id}/                # 按作品分子文件夹
+    │       └── {work_id}_draft_v{n}.md
     ├── novel/                         # 完整短篇小说（16000字）
+    │   └── {work_id}/
     ├── feedback/                      # 反馈文件
+    │   └── {work_id}/                # 按作品分子文件夹
+    │       ├── {work_id}_draft_v{n}_feedback.md  # 人类反馈+AI对比报告（合并在同一文件）
+    │       └── {work_id}_v{n}_attribution_report.md
     ├── archive/                       # 归档（按小说类型）
+    ├── inspiration/                   # 灵感素材库
+    │   ├── INDEX.md                  # 素材索引（按技法/标签聚合）
+    │   ├── ENTRY_TEMPLATE.md         # 素材条目模板
+    │   ├── TECHNIQUE_TEMPLATE.md     # 技法卡片模板
+    │   ├── entries/                   # 素材条目
+    │   │   └── INS{xxx}_{短名}.md   # 原文+分析+技法提炼
+    │   └── techniques/               # 技法卡片（跨素材提炼）
+    │       └── {技法名}.md           # 技法说明+关联素材+使用建议
+    ├── conversations/                # 对话记录（跨会话上下文）
+    │   ├── INDEX.md                  # 对话索引
+    │   └── {类别}/                   # 按主题分类
     └── golden_rules.md                # 黄金创作规则
 ```
 
@@ -148,17 +193,19 @@ webnovel_agent_system/
 | 概念 | 定义 | 存放位置 | 版本管理 |
 |:---|:---|:---|:---|
 | **Subagent** | 专家角色，定义"我是谁" | `subagents/{layer}/{name}/v{n}.md` | 独立版本管理 |
-| **维度报告** | 对标作品的18维度哲学分析结果 | `workspace/dimension_analysis/` | 关联Subagent版本 |
+| **维度报告** | 对标作品的19维度哲学分析结果 | `workspace/dimension_analysis/` | 关联Subagent版本 |
 | **语言游戏** | 维特根斯坦分析师识别的作品类型（如"打脸游戏"、"逆袭游戏"） | 维度报告内 | - |
 | **主提示词** | 整合维度报告后的创作指令 | `workspace/master_prompt/` | 独立版本管理 |
 | **草稿** | 生成的导语+章节内容 | `workspace/drafts/` | 关联主提示词版本 |
 | **完整短篇** | 基于草稿扩展的16000字小说 | `workspace/novel/` | 关联草稿版本 |
 | **反馈** | 人类审阅+AI对比的反馈 | `workspace/feedback/` | 按章节组织 |
 | **黄金规则** | 从反馈中提炼的永久性规则 | `workspace/golden_rules.md` | 持续积累 |
+| **灵感素材** | 从优秀文案/开头/慢剧中收集的原始内容+技法分析 | `workspace/inspiration/entries/` | 按编号管理 |
+| **技法卡片** | 从多个素材中提炼的通用创作技法（含适用条件和生成指令） | `workspace/inspiration/techniques/` | 持续积累 |
 
 ## 4. Agent 团队架构
 
-本系统采用**18维度哲学分析架构**，通过维特根斯坦分析师智能选择分析维度。
+本系统采用**19维度哲学分析架构**，通过维特根斯坦分析师智能选择分析维度。
 
 ---
 
@@ -173,9 +220,9 @@ webnovel_agent_system/
 
 ---
 
-### 4.2 维度分析层（18个Agent）
+### 4.2 维度分析层（19个Agent）
 
-> 基于哲学理论的深度分析系统，分为三个层级（Tier）。
+> 基于哲学理论的深度分析系统，分为四个层级（Tier）。
 
 #### Tier 1：通用维度（5个，总是调用）
 
@@ -200,6 +247,12 @@ webnovel_agent_system/
 | **原型维度分析师** | 荣格 | 分析集体无意识、原型共鸣 | 英雄/冒险/成长 |
 | **仪式维度分析师** | 特纳 | 分析阈限状态、社会剧 | 仪式/庆典/转化 |
 
+#### Tier 2.5：本能维度（1个，跨游戏通用）
+
+| Agent | 哲学基础 | 职责 | 适用场景 |
+|:---|:---|:---|:---|
+| **本能维度分析师** | 进化心理学+维特根斯坦 | 分析语言"逻辑形式"如何激活深层本能反应 | 所有涉及本能驱动的作品 |
+
 #### Tier 3：情境维度（5个，深度模式或手动指定）
 
 | Agent | 哲学基础 | 职责 | 适用场景 |
@@ -216,7 +269,7 @@ webnovel_agent_system/
 
 | Agent | 职责 | 输入 | 输出 |
 |:---|:---|:---|:---|
-| **元整合器** | 整合多维度报告，解决冲突，生成融合指令 | 5-18份维度报告 | 主生成提示词 |
+| **元整合器** | 整合多维度报告，解决冲突，生成融合指令 | 5-19份维度报告 | 主生成提示词 |
 | **章节生成师** | 根据主提示词生成内容 | 主提示词+章节要求 | 导语+前三章 |
 | **完整小说生成师** | 基于初稿扩展为完整短篇 | 初稿+主提示词 | 16000字完整短篇 |
 
@@ -230,7 +283,36 @@ webnovel_agent_system/
 | **定责分析师** | 定位问题出在哪个Agent | 人类反馈+AI反馈 | 定责报告+迭代建议 |
 | **迭代优化师** | 优化指定Agent的系统提示词 | 定责报告+原Agent提示词 | 新版Agent提示词 |
 
-### 4.5 Agent 调用命令对照表
+---
+
+### 4.5 诊断层（2个Agent，平台数据驱动）
+
+> 基于平台真实数据（漏斗、点击率、留存等）驱动的迭代入口。与迭代层共享后半段管线（attribution-agent → iteration-agent）。
+
+| Agent | 职责 | 输入 | 输出 |
+|:---|:---|:---|:---|
+| **数据分诊师** | 解读漏斗数据，定位读者流失区间，生成分诊指令 | 平台数据 + 作品基本信息 | 分诊报告（症状清单+问题区间+分诊指令） |
+| **专科诊断师** | 对比问题区间与对标作品同位置，找出病因并追溯到维度Agent | 分诊指令 + 作品 + 对标作品 | 诊断报告（病因+责任追溯+迭代建议） |
+
+**诊断流程**：
+```
+平台数据 → 数据分诊师（定位症状区间）
+         → 专科诊断师（对比内容，分析病因，追溯到维度Agent）
+         → attribution-agent（定责，复用现有管线）
+         → iteration-agent（迭代维度Agent提示词）
+```
+
+**专科诊断师的四个诊断模式**：
+| 模式 | 对应漏斗层 | 关注区域 | 核心问题 |
+|:---|:---|:---|:---|
+| 点击科 | 展示→点击 | 标题/封面/简介/第一句 | 为什么看到了但不点？ |
+| 留存科 | 点击→15秒→30秒 | 前200字 | 为什么点进来很快离开？ |
+| 沉浸科 | 30秒→60秒 | 200-400字 | 为什么没能沉浸进去？ |
+| 追读科 | 60秒→触底+书架 | 400字-结尾+整体 | 为什么中后段放弃/不加书架？ |
+
+---
+
+### 4.6 Agent 调用命令对照表
 
 以下是 Subagent 与 Claude Code 命令的映射关系：
 
@@ -240,6 +322,13 @@ webnovel_agent_system/
 |:---|:---|:---|
 | `meta_analysis_layer/wittgenstein_analyzer` | `/wittgenstein-analyzer` | `.claude/agents/wittgenstein-analyzer.md` |
 | `meta_analysis_layer/dimension_selector` | `/dimension-selector` | `.claude/agents/dimension-selector.md` |
+
+#### 团队编排层（新增）
+
+| 团队Agent | 调用命令 | 配置文件 | 说明 |
+|:---|:---|:---|:---|
+| 维度分析团队 | `Task(subagent_type="dimension-analysis-team")` | `.claude/agents/dimension-analysis-team.md` | 一键完成维特根斯坦→维度选择→全维度分析 |
+| 诊断团队 | `Task(subagent_type="diagnosis-team")` | `.claude/agents/_diagnosis-team.md.bak` | ⚠️ 已禁用（腾出agent槽位），改用分步调用 comparison-agent + attribution-agent |
 
 #### 维度分析层 - Tier 1 通用维度
 
@@ -263,6 +352,12 @@ webnovel_agent_system/
 | `dimension_analysis_layer/desire_dimension_analyzer` | `/desire-dimension` | `.claude/agents/desire-dimension.md` |
 | `dimension_analysis_layer/archetype_dimension_analyzer` | `/archetype-dimension` | `.claude/agents/archetype-dimension.md` |
 | `dimension_analysis_layer/ritual_dimension_analyzer` | `/ritual-dimension` | `.claude/agents/ritual-dimension.md` |
+
+#### 维度分析层 - Tier 2.5 本能维度
+
+| Subagent 目录 | 调用命令 | Agent 配置文件 |
+|:---|:---|:---|
+| `dimension_analysis_layer/instinct_dimension_analyzer` | `/instinct-dimension` | `.claude/agents/instinct-dimension.md` |
 
 #### 维度分析层 - Tier 3 情境维度
 
@@ -289,6 +384,19 @@ webnovel_agent_system/
 | `iteration_layer/comparison_agent` | `/comparison-agent` | `.claude/agents/comparison-agent.md` |
 | `iteration_layer/attribution_agent` | `/attribution-agent` | `.claude/agents/attribution-agent.md` |
 | `iteration_layer/iteration_agent` | `/iteration-agent` | `.claude/agents/iteration-agent.md` |
+
+#### 诊断层（平台数据驱动）
+
+| Subagent 目录 | 调用命令 | Agent 配置文件 |
+|:---|:---|:---|
+| `diagnosis_layer/platform_triage` | `Task(subagent_type="platform-triage")` | `.claude/agents/platform-triage.md` |
+| `diagnosis_layer/content_diagnostician` | `Task(subagent_type="content-diagnostician")` | `.claude/agents/content-diagnostician.md` |
+
+#### 灵感层
+
+| Subagent 目录 | 调用命令 | Agent 配置文件 |
+|:---|:---|:---|
+| `inspiration_layer/inspiration_analyzer` | `Task(subagent_type="inspiration-analyzer")` | `.claude/agents/inspiration-analyzer.md` |
 
 > **注意**：`subagents/` 目录存放版本化的系统提示词（用于版本追溯），`.claude/agents/` 存放运行时配置（用于实际调用）。迭代时需同步更新两处。
 
@@ -340,11 +448,23 @@ webnovel_agent_system/
 
 1. 询问用户：
    - 要分析哪个对标作品（work_id）
-   - 选择分析模式：`[1] 标准模式`（12维度） / `[2] 深度模式`（18维度）
+   - 选择分析模式：`[1] 标准模式`（13维度） / `[2] 深度模式`（19维度）
 
 2. 创建子目录 `workspace/dimension_analysis/{work_id}/`（如不存在，用 Bash mkdir）
 
-3. **使用 Task 调用分析 subagent**：
+3. **推荐方式：使用团队编排Agent（一键完成）**
+
+   ```
+   Task(
+     subagent_type="dimension-analysis-team",
+     description="维度分析{work_id}",
+     prompt="对 {work_id} 执行{标准/深度}模式维度分析"
+   )
+   ```
+
+   团队Agent内部自动完成：维特根斯坦分析 → 维度选择 → 并行维度分析 → 生成摘要
+
+   **备选方式：手动逐步调用（需要更细粒度控制时）**
 
    **步骤A**：先调用元分析层
    ```
@@ -383,16 +503,52 @@ webnovel_agent_system/
 
 **操作步骤**：
 1. 询问用户要整合哪个对标作品（work_id）
-2. 使用 Task 工具调用元整合器：
+2. 确定新版本号（查找 workspace/master_prompt/{work_id}/ 下最新版本+1）
+3. **分段输出模式（v11.2）**：由于主提示词过长（约1200行），采用分3次调用的方式：
+
+   **第一次调用：生成 Part 1（元数据+创作原则+约束规则）**
    ```
    Task(
-     subagent_type="meta-integrator",
-     description="整合{work_id}维度报告",
-     prompt="整合 {work_id} 的维度分析报告，生成主提示词，保存到 workspace/master_prompt/"
+     subagent_type="general-purpose",
+     description="整合{work_id}主提示词Part1",
+     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
+            整合 {work_id} 的维度分析报告（在 workspace/dimension_analysis/{work_id}/ 目录下），
+            生成主提示词 Part 1（元数据+创作原则声明+禁止必须行为+场景载体约束）。
+            使用 Write 工具新建文件 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md
+            Part 1 末尾添加注释：<!-- Part 1 结束，Part 2 将追加在此处 -->"
    )
    ```
-   > subagent 负责：读取报告、检测冲突、整合参数、保存文件、记录元数据
-3. 报告整合完成，提示用户执行「生成初稿」
+
+   **第二次调用：生成 Part 2（整合参数+冲突解决+规则检查）**
+   ```
+   Task(
+     subagent_type="general-purpose",
+     description="整合{work_id}主提示词Part2",
+     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
+            继续整合 {work_id} 的维度分析报告，生成主提示词 Part 2（整合参数摘要+冲突解决记录+规则传达检查）。
+            先读取 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md 确认 Part 1 已存在，
+            然后使用 Edit 工具将 Part 2 内容追加到文件末尾（替换 Part 1 末尾的注释）。
+            Part 2 末尾添加注释：<!-- Part 2 结束，Part 3 将追加在此处 -->"
+   )
+   ```
+
+   **第三次调用：生成 Part 3（结构蓝图层）**
+   ```
+   Task(
+     subagent_type="general-purpose",
+     description="整合{work_id}主提示词Part3",
+     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
+            继续整合 {work_id} 的维度分析报告，生成主提示词 Part 3（结构蓝图层：导语+章节+高潮+结尾蓝图）。
+            先读取 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md 确认 Part 1+2 已存在，
+            然后使用 Edit 工具将 Part 3 内容追加到文件末尾（替换 Part 2 末尾的注释）。
+            蓝图必须使用6字段三层结构格式（叙事引擎/剧情模式/情感曲线/对标实现/创新约束/关联规则）。"
+   )
+   ```
+
+4. 等待3个Part全部完成，验证文件完整性
+5. 报告整合完成，提示用户执行「生成初稿」
+
+> **注意**：3个Part必须按顺序执行，每个Part完成后再调用下一个。如果某个Part失败，可以单独重试该Part。
 
 ---
 
@@ -431,33 +587,41 @@ webnovel_agent_system/
    Task(
      subagent_type="comparison-agent",
      description="对比分析{work_id}",
-     prompt="对比 {work_id} 的草稿与对标作品，生成AI反馈报告，保存到 workspace/feedback/"
+     prompt="对比 {work_id} 的草稿与对标作品，生成AI对比报告，追加到 workspace/feedback/{work_id}/{work_id}_draft_v{n}_feedback.md 的末尾（在人类反馈之后添加'AI对比分析报告'章节）"
    )
    ```
-   > subagent 负责：读取草稿、读取对标作品、对比分析、保存反馈
+   > subagent 负责：读取草稿、读取对标作品、对比分析、将报告追加到反馈文件末尾（不覆盖人类反馈）
 3. 报告完成，提示用户填写人类反馈后执行「开始迭代」
 
 ---
 
 ### Skill 6：开始迭代
 
-**触发词**：`开始迭代`
+**触发词**：`开始迭代` / `我要迭代` / `迭代` / `执行迭代`
 
 **前置条件**：`workspace/feedback/` 下有人类反馈和AI反馈
 
 **操作步骤**：
 
-**第一阶段：定责分析**
+**第一阶段：诊断分析**
 1. 询问用户要迭代哪个草稿（work_id）
-2. 使用 Task 工具调用定责分析师：
+2. **推荐方式：使用诊断团队（一键完成对比+定责）**
    ```
    Task(
-     subagent_type="attribution-agent",
-     description="定责分析{work_id}",
-     prompt="分析 {work_id} 的反馈，定位问题根源，输出定责报告"
+     subagent_type="diagnosis-team",
+     description="诊断{work_id}",
+     prompt="对 {work_id} 草稿 v{n} 执行完整诊断（对比+定责）"
    )
    ```
-3. 向用户展示定责报告摘要，询问是否确认执行迭代
+   诊断团队内部自动完成：对比分析 → 定责分析 → 生成诊断摘要
+
+   **备选方式：手动逐步调用**
+   ```
+   Task(subagent_type="comparison-agent", description="对比分析{work_id}", prompt="...")
+   # 等待完成后
+   Task(subagent_type="attribution-agent", description="定责分析{work_id}", prompt="...")
+   ```
+3. 向用户展示诊断摘要，询问是否确认执行迭代
 
 **第二阶段：执行迭代**（需用户确认）
 4. 使用 Task 工具调用迭代优化师：
@@ -558,6 +722,110 @@ webnovel_agent_system/
 
 ---
 
+### Skill 11：保存对话摘要
+
+**触发词**：`保存对话` 或 `/session-summary`
+
+**操作步骤**：
+1. 分析当前对话内容，识别主题、类别、涉及的work_id和Agent版本变更
+2. 使用 AskUserQuestion 确认保存路径和主题名称
+3. 生成结构化摘要，保存到 `workspace/conversations/{类别}/{日期}-{主题}.md`
+4. 更新 `workspace/conversations/INDEX.md` 索引
+5. 如果对话中产生了新的黄金规则，提醒用户更新 `golden_rules.md`
+
+**类别**：dimension-analysis / generation / iteration / architecture / creative-rules / project-mgmt
+
+**详细流程**：见 `.claude/skills/session-summary/SKILL.md`
+
+---
+
+### Skill 12：收录灵感
+
+**触发词**：`收录灵感`
+
+**操作步骤**：
+1. 用户提供素材内容（粘贴文案/开头/对话片段）
+2. 询问用户：
+   - 来源（平台/作者/链接）
+   - 你觉得好在哪（直觉感受）
+   - 题材分类（情感/都市/悬疑/玄幻/其他）
+3. 生成素材编号（INS001, INS002...，自增）
+4. 创建素材条目文件 `workspace/inspiration/entries/INS{xxx}_{短名}.md`，填入原文和用户备注
+5. 使用 Task 工具调用灵感分析师：
+   ```
+   Task(
+     subagent_type="inspiration-analyzer",
+     description="分析灵感素材INS{xxx}",
+     prompt="分析素材 workspace/inspiration/entries/INS{xxx}_{短名}.md，提取技法并更新INDEX.md"
+   )
+   ```
+   > 如果 inspiration-analyzer 不可用（agent槽位不足），使用 general-purpose 替代
+6. 检查是否需要创建新的技法卡片（当某技法出现≥2次时）
+7. 更新 `workspace/inspiration/INDEX.md`
+8. 报告完成，展示提取的技法摘要
+
+---
+
+### Skill 13：平台数据迭代
+
+**触发词**：`平台数据迭代`
+
+**前置条件**：作品已发布到平台，有可用的数据
+
+**操作步骤**：
+
+1. 询问用户：
+   - 要诊断哪个作品（work_id）
+   - 平台名称（如"番茄小说"）
+   - 数据统计周期
+   - 核心指标：总展现量、总阅读量、点击率、评论数、点赞数、书架量
+   - 漏斗数据：展示人数 → 阅读人数 → 15秒阅读人数 → 30秒阅读人数 → 60秒阅读人数 → 触底人数
+   - 其他数据（如有）
+
+2. 使用 Task 工具调用数据分诊师：
+   ```
+   Task(
+     subagent_type="platform-triage",
+     description="分诊{work_id}平台数据",
+     prompt="对 {work_id} 的平台数据进行分诊分析。平台：{平台名}，数据周期：{周期}。核心指标：{指标数据}。漏斗数据：{漏斗数据}。作品文件：{作品路径}，对标作品：{对标路径}。请生成分诊报告，保存到 workspace/feedback/{work_id}/"
+   )
+   ```
+   > 如果 platform-triage 不可用，使用 general-purpose 替代，prompt 中指定读取 `subagents/diagnosis_layer/platform_triage/v1.md`
+
+3. 等待分诊完成，向用户展示分诊摘要（主要流失点+分诊指令数量）
+
+4. 使用 Task 工具调用专科诊断师（按分诊指令逐条或并行调用）：
+   ```
+   Task(
+     subagent_type="content-diagnostician",
+     description="诊断{work_id}{科室名}",
+     prompt="根据分诊报告 workspace/feedback/{work_id}/{work_id}_platform_triage_v{n}.md 中的分诊指令{N}，对 {work_id} 进行{科室名}诊断。作品文件：{作品路径}，对标作品：{对标路径}。请生成诊断报告，保存到 workspace/feedback/{work_id}/"
+   )
+   ```
+   > 如果 content-diagnostician 不可用，使用 general-purpose 替代，prompt 中指定读取 `subagents/diagnosis_layer/content_diagnostician/v1.md`
+
+5. 等待诊断完成，向用户展示诊断摘要（病因+责任Agent+迭代建议）
+
+6. 询问用户是否确认执行迭代。如果确认：
+   - 将诊断报告作为"反馈"输入，调用现有的 attribution-agent 做定责（如果诊断报告已包含充分的责任追溯，可跳过此步）
+   - 调用 iteration-agent 迭代对应的维度Agent提示词
+
+7. 根据迭代层级自动触发后续流程：
+
+   **⚠️ 重要：重新生成必须走两步，禁止直接调用 novel-generator**
+
+   ```
+   重新分析（维度Agent）
+     → 重新整合（meta-integrator → 新版主提示词）
+     → 【第一步】chapter-generator → 全新 draft（新故事概念，新人物/场景/冲突）
+     → 【暂停】提示用户阅读 draft，等待用户确认故事设定和方向
+     → 【第二步】用户确认后，novel-generator → 完整短篇（基于新 draft 扩展）
+   ```
+
+   **原因**：novel-generator 的职责是扩展已有 draft，不是发明新故事。如果跳过 chapter-generator 直接调用 novel-generator，它会沿用旧 draft 的故事骨架，导致新版本与已发布版本高度雷同（平台判抄袭风险）。
+
+---
+
 ## 6. 迭代层级说明
 
 | 迭代层级 | 问题特征 | 影响范围 | 操作 |
@@ -604,7 +872,7 @@ webnovel_agent_system/
         │     └───────────────┘                     │
         │                     │                     │
         └─────────────────────┼─────────────────────┘
-                              │ 5-18份维度报告
+                              │ 5-19份维度报告
                               ▼
                     ┌───────────────────┐
                     │    元整合器       │ ← 冲突解决 + 加权整合
@@ -688,7 +956,9 @@ webnovel_agent_system/
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
 | 对比分析 | `comparison-agent` | 直接对比草稿和原作 |
 | 定责分析 | `attribution-agent` | 直接分析问题归因 |
-| 迭代优化 | `iteration-agent` | 直接修改Agent提示词 |
+| 迭代优化 | `iteration-agent` | ���接修改Agent提示词 |
+| 平台数据分诊 | `platform-triage` | 直接在主会话分析漏斗数据 |
+| 内容诊断 | `content-diagnostician` | 直接在主会话对比内容找病因 |
 
 **正确示例**：
 ```
@@ -711,6 +981,33 @@ Write("workspace/drafts/xxx.md", "很长的内容...")
 - 读取小型配置文件（如 project_config.json）可以在主会话进行
 - 创建反馈模板等简短文件可以在主会话进行
 - 用户明确要求在主会话执行时
+
+---
+
+### Agent 不可用时的 Fallback 机制
+
+**背景**：`.claude/agents/` 目录的 agent 数量受系统提示词容量限制（当前上限约24个自定义 agent）。超出上限的 agent 不会被加载，调用时会报 "Agent type not found" 错误。
+
+**Fallback 规则**：当目标 agent 不可用时，使用 `general-purpose` 替代，并在 prompt 中指定读取对应的 subagent 提示词文件：
+
+```
+Task(
+  subagent_type="general-purpose",
+  description="生成初稿（fallback）",
+  prompt="你的角色定义在 subagents/generation_layer/chapter_generator/v9.md，请先读取该文件作为你的系统提示词，然后执行以下任务：根据 {work_id} 的最新主提示词生成导语+前三章，保存到 workspace/drafts/"
+)
+```
+
+**当前已知不可用的 agent**（超出24个上限被挤掉的）：
+- `power-dimension` → fallback 读取 `subagents/dimension_analysis_layer/power_dimension_analyzer/` 最新版本
+- `meta-integrator` → fallback 读取 `subagents/generation_layer/meta_integrator/` 最新版本
+- `chapter-generator` → fallback 读取 `subagents/generation_layer/chapter_generator/` 最新版本
+- `iteration-agent` → fallback 读取 `subagents/iteration_layer/iteration_agent/` 最新版本
+- `inspiration-analyzer` → fallback 读取 `subagents/inspiration_layer/inspiration_analyzer/` 最新版本
+- `platform-triage` → fallback 读取 `subagents/diagnosis_layer/platform_triage/` 最新版本
+- `content-diagnostician` → fallback 读取 `subagents/diagnosis_layer/content_diagnostician/` 最新版本
+
+**注意**：每次新会话开始时，被挤掉的 agent 可能不同。如果调用某个 agent 报错，按此 fallback 机制处理即可。
 
 ---
 
@@ -739,21 +1036,105 @@ Write("workspace/drafts/xxx.md", "很长的内容...")
   - "yanqing" → 言情作品
 
 ### 9.2 文件组织策略
-采用**混合方案**：
-- **维度分析层**：按 work_id 子目录分隔
+采用**统一子目录方案**：所有工作区目录下均按 work_id 建立子文件夹
   ```
-  workspace/dimension_analysis/
-  ├── zdxs/          # 遮天的维度分析报告
-  └── dushi01/       # 都市作品1的维度分析报告
-  ```
-- **其他层**：文件名带 work_id 前缀
-  ```
-  workspace/master_prompt/
-  ├── zdxs_master_prompt_v1.md
-  └── dushi01_master_prompt_v1.md
+  workspace/
+  ├── dimension_analysis/{work_id}/          # 维度分析报告
+  │   ├── *.md                               # 最新版报告
+  │   └── archive/                           # 旧版本归档
+  ├── master_prompt/{work_id}/               # 主生成提示词
+  ├── drafts/{work_id}/                      # 章节草稿
+  ├── novel/{work_id}/                       # 完整短篇
+  └── feedback/{work_id}/                    # 反馈/对比/定责报告
   ```
 
 ### 9.3 作品新增流程
 1. 触发 `初始化项目`，提供新的对标作品信息
 2. 系统自动更新 `project_config.json`，添加新作品到 `reference_works` 数组
 3. 后续可独立分析新作品
+
+## 10. 维护守则
+
+### 10.1 架构同步
+
+**当项目结构发生变更时，必须同步更新本文件中的对应章节。**
+
+| 变更类型 | 影响的 CLAUDE.md 章节 |
+|:---|:---|
+| `.claude/agents/` 新增或删除 Agent | §2 文件夹结构、§4.5 Agent调用命令对照表 |
+| `.claude/skills/` 新增或删除 Skill | §2 文件夹结构、§5 Skills |
+| `subagents/` 新增分析层或 Agent | §2 文件夹结构、§4 Agent团队架构 |
+| `workspace/` 目录结构变更 | §2 文件夹结构、§9.2 文件组织策略 |
+| Agent 团队编排变更（如新增/移除团队Agent） | §4.5 团队编排层 |
+
+**操作规范**：
+- 新增文件/目录时，在架构树中添加对应条目并简要注释用途
+- 删除文件/目录时，从架构树中移除对应条目
+- 确保本文件始终是项目的准确地图
+
+### 10.2 对话保存
+
+重要对话结束时，使用 `/session-summary` 保存摘要到 `workspace/conversations/`。
+
+### 10.3 安全删除规则
+
+**重要：版本文件永不直接删除。**
+
+- `subagents/` 下的所有版本文件（v1.md, v2.md...）禁止删除，保证可追溯性
+- `workspace/` 下的维度报告、主提示词、草稿、反馈等产出物禁止删除
+- 如需清理不再使用的 Agent 配置（如 `.claude/agents/` 中的文件），采用重命名方式（加 `_` 前缀或 `.bak` 后缀），而非直接删除
+- 清理前必须告知用户并获得确认
+
+## 11. 工作模式
+
+### 11.1 进度更新模式（`/进度`）
+
+**触发方式**：用户在任务指令前加 `/进度`，如 `/进度 整理所有文件`
+
+**核心原则**：详细 + 高频 = 让用户随时知道我在做什么
+
+#### 行为规则
+
+1. **任务拆分**：将任务拆分成尽可能小的步骤，每个步骤都输出进度
+2. **详细信息**：每次更新都包含：进度百分比、当前操作、具体细节、中间结果
+3. **高频更新**：批量操作时每处理一小批就更新一次，多步骤任务每完成一个子步骤就更新
+4. **技术细节**：显示具体文件名、路径、操作类型、数据量，遇到问题时立即说明
+
+#### 适用场景
+
+- 批量处理文件
+- 大量数据分析
+- 多步骤复杂任务
+- 任何需要较长时间的操作
+
+#### 输出格式示例
+
+```
+用户：/进度 整理所有文件
+
+AI：开始整理文件...
+
+进度：5% - 正在扫描根目录
+- 找到 3 个子文件夹
+
+进度：10% - 正在扫描第一个文件夹
+- 找到 12 个文件
+- 发现 3 个需要移动的文件
+
+进度：15% - 正在处理文件 1/12
+- 文件：「example.md」
+- 操作：移动到目标文件夹
+- 状态：完成
+
+...（持续更新）
+
+进度：100% - 完成！
+- 共处理 20 个文件
+```
+
+#### 技术限制说明
+
+Claude Code 的输出是"一次完整回复"，不是真正的"实时流式输出"。在此模式下：
+- 通过多个段落模拟"高频更新"的效果
+- 每个段落代表一个阶段的详细进度
+- 工具调用之间的文本输出作为进度节点
