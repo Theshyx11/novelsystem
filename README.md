@@ -188,7 +188,7 @@ novelsystem/
 - [Claude Code CLI](https://github.com/anthropics/claude-code)
 - Git
 
-### 使用流程
+### 30 秒上手流程
 
 ```bash
 # 1. 克隆仓库
@@ -215,6 +215,109 @@ claude
 ```
 
 详细使用说明请阅读 [CLAUDE.md](CLAUDE.md)。
+
+---
+
+## 人机协作方式（必须读）
+
+### 角色分工
+
+- 你（人类）负责：目标设定、风格判断、结果验收、迭代决策
+- Agent 系统负责：分析、生成、对比、定责、版本化落盘
+
+### 协作原则
+
+- 所有产出按 `work_id` 隔离，避免串档
+- 大任务由 Subagent 执行，主会话只做编排和确认
+- 每次迭代必须先定责，再执行优化
+- 版本文件与历史产出不删除，保证可追溯
+
+---
+
+## 系统如何工作（端到端）
+
+### 阶段 1：准备
+
+1. `初始化项目`
+2. 录入/复制对标作品到 `workspace/reference_works/`
+3. 创建或更新 `workspace/project_config.json`
+
+### 阶段 2：分析
+
+1. `执行维度分析`
+2. 产出 5-19 份维度报告到 `workspace/dimension_analysis/{work_id}/`
+
+### 阶段 3：整合
+
+1. `整合主提示词`
+2. 先生成计划文件：`docs/plans/{date}-{work_id}-master-prompt-v{n}.md`
+3. 用户选择执行方式（当前会话 / 新会话）
+4. 分 Part 生成并拼接主提示词到 `workspace/master_prompt/{work_id}/`
+
+### 阶段 4：生成
+
+1. `生成初稿` → `workspace/drafts/{work_id}/`
+2. （可选）`生成完整短篇` → `workspace/novel/{work_id}/`
+
+### 阶段 5：反馈与迭代
+
+1. `执行对比分析` + 人类反馈
+2. `开始迭代`（先定责，后优化）
+3. 回到“分析/整合/生成”形成闭环
+
+### 阶段 6：沉淀
+
+1. `保存对话`（或 `/session-summary`）
+2. `归档配置`
+3. 更新 `workspace/golden_rules.md`
+
+---
+
+## Skills 使用手册（1-13）
+
+> 触发方式：在 Claude Code 会话中直接输入“触发词”。
+
+| Skill | 触发词 | 你需要提供 | 主要输出 | 下一步 |
+|:---|:---|:---|:---|:---|
+| Skill 1 初始化项目 | `初始化项目` | work_id、作品名、类型、对标文件路径 | `project_config.json` + 对标作品入库 | 执行维度分析 |
+| Skill 2 执行维度分析 | `执行维度分析` | work_id、模式（标准/深度） | `workspace/dimension_analysis/{work_id}/` 报告 | 整合主提示词 |
+| Skill 3 整合主提示词 | `整合主提示词` | 通常无需额外输入（可自动推断 work_id） | 计划文件 + 主提示词 `master_prompt` | 生成初稿 |
+| Skill 4 生成初稿 | `生成初稿` | work_id | 导语+前三章草稿 | 对比分析/继续生成 |
+| Skill 5 执行对比分析 | `执行对比分析` | work_id | AI 对比反馈追加到 feedback | 开始迭代 |
+| Skill 6 开始迭代 | `开始迭代` | work_id + 用户确认 | 定责报告 + Agent 优化版本 | 重新分析/生成 |
+| Skill 7 归档配置 | `归档配置` | work_id、归档类型 | archive 归档及说明 | 项目复用 |
+| Skill 8 查看状态 | `当前状态` | 无或 work_id | 项目状态汇总 | 继续任意流程 |
+| Skill 9 生成完整短篇 | `生成完整短篇` | work_id | 16000 字完整短篇 | 上线/诊断 |
+| Skill 10 调用原则 | （规范性 Skill） | 无 | 约束主会话与 Subagent 边界 | 全流程遵循 |
+| Skill 11 保存对话摘要 | `保存对话` / `/session-summary` | 主题确认 | 对话摘要 + INDEX 更新 | 结束会话 |
+| Skill 12 收录灵感 | `收录灵感` | 素材原文、来源、题材、主观感受 | 灵感条目 + 技法提炼 | 更新创作规则 |
+| Skill 13 平台数据迭代 | `平台数据迭代` | 漏斗数据、核心指标、work_id | 分诊报告 + 诊断报告 + 迭代建议 | 执行迭代 |
+
+### Skill 3（整合主提示词）重点说明
+
+这是新版核心能力，流程为：
+
+1. 扫描维度报告并统计真实规模
+2. 生成可执行计划文件到 `docs/plans/`
+3. 你选择执行方式：
+   - 当前会话 subagent 并行执行（快，但进度可见性差）
+   - 新会话执行计划（推荐大体量任务，可见进度、可断点续跑）
+4. 分 Part 产出后拼接最终 `master_prompt`
+
+当维度报告总行数 `>6000` 时，推荐新会话执行计划命令：
+
+```text
+执行计划 docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md
+```
+
+---
+
+## 新用户推荐路径
+
+1. 先跑一次最小闭环：`初始化项目` → `执行维度分析` → `整合主提示词` → `生成初稿`
+2. 用 `执行对比分析` + 人类反馈完成第一轮评审
+3. 再用 `开始迭代` 做最小改动优化
+4. 结束前执行 `保存对话`，保证跨会话连续性
 
 ---
 
@@ -259,6 +362,9 @@ claude plugins install superpowers-chrome
 | Skill | 路径 | 用途 |
 |:---|:---|:---|
 | `session-summary` | `.claude/skills/session-summary/` | 保存对话摘要到 workspace/conversations/ |
+| `integrating-master-prompt` | `.claude/skills/integrating-master-prompt/` | 先生成计划文件，再执行主提示词分批整合 |
+
+> 说明：除上述目录化 Skill 外，Skill 1-13 的完整执行规范在 `CLAUDE.md` §5 中定义。
 
 ---
 

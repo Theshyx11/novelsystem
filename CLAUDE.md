@@ -501,54 +501,38 @@ webnovel_agent_system/
 
 **前置条件**：`workspace/dimension_analysis/{work_id}/` 下有维度分析报告
 
+**核心原则**：
+- ⚠️ **禁止复制旧版本**：每次整合必须从维度报告重新生成，不能复制 v{n-1} 改改就变成 v{n}
+- ⚠️ **禁止在主会话读取维度报告**：所有维度报告的读取必须在 subagent 中进行
+- ⚠️ **先规划后执行**：先生成可执行计划文件，再让用户选择执行方式
+- ⚠️ **分批读取**：维度报告总量约9000-15000行，单个subagent无法一次读取全部，必须分批
+
 **操作步骤**：
-1. 询问用户要整合哪个对标作品（work_id）
-2. 确定新版本号（查找 workspace/master_prompt/{work_id}/ 下最新版本+1）
-3. **分段输出模式（v11.2）**：由于主提示词过长（约1200行），采用分3次调用的方式：
+1. 自动获取 `work_id` 和新版本号 `v{n}`（上下文可推断时不要额外询问）
+2. 扫描维度报告文件和行数，记录总规模
+3. 按固定方案分配 3 个 Part：
+   - Part 1：style + instinct（规则层）
+   - Part 2：rhythm + narrative + power（参数层）
+   - Part 3：neural + emotion + recognition + justice + drama + desire + identity（蓝图层）
+4. **先创建计划文件**：`docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md`
+   - 计划文件必须是“可执行计划”，包含真实文件路径、真实行数、Task 1/2/3/4 的明确执行步骤
+5. 根据总行数推荐执行方式并让用户选择：
+   - `<3000` 行：当前会话直接执行
+   - `3000-6000` 行：当前会话 subagent 后台执行
+   - `>6000` 行：推荐新会话执行（可见进度）
+6. 若用户选择“当前会话 subagent”：
+   - 并行启动 3 个 `general-purpose` Task 分别执行 Part 1/2/3
+   - 全部完成后执行 Task 4 拼接最终文件
+7. 若用户选择“新会话执行”：
+   - 提示用户在新会话输入：`执行计划 docs/plans/{filename}.md`
+   - 新会话按 Task 1 → 2 → 3 → 4 顺序执行并报告进度
+8. 支持断点续传：
+   - part1 存在 → 从 Task 2 继续
+   - part1+part2 存在 → 从 Task 3 继续
+   - part1+part2+part3 存在 → 直接 Task 4 拼接
+9. 完成后提示用户执行「生成初稿」
 
-   **第一次调用：生成 Part 1（元数据+创作原则+约束规则）**
-   ```
-   Task(
-     subagent_type="general-purpose",
-     description="整合{work_id}主提示词Part1",
-     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
-            整合 {work_id} 的维度分析报告（在 workspace/dimension_analysis/{work_id}/ 目录下），
-            生成主提示词 Part 1（元数据+创作原则声明+禁止必须行为+场景载体约束）。
-            使用 Write 工具新建文件 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md
-            Part 1 末尾添加注释：<!-- Part 1 结束，Part 2 将追加在此处 -->"
-   )
-   ```
-
-   **第二次调用：生成 Part 2（整合参数+冲突解决+规则检查）**
-   ```
-   Task(
-     subagent_type="general-purpose",
-     description="整合{work_id}主提示词Part2",
-     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
-            继续整合 {work_id} 的维度分析报告，生成主提示词 Part 2（整合参数摘要+冲突解决记录+规则传达检查）。
-            先读取 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md 确认 Part 1 已存在，
-            然后使用 Edit 工具将 Part 2 内容追加到文件末尾（替换 Part 1 末尾的注释）。
-            Part 2 末尾添加注释：<!-- Part 2 结束，Part 3 将追加在此处 -->"
-   )
-   ```
-
-   **第三次调用：生成 Part 3（结构蓝图层）**
-   ```
-   Task(
-     subagent_type="general-purpose",
-     description="整合{work_id}主提示词Part3",
-     prompt="你的角色定义在 subagents/generation_layer/meta_integrator/v11.2.md，请先读取该文件。
-            继续整合 {work_id} 的维度分析报告，生成主提示词 Part 3（结构蓝图层：导语+章节+高潮+结尾蓝图）。
-            先读取 workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md 确认 Part 1+2 已存在，
-            然后使用 Edit 工具将 Part 3 内容追加到文件末尾（替换 Part 2 末尾的注释）。
-            蓝图必须使用6字段三层结构格式（叙事引擎/剧情模式/情感曲线/对标实现/创新约束/关联规则）。"
-   )
-   ```
-
-4. 等待3个Part全部完成，验证文件完整性
-5. 报告整合完成，提示用户执行「生成初稿」
-
-> **注意**：3个Part必须按顺序执行，每个Part完成后再调用下一个。如果某个Part失败，可以单独重试该Part。
+**详细流程与模板**：见 `.claude/skills/integrating-master-prompt/SKILL.md`
 
 ---
 
