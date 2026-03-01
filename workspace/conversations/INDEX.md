@@ -6,6 +6,8 @@
 - [2026-02-14 生活形式升级](iteration/2026-02-14-生活形式升级.md) — 升级分析层+对比层Agent解决"知道写什么但不知道如何自然表达"，生成v12初稿
 - [2026-02-15 v13v14迭代](iteration/2026-02-15-v13v14迭代.md) — v13定责(meta_integrator规则遗漏)+迭代meta v9/narrative v2+生成v14(确认句+行为震荡落地)
 - [2026-02-28 三层结构升级](iteration/2026-02-28-三层结构升级.md) — v18评审发现蓝图"深层结构"抽象层级不够，需升级节拍格式为三层（叙事引擎/剧情模式/表层载体）
+- [2026-03-01 职业代入感迭代](iteration/2026-03-01-职业代入感迭代.md) — AI生成职业脱离底层读者，追溯到风格维度"生活形式"缺失，迭代style v5→v6 + meta-integrator v11.2→v12
+- [2026-03-01 meta-integrator v13.1迭代](iteration/2026-03-01-meta-integrator-v13.1迭代.md) — 修复v18主提示词Part 3缺失44拍结构，重写模板明确要求生成6+10+10+10+4+4拍
 
 ### 维度分析
 （暂无记录）
@@ -21,6 +23,9 @@
 - [2026-02-28 分批整合方案](architecture/2026-02-28-分批整合方案.md) — 分批并行整合方案固化到Skill 3，解决上下文溢出问题
 - [2026-02-28 整合skill重构](architecture/2026-02-28-整合skill重构.md) — 新增"先计划后执行+用户选择执行方式"模式，解决subagent黑盒问题
 - [2026-02-28 执行层镜像](architecture/2026-02-28-执行层镜像.md) — AGENTS与CLAUDE完全镜像并完成session-summary落盘流程确认
+- [2026-03-01 Agent槽位优化](architecture/2026-03-01-Agent槽位优化.md) — 合并wittgenstein+dimension-selector，skill化3个agent（dimension-analysis-team/inspiration-analyzer/platform-triage），31→27
+- [2026-03-01 Agent版本管理规则](architecture/2026-03-01-Agent版本管理规则.md) — 补充CLAUDE.md § 4.7，明确subagents/与.claude/agents/同步更新的4步流程
+- [2026-03-01 Meta-Integrator-v13.1部署](architecture/2026-03-01-Meta-Integrator-v13.1部署.md) — v13.1重写Part 3模板明确44拍结构，修复SKILL.md Task 5定位，讨论CLAUDE.md优化
 
 ### 创作规则
 （暂无记录）
@@ -29,5 +34,5 @@
 （暂无记录）
 
 ---
-最后更新：2026-02-28
-对话总数：11
+最后更新：2026-03-01
+对话总数：16

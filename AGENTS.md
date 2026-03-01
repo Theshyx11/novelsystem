@@ -20,11 +20,14 @@ webnovel_agent_system/
 │   ├── agents/                        # Agent 配置文件（运行时调用）
 │   └── skills/                        # Skill 配置文件
 │       └── session-summary/           # 对话总结技能
+│       ├── dimension-analysis-team/   # 维度分析团队（一键编排，已从agent转为skill）
+│       ├── platform-triage/           # 数据分诊师（已从agent转为skill）
+│       ├── content-diagnostician/     # 专科诊断师（已从agent转为skill）
+│       ├── inspiration-analyzer/      # 灵感分析师（已从agent转为skill）
+│       ├── integrating-master-prompt/ # 整合主提示词技能
 │       │
 │       │   # === 元分析层 ===
-│       ├── wittgenstein-analyzer.md   # 维特根斯坦分析师（语言游戏识别）
-│       ├── dimension-selector.md      # 维度选择器（智能路由）
-│       ├── dimension-analysis-team.md # 维度分析团队（一键编排）
+│       ├── wittgenstein-dimension-selector.md  # 维特根斯坦维度选择器（语言游戏识别+智能路由，合并原wittgenstein-analyzer+dimension-selector）
 │       │
 │       │   # === Tier 1 通用维度（5个，总是调用） ===
 │       ├── neural-dimension.md        # 神经维度（多巴胺奖励）
@@ -46,12 +49,8 @@ webnovel_agent_system/
 │       │   # === Tier 2.5 本能维度（1个，跨游戏通用） ===
 │       ├── instinct-dimension.md      # 本能维度（进化心理学+维特根斯坦）
 │       │
-│       │   # === Tier 3 情境维度（5个，深度模式或手动指定） ===
-│       ├── space-dimension.md         # 空间维度（列斐伏尔）
-│       ├── time-dimension.md          # 时间维度（柏格森/海德格尔）
-│       ├── body-dimension.md          # 身体维度（梅洛-庞蒂）
-│       ├── game-dimension.md          # 游戏维度（赫伊津哈）
-│       ├── myth-dimension.md          # 神话维度（埃利亚德）
+│       │   # === Tier 3 情境维度（5个，已移至 agents_archive/，通过 fallback 调用） ===
+│       │   # space-dimension.md / time-dimension.md / body-dimension.md / game-dimension.md / myth-dimension.md
 │       │
 │       │   # === 生成层 ===
 │       ├── meta-integrator.md         # 元整合器
@@ -63,18 +62,13 @@ webnovel_agent_system/
 │       ├── attribution-agent.md       # 定责分析师
 │       ├── iteration-agent.md         # 迭代优化师
 │       │
-│       │   # === 诊断层（平台数据驱动） ===
-│       ├── platform-triage.md         # 数据分诊师（漏斗数据→症状定位）
-│       └── content-diagnostician.md   # 专科诊断师（内容对比→病因追溯）
+│       │   # === 诊断层、灵感层已迁移至 skills/ 目录 ===
 │
 ├── subagents/                         # 子智能体库（版本管理）
 │   │
-│   │   # === 元分析层（2个Agent） ===
+│   │   # === 元分析层（1个Agent，已合并） ===
 │   ├── meta_analysis_layer/
-│   │   ├── wittgenstein_analyzer/     # 维特根斯坦分析师
-│   │   │   ├── v1.md
-│   │   │   └── changelog.md
-│   │   └── dimension_selector/        # 维度选择器
+│   │   └── wittgenstein_dimension_selector/  # 维特根斯坦维度选择器（合并原wittgenstein_analyzer+dimension_selector）
 │   │       ├── v1.md
 │   │       └── changelog.md
 │   │
@@ -209,14 +203,13 @@ webnovel_agent_system/
 
 ---
 
-### 4.1 元分析层（2个Agent）
+### 4.1 元分析层（1个Agent，已合并）
 
-> 系统的"大脑"，负责识别作品类型并智能选择分析维度。
+> 系统的"大脑"，负责识别作品类型并���能选择分析维度。
 
 | Agent | 职责 | 输入 | 输出 |
 |:---|:---|:---|:---|
-| **维特根斯坦分析师** | 识别作品属于哪种"语言游戏"（如打脸游戏、逆袭游戏、甜宠游戏） | 对标作品 | 语言游戏类型报告 |
-| **维度选择器** | 根据语言游戏类型决定调用哪些维度Agent | 语言游戏报告 | 维度调用列表 |
+| **维特根斯坦维度选择器** | 识别作品属于哪种"语言游戏"，并根据类型决定调用哪些维度Agent（合并原维特根斯坦分析师+维度选择器） | 对标作品 | 语言游戏类型报告 + 维度调用列表 |
 
 ---
 
@@ -320,14 +313,13 @@ webnovel_agent_system/
 
 | Subagent 目录 | 调用命令 | Agent 配置文件 |
 |:---|:---|:---|
-| `meta_analysis_layer/wittgenstein_analyzer` | `/wittgenstein-analyzer` | `.claude/agents/wittgenstein-analyzer.md` |
-| `meta_analysis_layer/dimension_selector` | `/dimension-selector` | `.claude/agents/dimension-selector.md` |
+| `meta_analysis_layer/wittgenstein_dimension_selector` | `Task(subagent_type="wittgenstein-dimension-selector")` | `.claude/agents/wittgenstein-dimension-selector.md` |
 
 #### 团队编排层（新增）
 
 | 团队Agent | 调用命令 | 配置文件 | 说明 |
 |:---|:---|:---|:---|
-| 维度分析团队 | `Task(subagent_type="dimension-analysis-team")` | `.claude/agents/dimension-analysis-team.md` | 一键完成维特根斯坦→维度选择→全维度分析 |
+| 维度分析团队 | Skill `dimension-analysis-team`（已从agent转为skill） | `.claude/skills/dimension-analysis-team/SKILL.md` | 一键完成维特根斯坦→维度选择→全维度分析 |
 | 诊断团队 | `Task(subagent_type="diagnosis-team")` | `.claude/agents/_diagnosis-team.md.bak` | ⚠️ 已禁用（腾出agent槽位），改用分步调用 comparison-agent + attribution-agent |
 
 #### 维度分析层 - Tier 1 通用维度
@@ -359,15 +351,15 @@ webnovel_agent_system/
 |:---|:---|:---|
 | `dimension_analysis_layer/instinct_dimension_analyzer` | `/instinct-dimension` | `.claude/agents/instinct-dimension.md` |
 
-#### 维度分析层 - Tier 3 情境维度
+#### 维度分析层 - Tier 3 情境维度（已移至 agents_archive/，通过 fallback 调用）
 
-| Subagent 目录 | 调用命令 | Agent 配置文件 |
+| Subagent 目录 | 调用方式 | 提示词文件 |
 |:---|:---|:---|
-| `dimension_analysis_layer/space_dimension_analyzer` | `/space-dimension` | `.claude/agents/space-dimension.md` |
-| `dimension_analysis_layer/time_dimension_analyzer` | `/time-dimension` | `.claude/agents/time-dimension.md` |
-| `dimension_analysis_layer/body_dimension_analyzer` | `/body-dimension` | `.claude/agents/body-dimension.md` |
-| `dimension_analysis_layer/game_dimension_analyzer` | `/game-dimension` | `.claude/agents/game-dimension.md` |
-| `dimension_analysis_layer/myth_dimension_analyzer` | `/myth-dimension` | `.claude/agents/myth-dimension.md` |
+| `dimension_analysis_layer/space_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../space_dimension_analyzer/` 最新版本 |
+| `dimension_analysis_layer/time_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../time_dimension_analyzer/` 最新版本 |
+| `dimension_analysis_layer/body_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../body_dimension_analyzer/` 最新版本 |
+| `dimension_analysis_layer/game_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../game_dimension_analyzer/` 最新版本 |
+| `dimension_analysis_layer/myth_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../myth_dimension_analyzer/` 最新版本 |
 
 #### 生成层
 
@@ -389,14 +381,14 @@ webnovel_agent_system/
 
 | Subagent 目录 | 调用命令 | Agent 配置文件 |
 |:---|:---|:---|
-| `diagnosis_layer/platform_triage` | `Task(subagent_type="platform-triage")` | `.claude/agents/platform-triage.md` |
-| `diagnosis_layer/content_diagnostician` | `Task(subagent_type="content-diagnostician")` | `.claude/agents/content-diagnostician.md` |
+| `diagnosis_layer/platform_triage` | Skill `platform-triage`（已从agent转为skill） | `.claude/skills/platform-triage/SKILL.md` |
+| `diagnosis_layer/content_diagnostician` | Skill `content-diagnostician`（已从agent转为skill） | `.claude/skills/content-diagnostician/SKILL.md` |
 
 #### 灵感层
 
 | Subagent 目录 | 调用命令 | Agent 配置文件 |
 |:---|:---|:---|
-| `inspiration_layer/inspiration_analyzer` | `Task(subagent_type="inspiration-analyzer")` | `.claude/agents/inspiration-analyzer.md` |
+| `inspiration_layer/inspiration_analyzer` | Skill `inspiration-analyzer`（已从agent转为skill） | `.claude/skills/inspiration-analyzer/SKILL.md` |
 
 > **注意**：`subagents/` 目录存放版本化的系统提示词（用于版本追溯），`.claude/agents/` 存放运行时配置（用于实际调用）。迭代时需同步更新两处。
 
@@ -509,12 +501,13 @@ webnovel_agent_system/
 
 **操作步骤**：
 1. 自动获取 `work_id` 和新版本号 `v{n}`（上下文可推断时不要额外询问）
-2. 扫描维度报告文件和行数，记录总规模
-3. 按固定方案分配 3 个 Part：
-   - Part 1：style + instinct（规则层）
+2. **动态扫描**维度报告：扫描 `dimension_analysis/{work_id}/` 下所有 `.md`，排除辅助文件，自动去重取最新版本
+3. **按映射表分配** 3 个 Part（映射表定义在 SKILL.md 中，未知维度 fallback 到 Part 3）：
+   - Part 1：wittgenstein_analysis + style + instinct（规则层）
    - Part 2：rhythm + narrative + power（参数层）
-   - Part 3：neural + emotion + recognition + justice + drama + desire + identity（蓝图层）
-4. **先创建计划文件**：`docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md`
+   - Part 3：其余所有维度（蓝图层）
+4. **完备性校验**（强制）：扫描结果 vs 分配结果做 diff，差异为 0 才通过（PASS/WARN/FAIL）
+5. **先创建计划文件**：`docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md`
    - 计划文件必须是“可执行计划”，包含真实文件路径、真实行数、Task 1/2/3/4 的明确执行步骤
 5. 根据总行数推荐执行方式并让用户选择：
    - `<3000` 行：当前会话直接执行
@@ -930,8 +923,7 @@ webnovel_agent_system/
 
 | 任务类型 | 必须调用的 subagent_type | 禁止的行为 |
 |:---|:---|:---|
-| 维特根斯坦分析 | `wittgenstein-analyzer` | 直接在主会话识别语言游戏 |
-| 维度选择 | `dimension-selector` | 直接在主会话决定维度 |
+| 维特根斯坦分析+维度选择 | `wittgenstein-dimension-selector` | 直接在主会话识别语言游戏或决定维度 |
 | Tier1维度分析 | `neural-dimension`, `narrative-dimension`, `style-dimension`, `rhythm-dimension`, `emotion-dimension` | 直接读取作品分析 |
 | Tier2维度分析 | `power-dimension`, `recognition-dimension`, `identity-dimension`, `justice-dimension`, `drama-dimension`, `desire-dimension`, `archetype-dimension`, `ritual-dimension` | 直接读取作品分析 |
 | Tier3维度分析 | `space-dimension`, `time-dimension`, `body-dimension`, `game-dimension`, `myth-dimension` | 直接读取作品分析 |
@@ -940,9 +932,9 @@ webnovel_agent_system/
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
 | 对比分析 | `comparison-agent` | 直接对比草稿和原作 |
 | 定责分析 | `attribution-agent` | 直接分析问题归因 |
-| 迭代优化 | `iteration-agent` | ���接修改Agent提示词 |
-| 平台数据分诊 | `platform-triage` | 直接在主会话分析漏斗数据 |
-| 内容诊断 | `content-diagnostician` | 直接在主会话对比内容找病因 |
+| 迭代优化 | `iteration-agent` | 直接修改Agent提示词 |
+| 平台数据分诊 | 通过 Skill `platform-triage` 触发 | 直接在主会话分析漏斗数据 |
+| 内容诊断 | 通过 Skill `content-diagnostician` 触发 | 直接在主会话对比内容找病因 |
 
 **正确示例**：
 ```
@@ -982,16 +974,17 @@ Task(
 )
 ```
 
-**当前已知不可用的 agent**（超出24个上限被挤掉的）：
-- `power-dimension` → fallback 读取 `subagents/dimension_analysis_layer/power_dimension_analyzer/` 最新版本
-- `meta-integrator` → fallback 读取 `subagents/generation_layer/meta_integrator/` 最新版本
-- `chapter-generator` → fallback 读取 `subagents/generation_layer/chapter_generator/` 最新版本
-- `iteration-agent` → fallback 读取 `subagents/iteration_layer/iteration_agent/` 最新版本
-- `inspiration-analyzer` → fallback 读取 `subagents/inspiration_layer/inspiration_analyzer/` 最新版本
-- `platform-triage` → fallback 读取 `subagents/diagnosis_layer/platform_triage/` 最新版本
-- `content-diagnostician` → fallback 读取 `subagents/diagnosis_layer/content_diagnostician/` 最新版本
+**当前已知不可用的 agent**（已从 `.claude/agents/` 移至 `agents_archive/`，固定走 fallback）：
+- Tier 3 情境维度（5个，深度模式才用，日常不需要直接加载）：
+  - `space-dimension` → fallback 读取 `subagents/dimension_analysis_layer/space_dimension_analyzer/` 最新版本
+  - `time-dimension` → fallback 读取 `subagents/dimension_analysis_layer/time_dimension_analyzer/` 最新版本
+  - `body-dimension` → fallback 读取 `subagents/dimension_analysis_layer/body_dimension_analyzer/` 最新版本
+  - `game-dimension` → fallback 读取 `subagents/dimension_analysis_layer/game_dimension_analyzer/` 最新版本
+  - `myth-dimension` → fallback 读取 `subagents/dimension_analysis_layer/myth_dimension_analyzer/` 最新版本
 
-**注意**：每次新会话开始时，被挤掉的 agent 可能不同。如果调用某个 agent 报错，按此 fallback 机制处理即可。
+> **注意**：`inspiration-analyzer`、`platform-triage`、`content-diagnostician` 已从 agent 转为 skill，不再受 agent 槽位限制。
+
+**注意**：当前 `.claude/agents/` 共 21 个文件，在 24 上限内。如果未来新增 agent 导致再次超限，优先将低频使用的 agent 移至 archive。每次新会话如果调用某个 agent 报错，按此 fallback 机制处理即可。
 
 ---
 
@@ -1066,7 +1059,8 @@ Task(
 
 - `subagents/` 下的所有版本文件（v1.md, v2.md...）禁止删除，保证可追溯性
 - `workspace/` 下的维度报告、主提示词、草稿、反馈等产出物禁止删除
-- 如需清理不再使用的 Agent 配置（如 `.claude/agents/` 中的文件），采用重命名方式（加 `_` 前缀或 `.bak` 后缀），而非直接删除
+- 如需清理不再使用的 Agent 配置（如 `.claude/agents/` 中的文件），采用重命名方式（加 `_` 前缀或 `.bak` 后缀），而非直���删除
+- 已 skill 化或合并的 agent 的 `.bak` 文件统一归档到 `.claude/agents_archive/` 目录，不留在 `.claude/agents/` 中（因为系统会加载该目录下所有文件，`.bak` 也会占槽位）
 - 清理前必须告知用户并获得确认
 
 ## 11. 工作模式
