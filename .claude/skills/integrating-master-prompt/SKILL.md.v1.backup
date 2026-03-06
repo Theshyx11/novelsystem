@@ -1,0 +1,723 @@
+---
+name: integrating-master-prompt
+description: Use when user says "整合主提示词" - scans dimension reports, generates execution plan file, lets user choose execution method
+---
+
+# 整合主提示词
+
+## Overview
+
+扫描维度报告 → 生成执行计划文件 → 用户选择执行方式。
+
+**核心原则**：先规划后执行，计划文件是真正可执行的，不是模板。
+
+**触发词**：`整合主提示词`
+
+## 执行流程
+
+当用户说"整合主提示词"时，严格按以下步骤执行：
+
+### Step 1: 自动获取 work_id 和版本号
+
+**不要问用户**，从上下文自动获取：
+
+1. **work_id**：从当前对话上下文获取（刚执行完维度分析的那个作品）
+2. **版本号**：自动计算
+
+```bash
+# 查找最新版本号
+ls workspace/master_prompt/{work_id}/*.md | grep -oP 'v\d+' | sort -V | tail -1
+# 新版本 = 最新版本 + 1
+```
+
+如果上下文中没有 work_id（用户直接说"整合主提示词"而没有先执行维度分析），才询问。
+
+### Step 0: 检测extracted/目录（优化路径）
+
+**目的**：检查是否存在预提取的Layer文件，优先使用缓存。
+
+**执行命令**：
+
+```bash
+# 检查extracted/目录是否存在
+ls workspace/dimension_analysis/{work_id}/extracted/ 2>/dev/null
+```
+
+**判断逻辑**：
+
+1. **如果extracted/目录存在且包含维度子目录**：
+   - 使用extracted/路径（快速路径）
+   - 跳过完整报告扫描
+   - 直接按dimension_order拼接layer文件
+
+2. **如果extracted/目录不存在或为空**：
+   - 使用完整报告路径（兼容路径）
+   - 执行Step 2扫描完整报告
+   - 提示用户：维度agent已更新，下次分析会自动生成extracted/缓存
+
+**输出格式**：
+
+```
+检测到extracted/缓存：✅ 使用快速路径
+或
+未检测到extracted/缓存：⚠️ 使用兼容路径（首次整合）
+```
+
+### Step 2: 动态扫描维度报告
+
+扫描 `workspace/dimension_analysis/{work_id}/` 下所有维度报告，自动去重取最新版本。
+
+**执行命令**：
+
+```bash
+# 列出所有 .md 文件
+ls workspace/dimension_analysis/{work_id}/*.md
+
+# 统计行数
+wc -l workspace/dimension_analysis/{work_id}/*.md
+```
+
+**处理规则**：
+
+1. **排除辅助文件**：跳过 `batch*_summary.md`、`dimension_selection_*`
+2. **自动去重**：同一维度有多个版本时（如 `style_dimension_v2` 和 `style_dimension_v4`），只保留版本号最大的
+3. **提取维度名**：从文件名中提取维度标识（如 `neural_dimension_v6_20260226.md` → `neural_dimension`）
+
+**输出格式**（展示给用户）：
+
+```
+已发现维度报告（{work_id}）：
+
+  维度                    最新版本  行数    文件
+  wittgenstein_analysis   v1       XXX行   wittgenstein_analysis_v1_20260210.md
+  neural_dimension        v6       XXX行   neural_dimension_v6_20260226.md
+  narrative_dimension     v3       XXX行   narrative_dimension_v3_20260226.md
+  ...
+
+合计：{N} 个维度，{总行数} 行
+```
+
+### Step 3: 按层级分配到 Part（v2重构）
+
+⚠️ **重要变更**：从"按维度分配"改为"按层级分配"，匹配 meta-integrator v15 的三层架构。
+
+根据 Step 2 的扫描结果，将所有维度报告按层级分配到 3 个 Part：
+
+**层级→Part 映射表（v2）**：
+
+| Part | 内容来源 | 生成内容 |
+|:---|:---|:---|
+| Part 1（核心机制） | 所有维度的 **Layer 3** | 机制公式+验证方法+触发条件+失效标志+冲突解决 |
+| Part 2（实现参考） | 所有维度的 **Layer 2** | 实现模式+场景模板+正例反例+失败案例+替代方案 |
+| Part 3（禁止清单） | 所有维度的 **Layer 1** | 禁止行为+违反后果+检测方法+严重程度排序 |
+
+**核心原则**：
+- 每个维度报告都包含三层结构（Layer 3/2/1）
+- Part 1 提取所有维度的 Layer 3（哲学机制层）
+- Part 2 提取所有维度的 Layer 2（实现模式层）
+- Part 3 提取所有维度的 Layer 1（表层禁止层）
+
+**分配逻辑**：
+1. 扫描所有维度报告（Step 2的结果）
+2. 每个维度贡献3层内容（Layer 3→Part 1，Layer 2→Part 2，Layer 1→Part 3）
+3. 如果某维度缺少某层，标记为 WARN
+
+**Fallback 规则**：
+- 如果某维度报告未采用三层架构（旧版本），尝试读取完整内容并归入 Part 3
+- 提示用户该维度需要重构为三层架构
+
+**维护说明**：
+- 新增维度时无需修改映射表（自动按层级提取）
+- 确保新维度采用三层架构（Layer 3/2/1）
+
+### Step 3.5: 完备性校验（强制）
+
+将 Step 2 扫描到的维度列表与 Step 3 的分配结果做交叉校验，确保每个维度都有完整的三层结构。
+
+**输出格式**（展示给用户）：
+
+```
+完备性校验报告：
+
+✅ 已分配（{已扫描数}个维度 × 3层 = {已分配数}个内容块）：
+  Part 1（Layer 3机制）: 从 {已扫描数} 个维度提取 Layer 3
+  Part 2（Layer 2实现）: 从 {已扫描数} 个维度提取 Layer 2
+  Part 3（Layer 1禁止）: 从 {已扫描数} 个维度提取 Layer 1
+
+✅ 三层架构完整的维度（{完整数}/{已扫描数}）：
+  neural_dimension_v10, narrative_dimension_v6, style_dimension_v8, ...
+
+⚠️ 缺少层级的维度（需要重构）：
+  {维度名}_v{n} 缺少 Layer {N}
+  （列表或"无"）
+
+❌ 未采用三层架构的维度（需要重构）：
+  {维度名}_v{n}（旧版本，使用 fallback → Part 3）
+  （列表或"无"）
+
+校验结果：PASS / WARN / FAIL
+```
+
+**校验规则**：
+- 所有维度都有完整三层结构 → **PASS**，继续执行
+- 部分维度缺少某层或未采用三层架构 → **WARN**，继续执行（使用 fallback），提示用户后续重构
+- 无法读取维度报告或严重错误 → **FAIL**，停止并报错
+
+**校验逻辑**：
+1. 遍历所有扫描到的维度报告
+2. 检查每个报告是否包含 "Layer 3"、"Layer 2"、"Layer 1" 章节标题
+3. 统计完整维度数、缺少层级的维度、未采用三层架构的维度
+4. 根据统计结果输出校验报告
+
+**校验结果写��计划文件**：在计划文件的头部统计区域追加完备性校验结果。
+
+### Step 4: 生成执行计划文件
+
+**必须执行**：使用 Write 工具创建计划文件。
+
+文件路径：`docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md`
+
+**计划文件内容**（用真实数据填充，不是占位符）：
+
+```markdown
+# {work_id} 主提示词 v{n} 整合计划
+
+> **执行指令**：新会话中输入"执行计划 {此文件路径}"
+
+**目标**：整合维度报告，生成主提示词 v{n}
+
+**维度报告统计**：
+- 总文件数：{实际数量}
+- 总行数：{实际行数}
+- 预估主提示词：{预估行数} 行
+- **完备性校验**：{PASS/WARN/FAIL}
+  - 已分配：{N} 个维度
+  - Fallback：{列表或"无"}
+
+---
+
+## ⚠️ 执行约束（强制遵守）
+
+### 工具使用规则
+
+1. **追加内容到文件**：
+   - ✅ **必须使用** Bash heredoc 语法：
+     ```bash
+     cat >> "path/to/file.md" << 'EOF'
+     [内容，可以几千行]
+     EOF
+     ```
+   - ❌ **禁止使用** Edit 工具追加（需要精确匹配 old_string，容易出错）
+
+2. **拼接多个文件**：
+   - ✅ **必须使用** cat 命令：
+     ```bash
+     cat "file1.md" "file2.md" "file3.md" > "final.md"
+     ```
+   - ❌ **禁止** 分别读取再 Write（容易超出上下文限制）
+
+3. **工具调用检查清单**（每次调用前必须检查）：
+   - [ ] 所有必需参数都已填写
+   - [ ] 参数值不是占位符（如 `[content]`、`TODO`）
+   - [ ] 文件路径正确
+   - [ ] 如果是 Bash 命令，`command` 参数已填写完整
+
+### 进度显示要求
+
+- **每完成一个 Task，立即告知用户**
+- **使用 TodoWrite 更新任务状态**
+- **显示文件行数等可量化指标**
+
+格式示例：
+```
+✅ Task 1 完成：Part 1 已生成（280行）
+⏳ Task 2 进行中：正在生成 Part 2...
+```
+
+### 错误处理规则
+
+- **如果连续失败 3 次，停下来分析原因**，不要盲目重试
+- **每次失败后，检查是否违反了上述工具使用规则**
+
+---
+
+## Task 1: 生成 Part 1（核心机制）
+
+**执行方式**：使用 Task 工具调用 `meta-integrator` subagent
+
+**调用示例**：
+```
+Task(
+  subagent_type="meta-integrator",
+  description="生成v{n} Part1核心机制",
+  prompt="""你是元整合器v15。任务：生成Part 1（核心机制清单）。
+
+输入路径（优先级）：
+1. 优先：workspace/dimension_analysis/{work_id}/extracted/{dimension}/v{n}/layer3.md
+2. 兼容：workspace/dimension_analysis/{work_id}/{dimension}_dimension_v{n}_{date}.md（提取Layer 3章节）
+
+拼接顺序：严格按照 workspace/project_config.json 的 dimension_order 字段顺序拼接
+- 示例顺序：neural → narrative → style → rhythm → emotion → power → ...
+
+提取内容：
+1. 机制公式（如：压缩比 = 完整叙事长度 / 实际文本长度）
+2. 验证方法（如：压缩比≥60%，解码成本≤3/10）
+3. 触发条件（如：载体描述出现时）
+4. 失效标志（如：读者无法解码载体含义）
+
+整合逻辑：
+1. 识别冲突机制（如"快节奏"vs"慢节奏"）
+2. 按优先级排序（核心机制>辅助机制）
+3. 生成融合公式（如"快节奏主导，局部慢节奏调节"）
+
+输出文件：workspace/master_prompt/{work_id}/v{n}_part1.md
+"""
+)
+```
+
+**subagent 会自动**：
+1. 读取所有维度报告
+2. 提取每个报告的 Layer 3（哲学机制层）
+3. 识别机制冲突并生成融合公式
+4. 生成 Part 1 内容（机制公式+验证方法+触发条件+失效标志+冲突解决）
+5. 使用 Write 工具创建文件（如果 >50 行，先 Write 前50行，再用 Bash heredoc 追加）
+6. 验证行数并显示进度
+
+**预期输出**：
+```
+✅ Task 1 完成：Part 1 已生成（XXX行）
+```
+
+---
+
+## Task 2: 生成 Part 2（实现参考）
+
+**执行方式**：使用 Task 工具调用 `meta-integrator` subagent
+
+**调用示例**：
+```
+Task(
+  subagent_type="meta-integrator",
+  description="生成v{n} Part2实现参考",
+  prompt="""你是元整合器v15。任务：生成Part 2（实现参考库）。
+
+输入路径（优先级）：
+1. 优先：workspace/dimension_analysis/{work_id}/extracted/{dimension}/v{n}/layer2.md
+2. 兼容：workspace/dimension_analysis/{work_id}/{dimension}_dimension_v{n}_{date}.md（提取Layer 2章节）
+
+拼接顺序：严格按照 workspace/project_config.json 的 dimension_order 字段顺序拼接
+
+提取内容：
+1. 实现模式（implementation patterns）
+2. 场景模板（scene templates）
+3. 正例反例（positive/negative examples）
+4. 失败案例（failure cases）
+5. 替代方案（alternative solutions）
+
+整合逻辑：
+1. 按场景类型分组（开篇/冲突/高潮/结尾）
+2. 提供多方案选择（Plan A/B/C）
+3. 标注失败案例（避免陷阱）
+
+输出文件：workspace/master_prompt/{work_id}/v{n}_part2.md
+"""
+)
+```
+
+**subagent 会自动**：
+1. 读取所有维度报告
+2. 提取每个报告的 Layer 2（实现模式层）
+3. 按场景类型分组并提供多方案选择
+4. 生成 Part 2 内容（实现模式+场景模板+正例反例+失败案例+替代方案）
+5. 使用 Write 工具创建文件（如果 >50 行，先 Write 前50行，再用 Bash heredoc 追加）
+6. 验证行数并显示进度
+
+**预期输出**：
+```
+✅ Task 2 完成：Part 2 已生成（XXX行）
+```
+
+---
+
+## Task 3: 生成 Part 3（禁止清单）
+
+**执行方式**：使用 Task 工具调用 `meta-integrator` subagent
+
+**调用示例**：
+```
+Task(
+  subagent_type="meta-integrator",
+  description="生成v{n} Part3禁止清单",
+  prompt="""你是元整合器v15。任务：生成Part 3（禁止清单）。
+
+输入路径（优先级）：
+1. 优先：workspace/dimension_analysis/{work_id}/extracted/{dimension}/v{n}/layer1.md
+2. 兼容：workspace/dimension_analysis/{work_id}/{dimension}_dimension_v{n}_{date}.md（提取Layer 1章节）
+
+拼接顺序：严格按照 workspace/project_config.json 的 dimension_order 字段顺序拼接
+
+提取内容：
+1. 禁止行为（prohibited behaviors）
+2. 违反后果（violation consequences）
+3. 检测方法（detection methods）
+
+整合逻辑：
+1. 去重重复的禁止项
+2. 按严重程度排序（致命错误>风格问题）
+3. 添加后果描述
+
+输出文件：workspace/master_prompt/{work_id}/v{n}_part3.md
+"""
+)
+```
+
+**subagent 会自动**：
+1. 读取所有维度报告
+2. 提取每个报告的 Layer 1（表层禁止层）
+3. 去重并按严重程度排序
+4. 生成 Part 3 内容（禁止行为+违反后果+检测方法）
+5. 使用 Write 工具创建文件（如果 >50 行，先 Write 前50行，再用 Bash heredoc 追加）
+6. 验证行数并显示进度
+
+**预期输出**：
+```
+✅ Task 3 完成：Part 3 已生成（XXX行）
+```
+
+**预期输出**：
+```
+✅ Task 3 完成：Part 3 已生成（XXX行）
+```
+
+---
+
+## Task 4: 拼接最终文件
+
+**命令**：
+```bash
+cd workspace/master_prompt/{work_id}
+cat v{n}_part1.md v{n}_part2.md v{n}_part3.md > {work_id}_master_prompt_v{n}.md
+wc -l {work_id}_master_prompt_v{n}.md
+```
+
+**验证**：最终文件行数 ≈ part1 + part2 + part3
+
+---
+
+## Task 5: 清理临时文件
+
+**命令**：
+```bash
+rm workspace/master_prompt/{work_id}/v{n}_part1.md
+rm workspace/master_prompt/{work_id}/v{n}_part2.md
+rm workspace/master_prompt/{work_id}/v{n}_part3.md
+```
+
+**说明**：清理临时 Part 文件，保持目录整洁。
+
+**预期输出**：
+```
+✅ Task 5 完成：临时文件已清理
+```
+
+---
+
+## Task 6: 生成元数据文件
+
+**目的**：记录版本信息、维度配置、冲突关系，支持智能增量更新。
+
+**命令**：
+```bash
+cat > workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}_meta.json << 'EOF'
+{
+  "version": "v{n}",
+  "work_id": "{work_id}",
+  "created_at": "{YYYY-MM-DD}",
+  "dimensions": {
+    "neural": {"version": "v10", "path": "extracted/neural/v10/"},
+    "narrative": {"version": "v6", "path": "extracted/narrative/v6/"},
+    ...（所有19个维度）
+  },
+  "conflicts": {
+    "narrative": ["rhythm"],
+    "neural": ["emotion"]
+  }
+}
+EOF
+```
+
+**字段说明**：
+
+1. **version**：主提示词版本号（如"v22"）
+2. **work_id**：作品ID（如"micang"）
+3. **created_at**：生成日期（YYYY-MM-DD格式）
+4. **dimensions**：维度配置
+   - key：维度名（如"neural"）
+   - value.version：维度报告版本号（如"v10"）
+   - value.path：extracted/路径（如"extracted/neural/v10/"）
+5. **conflicts**：冲突关系（由meta-integrator在整合时记录）
+   - key：维度名
+   - value：与之冲突的维度列表
+   - 无冲突时：`"conflicts": {}`
+
+**生成逻辑**：
+
+1. 从Step 2的扫描结果提取维度版本信息
+2. 从meta-integrator的整合结果提取冲突关系
+3. 如果meta-integrator未报告冲突，设置为空对象
+
+**预期输出**：
+```
+✅ Task 6 完成：元数据文件已生成
+```
+
+---
+
+### Step 5: 预估规模并推荐执行方式
+
+根据维度报告总行数：
+
+| 维度报告总行数 | 预估主提示词 | 推荐执行方式 |
+|:---|:---|:---|
+| <3000行 | <400行 | 当前会话直接执行 |
+| 3000-6000行 | 400-800行 | subagent 后台执行 |
+| >6000行 | >800行 | **新会话执行**（能看进度） |
+
+### Step 6: 向用户展示选择
+
+```
+计划已保存到：docs/plans/{filename}.md
+
+维度报告：{X} 行 → 预估主提示词：{Y} 行
+
+执行方式：
+
+1. **当前会话 subagent**
+   - 3个并行 subagent 生成 Part1/2/3
+   - 后台执行，完成后通知
+   - 缺点：看不到进度
+
+2. **新会话执行**（推荐：{如果>6000行}）
+   - 开新对话框，输入：执行计划 docs/plans/{filename}.md
+   - 每步都能看到进度
+   - 中断后可从断点继续
+
+选哪个？
+```
+
+### Step 7A: 如果用户选"当前会话 subagent"
+
+并行启动3个 subagent：
+
+```python
+Task(
+  subagent_type="general-purpose",
+  description="生成v{n} Part1规则层",
+  run_in_background=True,
+  prompt="读取计划文件 docs/plans/{filename}.md，执行 Task 1，生成 Part 1"
+)
+Task(
+  subagent_type="general-purpose",
+  description="生成v{n} Part2参数层",
+  run_in_background=True,
+  prompt="读取计划文件 docs/plans/{filename}.md，执行 Task 2，生成 Part 2"
+)
+Task(
+  subagent_type="general-purpose",
+  description="生成v{n} Part3蓝图层",
+  run_in_background=True,
+  prompt="读取计划文件 docs/plans/{filename}.md，执行 Task 3，生成 Part 3"
+)
+```
+
+等待完成后执行 Task 4（拼接）。
+
+### Step 7B: 如果用户选"新会话执行"
+
+告诉用户：
+
+```
+请开一个新的 Claude Code 会话，输入：
+
+执行计划 docs/plans/{filename}.md
+
+新会话会读取计划，按 Task 1 → 2 → 3 → 4 顺序执行。
+每完成一个 Task 会报告进度。
+```
+
+## 断点续传
+
+如果执行中断，检查哪些 part 文件已存在：
+
+```bash
+ls workspace/master_prompt/{work_id}/v{n}_part*.md
+```
+
+- part1 存在 → 从 Task 2 继续
+- part1 + part2 存在 → 从 Task 3 继续
+- 三个都存在 → 执行 Task 4（拼接）
+
+## 与 CLAUDE.md Skill 3 的关系
+
+本 skill 替换 CLAUDE.md 中的 Skill 3（整合主提示词）：
+- 旧版：直接启动 subagent，用户看不到进度
+- 新版：先生成计划文件，用户选择执行方式，支持断点续传
+
+---
+
+## 执行计划时的技术约束与最佳实践
+
+### 问题回顾（2026-03-01）
+
+在执行 micang v18 整合时，遇到以下问题导致浪费 1+ 小时：
+
+**问题现象**：
+- 连续多次调用工具但未提供必需参数
+- `Bash` 工具调用缺少 `command` 参数
+- `Edit` 工具调用缺少 `file_path`、`old_string`、`new_string` 参数
+- 导致连续失败，无法追加内容到文件
+
+**根本原因**：
+- 在思考如何追加内容时，忘记在工具调用中填写参数
+- 尝试多种方法（Write、Edit、Bash）但每次都构造错误
+
+### 最佳实践（强制执行）
+
+#### 1. 追加大量内容到文件
+
+**✅ 正确方法**：使用 Bash heredoc 语法
+
+```bash
+cat >> "path/to/file.md" << 'EOF'
+[大量内容，可以几千行]
+EOF
+```
+
+**优点**：
+- 一次性追加任意长度内容
+- 不需要找 old_string
+- 语法简单，不易出错
+
+**❌ 错误方法**：使用 Edit 工具追加
+
+```python
+Edit(
+  file_path="...",
+  old_string="文件末尾的某段文字",  # 需要精确匹配，容易出错
+  new_string="文件末尾的某段文字\n[新内容]"  # 需要重复 old_string
+)
+```
+
+**问题**：
+- 需要精确匹配文件末尾内容
+- 如果文件末尾有空行或格式问题，匹配失败
+- 不适合追加大量内容
+
+#### 2. 拼接多个文件
+
+**✅ 正确方法**：使用 cat 直接拼接
+
+```bash
+cat "file1.md" "file2.md" "file3.md" > "final.md"
+```
+
+**优点**：
+- 一条命令完成
+- 不需要读取文件内容
+- 速度快，不易出错
+
+**❌ 错误方法**：分别读取再 Write
+
+```python
+# 读取 file1
+content1 = Read("file1.md")
+# 读取 file2
+content2 = Read("file2.md")
+# 读取 file3
+content3 = Read("file3.md")
+# 拼接后写入
+Write("final.md", content1 + content2 + content3)
+```
+
+**问题**：
+- 需要多次工具调用
+- 如果文件很大，可能超出上下文限制
+- 容易在中间步骤出错
+
+#### 3. 工具调用检查清单
+
+**每次调用工具前，必须检查**：
+
+- [ ] 所有必需参数都已填写
+- [ ] 参数值不是占位符（如 `[content]`、`TODO`）
+- [ ] 文件路径使用绝对路径或正确的相对路径
+- [ ] 如果是 Bash 命令，`command` 参数已填写完整命令
+
+**常见错误示例**：
+
+```python
+# ❌ 错误：缺少 command 参数
+Bash()
+
+# ❌ 错误：缺少必需参数
+Edit()
+
+# ❌ 错误：参数是占位符
+Write(file_path="output.md", content="[TODO: 填写内容]")
+
+# ✅ 正确：所有参数完整
+Bash(command="wc -l file.md", description="统计行数")
+```
+
+#### 4. 执行计划时的进度显示
+
+**必须做**：
+- 每完成一个 Task，立即告知用户
+- 使用 TodoWrite 更新任务状态
+- 显示文件行数等可量化指标
+
+**格式示例**：
+
+```
+✅ Task 1 完成：Part 1 已生成（280行）
+⏳ Task 2 进行中：正在生成 Part 2...
+```
+
+**禁止**：
+- 长时间无输出
+- 连续失败后不解释原因
+- 完成后不显示结果统计
+
+#### 5. 分段写入策略（可选）
+
+如果单次 heredoc 内容过长（>5000行），可以分段追加：
+
+```bash
+# 第一段
+cat >> "file.md" << 'EOF'
+[第一部分内容，约2000行]
+EOF
+
+# 第二段
+cat >> "file.md" << 'EOF'
+[第二部分内容，约2000行]
+EOF
+
+# 第三段
+cat >> "file.md" << 'EOF'
+[第三部分内容，约1000行]
+EOF
+```
+
+**优点**：
+- 降低单次工具调用的复杂度
+- 每段完成后可以验证
+- 如果中断，可以从断点继续
+
+### 执行计划时的强制规则
+
+1. **优先使用 Bash heredoc 追加内容**，不要用 Edit 工具
+2. **优先使用 cat 拼接文件**，不要分别读取再写入
+3. **每次工具调用前检查参数完整性**
+4. **实时显示进度**，不要长时间无输出
+5. **如果连续失败 3 次，停下来分析原因**，不要盲目重试

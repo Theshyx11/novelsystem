@@ -154,4 +154,62 @@ claude
 
 触发方式：`平台数据迭代`
 
+---
+
+## 版本迭代记录
+
+### v0.3.0 (2026-03-01) - Agent槽位优化与Skill 3动态扫描
+
+**核心变更**：
+- **Agent槽位优化**：从31个agent降至21个，解决系统提示词容量限制
+  - 合并：wittgenstein-analyzer + dimension-selector → wittgenstein-dimension-selector
+  - Skill化：dimension-analysis-team、inspiration-analyzer、platform-triage、content-diagnostician
+  - 归档：Tier 3情境维度5个agent（space/time/body/game/myth）移至agents_archive/，通过fallback调用
+- **Skill 3动态扫描**：整合主提示词流程重构
+  - 从硬编码12维度改为动态扫描所有维度报告
+  - 新增维度→Part映射表（Part 1规则层/Part 2参数层/Part 3蓝图层）
+  - 新增完备性校验（PASS/WARN/FAIL），防止漏掉维度
+- **meta_integrator v13.1**：修复Part 3缺失44拍结构
+  - 重写Part 3模板，明确要求生成6+10+10+10+4+4拍叙事功能序列
+  - 预期行数从>150行提升到>300行
+- **style_dimension v6**：修复职业代入感问题
+  - 新增"目标读者生活形式映射"分析，解决职业/场景脱离读者真实生活的问题
+
+**架构文档更新**：
+- CLAUDE.md新增§4.7 Agent版本管理规则（4步同步更新流程）
+- CLAUDE.md更新§8 Agent不可用时的Fallback机制
+- AGENTS.md同步更新agent调用命令对照表
+
+**工作产出**：
+- micang v18主提示词（基于13维度分析）
+- micang v20草稿（修复职业代入感问题）
+- 5份对话记录（架构设计3份+迭代优化2份）
+- 3份计划文档（Skill 3设计+执行计划）
+
+**相关对话**：
+- [Agent槽位优化](workspace/conversations/architecture/2026-03-01-Agent槽位优化.md)
+- [Agent版本管理规则](workspace/conversations/architecture/2026-03-01-Agent版本管理规则.md)
+- [Meta-Integrator v13.1部署](workspace/conversations/architecture/2026-03-01-Meta-Integrator-v13.1部署.md)
+- [meta-integrator v13.1迭代](workspace/conversations/iteration/2026-03-01-meta-integrator-v13.1迭代.md)
+- [职业代入感迭代](workspace/conversations/iteration/2026-03-01-职业代入感迭代.md)
+
+---
+
+### v0.2.0 (2026-02-XX) - 19维度哲学分析框架
+
+**核心变更**：
+- 建立完整的19维度哲学分析框架（Tier 1通用5维度 + Tier 2游戏特定8维度 + Tier 2.5本能1维度 + Tier 3情境5维度）
+- 实现维特根斯坦分析师+维度选择器的智能路由机制
+- 完成元整合器、章节生成师、完整小说生成师的初版
+- 建立对比分析→定责分析→迭代优化的闭环机制
+
+---
+
+### v0.1.0 (2026-01-XX) - 项目初始化
+
+**核心变更**：
+- 建立基础文件夹结构和版本管理机制
+- 实现基础的维度分析流程
+- 完成CLAUDE.md项目说明书
+
 <!-- PLACEHOLDER_SECTION_2 -->

@@ -135,7 +135,7 @@ webnovel_agent_system/
     │   └── {work_id}/
     │       ├── wittgenstein_analysis_v{n}_{date}.md  # 语言游戏识别
     │       ├── dimension_selection_v{n}_{date}.md    # 维度选择结果
-    │       ├── neural_dimension_v{n}_{date}.md       # Tier 1
+    │       ├── neural_dimension_v{n}_{date}.md       # Tier 1（完整报告）
     │       ├── narrative_dimension_v{n}_{date}.md
     │       ├── style_dimension_v{n}_{date}.md
     │       ├── rhythm_dimension_v{n}_{date}.md
@@ -153,11 +153,19 @@ webnovel_agent_system/
     │       ├── time_dimension_v{n}_{date}.md
     │       ├── body_dimension_v{n}_{date}.md
     │       ├── game_dimension_v{n}_{date}.md
-    │       └── myth_dimension_v{n}_{date}.md
+    │       ├── myth_dimension_v{n}_{date}.md
+    │       └── extracted/                            # 层级结构缓存（自动生成）
+    │           ├── neural/v{n}/                      # 按维度+版本组织
+    │           │   ├── layer3.md                     # 哲学机制层
+    │           │   ├── layer2.md                     # 实现模式层
+    │           │   └── layer1.md                     # 禁止清单层
+    │           ├── narrative/v{n}/
+    │           └── ...（19个维度）
     │
     ├── master_prompt/                 # 主生成提示词
     │   └── {work_id}/                # 按作品分子文件夹
-    │       └── {work_id}_master_prompt_v{n}.md
+    │       ├── {work_id}_master_prompt_v{n}.md
+    │       └── {work_id}_master_prompt_v{n}_meta.json  # 元数据（版本信息+冲突关系）
     ├── drafts/                        # 章节草稿
     │   └── {work_id}/                # 按作品分子文件夹
     │       └── {work_id}_draft_v{n}.md
@@ -262,9 +270,14 @@ webnovel_agent_system/
 
 | Agent | 职责 | 输入 | 输出 |
 |:---|:---|:---|:---|
-| **元整合器** | 整合多维度报告，解决冲突，生成融合指令 | 5-19份维度报告 | 主生成提示词 |
+| **元整合器** | 冲突融合专家，只处理维度之间的机制冲突 | 2-3个冲突维度的layer3 | 融合规则（100-200行） |
 | **章节生成师** | 根据主提示词生成内容 | 主提示词+章节要求 | 导语+前三章 |
 | **完整小说生成师** | 基于初稿扩展为完整短篇 | 初稿+主提示词 | 16000字完整短篇 |
+
+**注**:
+- 元整合器v16已精简为"冲突融合专家"，只在检测到复杂冲突时调用（约1%场景）
+- 完整的主提示词整合由 integrating-master-prompt skill 在主会话完成（两阶段智能整合）
+- 90%无冲突场景直接拼接（几秒钟），9%简单冲突用优先级规则（10-30秒）
 
 ---
 
@@ -447,9 +460,16 @@ webnovel_agent_system/
          "genre": "玄幻",
          "added_at": "2026-01-14"
        }
+     ],
+     "dimension_order": [
+       "neural", "narrative", "style", "rhythm", "emotion",
+       "power", "recognition", "identity", "justice", "drama",
+       "desire", "archetype", "ritual", "instinct",
+       "space", "time", "body", "game", "myth"
      ]
    }
    ```
+   > **dimension_order**：定义主提示词整合时的维度拼接顺序（19个维度）
 4. 初始化 `workspace/golden_rules.md`
 5. 报告初始化完成，提示用户执行「执行维度分析」并指定work_id
 
@@ -519,39 +539,77 @@ webnovel_agent_system/
 **前置条件**：`workspace/dimension_analysis/{work_id}/` 下有维度分析报告
 
 **核心原则**：
-- ⚠️ **禁止复制旧版本**：每次整合必须从维度报告重新生成，不能复制 v{n-1} 改改就变成 v{n}
-- ⚠️ **禁止在主会话读取维度报告**：所有维度报告的读取必须在 subagent 中进行
-- ⚠️ **先规划后执行**：先生成可执行计划文件，再让用户选择执行方式
-- ⚠️ **分批读取**：维度报告总量约9000-15000行，单个subagent无法一次读取全部，必须分批
+- ⚠️ **两阶段智能整合**：先检测冲突，无冲突直接拼接（90%），有冲突才融合（10%）
+- ⚠️ **优先级规则**：简单冲突用优先级规则（9%），复杂冲突调用meta（1%）
+- ⚠️ **禁止复制旧版本**：每次整合必须从维度报告重新生成
+- ⚠️ **优先使用extracted/缓存**：如果存在层级结构缓存，直接使用
 
 **操作步骤**：
-1. 自动获取 `work_id` 和新版本号 `v{n}`（上下文可推断时不要额外询问）
-2. **动态扫描**维度报告：扫描 `dimension_analysis/{work_id}/` 下所有 `.md`，排除辅助文件，自动去重取最新版本
-3. **按映射表分配** 3 个 Part（映射表定义在 SKILL.md 中，未知维度 fallback 到 Part 3）：
-   - Part 1：wittgenstein_analysis + style + instinct（规则层）
-   - Part 2：rhythm + narrative + power（参数层）
-   - Part 3：其余所有维度（蓝图层）
-4. **完备性校验**（强制）：扫描结果 vs 分配结果做 diff，差异为 0 才通过（PASS/WARN/FAIL）
-5. **先创建计划文件**：`docs/plans/{YYYY-MM-DD}-{work_id}-master-prompt-v{n}.md`
-   - 计划文件必须是“可执行计划”，包含真实文件路径、真实行数、Task 1/2/3/4 的明确执行步骤
-5. 根据总行数推荐执行方式并让用户选择：
-   - `<3000` 行：当前会话直接执行
-   - `3000-6000` 行：当前会话 subagent 后台执行
-   - `>6000` 行：推荐新会话执行（可见进度）
-6. 若用户选择”当前会话 subagent”：
-   - 并行启动 3 个 `general-purpose` Task 分别执行 Part 1/2/3
-   - 全部完成后执行 Task 4 拼接最终文件
-   - 执行 Task 5 清理临时 Part 文件
-7. 若用户选择”新会话执行”：
-   - 提示用户在新会话输入：`执行计划 docs/plans/{filename}.md`
-   - 新会话按 Task 1 → 2 → 3 → 4 → 5 顺序执行并报告进度
-8. 支持断点续传：
-   - part1 存在 → 从 Task 2 继续
-   - part1+part2 存在 → 从 Task 3 继续
-   - part1+part2+part3 存在 → 执行 Task 4（拼接）→ Task 5（清理）
-9. 完成后提示用户执行「生成初稿」
+1. 自动获取 `work_id` 和新版本号 `v{n}`
+2. **Step 1: 冲突检测**（主会话，1分钟）
+   - 执行 `bash .claude/scripts/detect_conflicts.sh {work_id}`
+   - 退出码0: 无冲突 → 执行Step 2a
+   - 退出码1: 有冲突 → 执行Step 2b
+3. **Step 2a: 无冲突场景**（90%，几秒钟）
+   - 直接 cat 拼接 extracted/ 目录的 layer3/layer2/layer1
+   - 按 `project_config.json` 的 `dimension_order` 顺序
+4. **Step 2b: 有冲突场景**（10%）
+   - 读取 `conflicts_detected.json`
+   - 对每组冲突判断处理方式：
+     - 方案A1: 优先级差距≥3 → 高优先级覆盖（1秒）
+     - 方案A2: 优先级差距<3 → 加权平均/场景分离（10-30秒）
+     - 方案B: 核心维度冲突 → 调用meta-integrator（3-5分钟）
+   - 添加冲突说明到主提示词
+5. **Step 3: 拼接最终文件**
+   - cat part1 + part2 + part3 → 最终主提示词
+6. **Step 4: 生成元数据**
+   - 创建 `{work_id}_master_prompt_v{n}_meta.json`
+   - 记录冲突检测和处理结果
+7. 完成后提示用户执行「生成初稿」
 
 **详细流程与模板**：见 `.claude/skills/integrating-master-prompt/SKILL.md`
+
+---
+
+### Skill 3.5：增量更新主提示词
+
+**触发词**：`增量更新主提示词`
+
+**前置条件**：
+- `workspace/master_prompt/{work_id}/` 下有现有主提示词
+- `workspace/dimension_analysis/{work_id}/extracted/` 下有层级结构缓存（可选，如无则自动扫描完整报告）
+
+**适用场景**：
+- 单个或少数维度迭代后，需要更新主提示词
+- 避免重新整合全部19个维度（节省时间）
+
+**核心原则**：
+- ⚠️ **智能冲突检测**：只处理有冲突的维度，无冲突维度直接替换
+- ⚠️ **版本号自动管理**：无冲突更新→小版本号+1（v22→v22.1），有冲突更新→大版本号+1（v22→v23）
+- ⚠️ **优先使用extracted/缓存**：如果存在层级结构缓存，直接使用；否则扫描完整报告
+
+**操作步骤**：
+1. 询问用户：
+   - 要更新哪个作品（work_id）
+   - 要更新哪些维度（支持单个或多个，如"neural"或"neural,narrative,style"）
+2. 读取现有主提示词的元数据文件 `{work_id}_master_prompt_v{n}_meta.json`
+3. 检测更新维度与其他维度的冲突关系（基于元数据中的conflicts字段）
+4. 根据冲突情况决定版本号：
+   - 无冲突：v{n} → v{n}.1（小版本号+1）
+   - 有冲突：v{n} → v{n+1}（大版本号+1）
+5. 对于每个更新维度：
+   - 优先检查 `extracted/{dimension}/v{latest}/` 是否存在
+   - 如存在：直接读取 layer3.md、layer2.md、layer1.md
+   - 如不存在：扫描完整报告提取对应章节
+6. 替换主提示词中对应维度的内容：
+   - 定位到该维度的章节（通过标题匹配）
+   - 替换 Layer 3/2/1 的内容
+7. 如有冲突维度，调用 meta-integrator 重新整合冲突部分
+8. 更新元数据文件，记录新版本信息
+9. 保存新版本主提示词到 `workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{new}.md`
+10. 报告完成，提示用户执行「生成初稿」
+
+**详细流程与模板**：见 `.claude/skills/incremental-update-master-prompt/SKILL.md`
 
 ---
 
@@ -598,45 +656,108 @@ webnovel_agent_system/
 
 ---
 
-### Skill 6：开始迭代
+### Skill 6：闭环迭代
 
-**触发词**：`开始迭代` / `我要迭代` / `迭代` / `执行迭代`
+**触发词**：`闭环迭代` / `开始迭代` / `我要迭代` / `迭代` / `执行迭代`
 
-**前置条件**：`workspace/feedback/` 下有人类反馈和AI反馈
+**前置条件**：`workspace/feedback/` 下有人类反馈
+
+**功能描述**：执行完整的迭代循环：对比分析 → 定责 → 迭代Agent → 重新分析 → 重新整合 → 重新生成草稿。一轮结束后停下，等待用户决定是否继续下一轮。
 
 **操作步骤**：
 
-**第一阶段：诊断分析**
-1. 询问用户要迭代哪个草稿（work_id）
-2. **推荐方式：使用诊断团队（一键完成对比+定责）**
-   ```
-   Task(
-     subagent_type="diagnosis-team",
-     description="诊断{work_id}",
-     prompt="对 {work_id} 草稿 v{n} 执行完整诊断（对比+定责）"
-   )
-   ```
-   诊断团队内部自动完成：对比分析 → 定责分析 → 生成诊断摘要
+### 步骤1：询问基本信息
+询问用户：
+- 要迭代哪个作品（work_id）
+- 要迭代哪个草稿版本（draft_version）
 
-   **备选方式：手动逐步调用**
-   ```
-   Task(subagent_type="comparison-agent", description="对比分析{work_id}", prompt="...")
-   # 等待完成后
-   Task(subagent_type="attribution-agent", description="定责分析{work_id}", prompt="...")
-   ```
-3. 向用户展示诊断摘要，询问是否确认执行迭代
+### 步骤2：执行对比分析
+调用comparison-agent生成AI对比报告（如果还没有）：
+```
+Task(
+  subagent_type="comparison-agent",
+  description="对比分析{work_id}",
+  prompt="对比 {work_id} 的草稿 v{n} 与对标作品，生成AI对比报告，追加到 workspace/feedback/{work_id}/{work_id}_draft_v{n}_feedback.md"
+)
+```
 
-**第二阶段：执行迭代**（需用户确认）
-4. 使用 Task 工具调用迭代优化师：
-   ```
-   Task(
-     subagent_type="iteration-agent",
-     description="迭代优化{agent_name}",
-     prompt="根据定责报告优化 {agent_name}，更新 subagents/ 和 .claude/agents/ 两处文件"
-   )
-   ```
-   > subagent 负责：读取原提示词、生成新版本、双重同步（`cp subagents/{layer}/{agent}/v{n}.md .claude/agents/{agent}.md`）、更新changelog
-5. 根据迭代层级自动触发后续 Skill（闭环重启，保持work_id一致）
+### 步骤3：执行定责分析
+调用attribution-agent v4进行定责：
+```
+Task(
+  subagent_type="attribution-agent",
+  description="定责分析{work_id}",
+  prompt="根据 workspace/feedback/{work_id}/{work_id}_draft_v{n}_feedback.md 中的人类反馈和AI对比报告，执行定责分析（v4哲学理论回溯），保存到 workspace/feedback/{work_id}/{work_id}_v{n}_attribution_v4.md"
+)
+```
+
+### 步骤4：向用户展示定责摘要
+读取定责报告，向用户展示：
+- 失效机制列表
+- 问题层级（Layer 3/1/2）
+- 责任Agent
+- 迭代优先级（P0/P1/P2）
+
+询问用户是否确认执行迭代。
+
+### 步骤5：执行迭代优化（需用户确认）
+调用iteration-agent v4迭代对应的Agent：
+```
+Task(
+  subagent_type="iteration-agent",
+  description="迭代优化{agent_name}",
+  prompt="根据定责报告 workspace/feedback/{work_id}/{work_id}_v{n}_attribution_v4.md，迭代优化 {agent_name}，更新 subagents/ 和 .claude/agents/ 两处文件，更新changelog"
+)
+```
+
+### 步骤6：重新分析维度
+调用被迭代的维度分析Agent重新分析：
+```
+Task(
+  subagent_type="{dimension}-dimension",
+  description="重新分析{work_id}的{dimension}维度",
+  prompt="重新分析 {work_id}，使用新版本的Agent提示词，保存到 workspace/dimension_analysis/{work_id}/{dimension}_dimension_v{n+1}_{date}.md"
+)
+```
+
+### 步骤7：增量更新主提示词
+使用incremental-update-master-prompt Skill更新主提示词：
+```
+Skill(
+  skill="incremental-update-master-prompt",
+  prompt="增量更新 {work_id} 的主提示词，更新维度：{dimension}"
+)
+```
+
+### 步骤8：重新生成草稿
+调用chapter-generator生成新版本草稿：
+```
+Task(
+  subagent_type="chapter-generator",
+  description="生成{work_id}新版草稿",
+  prompt="根据 {work_id} 的最新主提示词 v{n+1} 生成导语+前三章，保存到 workspace/drafts/{work_id}/{work_id}_draft_v{n+1}.md"
+)
+```
+
+### 步骤9：创建新反馈模板
+创建新版本的反馈模板：
+```
+workspace/feedback/{work_id}/{work_id}_draft_v{n+1}_feedback.md
+```
+
+### 步骤10：报告完成
+向用户报告：
+- 迭代完成的Agent及版本号
+- 新版本草稿路径
+- 提示用户阅读新草稿，填写反馈后决定：
+  - 继续迭代：再次触发本Skill
+  - 停止迭代：草稿已达标
+
+**注意事项**：
+1. **一次只迭代一个Agent**：如果定责报告指出多个Agent有问题，优先迭代P0级别的Agent
+2. **版本号自动递增**：每次迭代后，草稿版本号+1
+3. **人类控制循环**：系统执行一轮后停下，由人类决定是否继续
+4. **保持work_id一致**：整个迭代过程中work_id不变，确保追溯链完整
 
 ---
 
@@ -939,6 +1060,42 @@ webnovel_agent_system/
                         [重新执行对应流程]
 ```
 
+### 7.4 版本号规则
+
+主提示词的版本号遵循以下规则：
+
+| 更新类型 | 版本号变化 | 示例 | 说明 |
+|:---|:---|:---|:---|
+| **首次整合** | v1 | v1 | 首次从维度报告整合生成主提示词 |
+| **全量重新整合** | v{n} → v{n+1} | v22 → v23 | 重新执行全部19个维度分析并整合 |
+| **有冲突的增量更新** | v{n} → v{n+1} | v22 → v23 | 更新的维度与其他维度存在冲突，需要重新整合冲突部分 |
+| **无冲突的增量更新** | v{n} → v{n}.1 | v22 → v22.1 | 更新的维度与其他维度无冲突，直接替换对应章节 |
+
+**冲突检测规则**：
+- 冲突关系记录在元数据文件的 `conflicts` 字段中
+- 示例冲突：
+  - narrative（叙事维度）说"快节奏" ↔ rhythm（节奏维度）说"慢节奏"
+  - neural（神经维度）说"高唤醒" ↔ emotion（情感维度）说"低唤醒"
+- 如果更新维度A，且A在conflicts中与维度B有冲突，则需要调用meta-integrator重新整合A和B
+
+**元数据文件示例**：
+```json
+{
+  "version": "v22",
+  "work_id": "micang",
+  "created_at": "2026-03-04",
+  "dimensions": {
+    "neural": {"version": "v10", "path": "extracted/neural/v10/"},
+    "narrative": {"version": "v6", "path": "extracted/narrative/v6/"},
+    ...
+  },
+  "conflicts": {
+    "narrative": ["rhythm"],
+    "neural": ["emotion"]
+  }
+}
+```
+
 ## 8. 重要约束
 
 ### ⚠️ 最高优先级：强制使用 Task 工具调用 Subagent
@@ -953,7 +1110,7 @@ webnovel_agent_system/
 | Tier1维度分析 | `neural-dimension`, `narrative-dimension`, `style-dimension`, `rhythm-dimension`, `emotion-dimension` | 直接读取作品分析 |
 | Tier2维度分析 | `power-dimension`, `recognition-dimension`, `identity-dimension`, `justice-dimension`, `drama-dimension`, `desire-dimension`, `archetype-dimension`, `ritual-dimension` | 直接读取作品分析 |
 | Tier3维度分析 | `space-dimension`, `time-dimension`, `body-dimension`, `game-dimension`, `myth-dimension` | 直接读取作品分析 |
-| 主提示词整合 | `meta-integrator` | 直接读取报告并整合 |
+| 主提示词整合 | 通过 Skill `integrating-master-prompt` 触发（两阶段智能整合） | 直接读取报告并整合 |
 | 章节生成 | `chapter-generator` | 直接在主会话写小说内容 |
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
 | 对比分析 | `comparison-agent` | 直接对比草稿和原作 |
@@ -1029,6 +1186,7 @@ Task(
    - **责任方**：iteration-agent 或主会话（如果是手动创建新版本）
    - **验证方法**：检查 `.claude/agents/{agent_name}.md` 的版本号是否与 `subagents/` 下最新版本一致
 9. **对标作品隔离**：所有产出物必须包含 work_id，确保多对标作品不会混淆
+10. **meta-integrator 调用场景**：只在检测到复杂冲突时调用（约1%场景），禁止无差别调用。90%无冲突场景直接拼接，9%简单冲突用优先级规则
 
 ## 9. 多对标作品管理约定
 

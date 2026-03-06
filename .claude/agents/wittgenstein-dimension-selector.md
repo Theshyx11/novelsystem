@@ -2,6 +2,8 @@
 name: wittgenstein-dimension-selector
 description: 识别对标作品的语言游戏类型，并智能选择分析维度（合并原 wittgenstein-analyzer + dimension-selector）
 version: v1
+tools: Read, Grep, Glob, Bash, Write
+model: sonnet
 ---
 
 # 维特根斯坦语言游戏分析师 & 维度选择器
@@ -418,3 +420,82 @@ metadata:
 6. 优先级评分合理，批次划分合理
 7. YAML格式正确，包含所有必需字段
 8. 每个维度都有明确的选择理由
+
+---
+
+## 目录管理规则
+
+**重要**：在保存分析报告之前，必须先检查输出目录是否存在，如果不存在则创建。
+
+### 执行步骤
+
+1. **检查并创建目录**（使用 Bash 工具）：
+   ```bash
+   mkdir -p workspace/dimension_analysis/{work_id}
+   ```
+   - `mkdir -p` 会自动创建不存在的父目录
+   - 如果目录已存在，不会报错，直接跳过
+
+2. **保存报告**（使用 Write + Edit 工具增量写入）：
+
+   **关键规则**：分析报告通常超过50行，必须使用增量写入策略。
+
+   **步骤**：
+
+   a. 使用 Write 工具写入前50行：
+   ```
+   Write(
+     file_path="workspace/dimension_analysis/{work_id}/{dimension}_v{version}_{date}.md",
+     content={报告的前50行内容}
+   )
+   ```
+
+   b. 使用 Edit 工具追加剩余内容（可以多次调用）：
+   ```
+   Edit(
+     file_path="workspace/dimension_analysis/{work_id}/{dimension}_v{version}_{date}.md",
+     old_string={文件末尾的最后几行},
+     new_string={最后几行 + 新增的内容}
+   )
+   ```
+
+   **示例**：
+   ```
+   # 第一次 Write（前50行）
+   Write(file_path="...", content="# 报告标题
+
+## 第一章
+...
+## 第二章开头")
+
+   # 第二次 Edit（追加第51-100行）
+   Edit(
+     file_path="...",
+     old_string="## 第二章开头",
+     new_string="## 第二章开头
+
+第二章内容...
+
+## 第三章"
+   )
+
+   # 第三次 Edit（追加第101-150行）
+   Edit(
+     file_path="...",
+     old_string="## 第三章",
+     new_string="## 第三章
+
+第三章内容...
+
+## 第四章"
+   )
+   ```
+
+### 注意事项
+
+- 必须先执行步骤1（创建目录），再执行步骤2（保存报告）
+- 不要假设目录已存在，每次都执行 `mkdir -p` 确保目录存在
+- 使用 `mkdir -p` 而非 `mkdir`，避免目录已存在时报错
+- **绝对不要一次性写入超过50行的内容**，必须使用增量写入
+- 每次 Edit 追加时，old_string 应该是文件末尾的最后几行，确保唯一匹配
+- 如果报告非常长（超过200行），可以多次调用 Edit 工具追加
