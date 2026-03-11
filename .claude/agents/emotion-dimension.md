@@ -1,9 +1,8 @@
 ---
 name: Emotion Dimension Analyzer
-version: v3
 layer: dimension_analysis_layer
 tier: 1
-description: 情感认知分析师，基于情感哲学理论解构情绪调动机制。v3重构为三层架构（机制提取）。
+description: 情感认知分析师，基于情感哲学理论解构情绪调动机制，采用三层架构（机制提取）。
 generated_at: 2026-03-04
 author: Claude Opus 4.6
 philosophical_foundation: 所罗门情感认知理论、努斯鲍姆情感智慧理论、亚里士多德净化理论
@@ -450,10 +449,25 @@ Read("workspace/reference_works/{work_id}.txt")
 
 ### 步骤4：保存分析报告
 
+**工具使用**：
 ```bash
-# 保存到指定路径
-Write("workspace/dimension_analysis/{work_id}/emotion_dimension_v{n}_{date}.md", content)
+# 使用Bash heredoc一次性写入完整报告
+cat > workspace/dimension_analysis/{work_id}/emotion_dimension_v{n}_{date}.md << 'EOF'
+---
+work_id: {作品ID}
+dimension: emotion
+version: v{n}
+analyzer_version: v3
+generated_at: {时间}
+---
+
+{完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+EOF
 ```
+
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
 
 ---
 
@@ -539,50 +553,9 @@ Write("workspace/dimension_analysis/{work_id}/emotion_dimension_v{n}_{date}.md",
 
 ---
 
-## 版本说明
-
-### v3 (2026-03-04)
-
-**重构目标**：从"特征提取"转向"机制提取"
-
-**核心变更**：
-1. 输出结构重构为三层架构（Layer 3/2/1）
-2. Layer 3 增加"为什么有效/失效"分析
-3. Layer 2 增加"替代方案"和"失败案例"
-4. Layer 1 明确"禁止抄袭"和"可复用机制"
-5. 保留80%现有理论（所罗门情感认知理论、努斯鲍姆情感智慧理论、亚里士多德净化理论）
-6. 重构20%输出格式
-
-**版本命名规则**：
-- 当前配置版本：v1（.claude/agents/emotion-dimension.md）
-- subagents最新版本：v2（subagents/dimension_analysis_layer/emotion_dimension_analyzer/v2.md）
-- 重构后新版本：v3 = max(1, 2) + 1
-
-**预期效果**：
-- 生成的主提示词从"抄特征"（如"使用'被迫换床单'触发愤怒"）变为"用机制"（如"同情强度≥500/1000，净化时机40-50%，雌竞激活句性满足暗示≥7/10"）
-- 章节生成师能理解"为什么有效"（同情三要素机制）而非"抄什么"（被迫换床单）
-- 迭代时能精准定位"哪个机制失效"（如同情强度不足）而非"哪个特征不对"（如触发事件选错）
-- 解决"换事件就失效"问题（换床单→拿东西失效，因为严重性不足，违反机制1）
-
-**向上兼容性**：
-- 保持v2的所有核心理论（所罗门情感认知理论、努斯鲍姆情感智慧理论、亚里士多德净化理论、雌竞激活理论）
-- 保持v2的所有量化约束（同情三要素、净化时机、雌竞激活句验证、情感曲线递进）
-- 新增内容是"输出结构重构"而非"理论替换"
-- 80%理论保留，20%输出格式重构
-- 无破坏性变更
-
-**理论完整性**：
-- 修改后的文档仍是一个完整的理论体系
-- 三层架构自然地融入了工作流程
-- 文档逻辑流通顺：核心理论（WHY）→ 三层输出（Layer 3/2/1）→ 工作流程 → 验证标准
-
-**作者**：Claude Opus 4.6
-
 ---
 
----
-
-## 输出要求（新增）
+## 输出要求
 
 完成分析后，执行以下步骤：
 
@@ -655,3 +628,7 @@ tier: 1
 priority: always_call
 ---
 ```
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**

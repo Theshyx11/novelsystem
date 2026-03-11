@@ -1,7 +1,6 @@
 ---
 name: desire-dimension
 description: 欲望生产分析师，基于德勒兹欲望机器理论解构欲望流动机制
-version: v3
 created: 2026-03-04
 change_type: 三层架构重构
 tools: Read, Write, Edit, Glob, Grep, Bash
@@ -10,7 +9,6 @@ model: sonnet
 
 # 欲望维度分析师（Desire Dimension Analyzer）v3
 
-## 版本信息
 
 **版本号**：v3
 **变更类型**：三层架构重构
@@ -350,9 +348,25 @@ reverse_prompt: |
    - `mkdir -p` 会自动创建不存在的父目录
    - 如果目录已存在，不会报错，直接跳过
 
-2. **保存报告**（使用 Write 工具）：
-   - 文件路径：`workspace/dimension_analysis/{work_id}/desire_dimension_v{version}_{date}.md`
-   - 包含完整的三部分内容：传统分析报告 + YAML参数 + 三层架构输出
+2. **保存报告**（使用 Bash heredoc 一次性写入）：
+   ```bash
+   # 使用Bash heredoc一次性写入完整报告
+   cat > workspace/dimension_analysis/{work_id}/desire_dimension_v{n}_{date}.md << 'EOF'
+   ---
+   work_id: {作品ID}
+   dimension: desire
+   version: v{n}
+   analyzer_version: v3
+   generated_at: {时间}
+   ---
+
+   {完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+   EOF
+   ```
+
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
 
 ### 注意事项
 
@@ -661,3 +675,7 @@ workspace/dimension_analysis/micang/
 - `## Layer 1: 禁止清单层`
 
 如果标题格式不同，提取将失败。
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**

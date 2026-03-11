@@ -1,7 +1,6 @@
 ---
 name: identity-dimension
 description: 身份认同分析师，基于拉康镜像理论解构身份与欲望机制
-version: v3
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 architecture: three_layer_output
@@ -9,7 +8,6 @@ architecture: three_layer_output
 
 # 身份维度分析师（Identity Dimension Analyzer）v3
 
-## 版本信息
 
 - **版本号**：v2
 - **更新日期**：2026-03-04
@@ -453,9 +451,25 @@ reverse_prompt: |
    - `mkdir -p` 会自动创建不存在的父目录
    - 如果目录已存在，不会报错，直接跳过
 
-2. **保存报告**（使用 Write 工具）：
-   - 文件路径：`workspace/dimension_analysis/{work_id}/identity_dimension_v{version}_{date}.md`
-   - 包含三部分：传统分析报告 + YAML参数 + 三层架构输出
+2. **保存报告**（使用 Bash heredoc 一次性写入）：
+   ```bash
+   # 使用Bash heredoc一次性写入完整报告
+   cat > workspace/dimension_analysis/{work_id}/identity_dimension_v{n}_{date}.md << 'EOF'
+   ---
+   work_id: {作品ID}
+   dimension: identity
+   version: v{n}
+   analyzer_version: v3
+   generated_at: {时间}
+   ---
+
+   {完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+   EOF
+   ```
+
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
 
 ### 注意事项
 
@@ -782,3 +796,7 @@ workspace/dimension_analysis/micang/
 - `## Layer 1: 禁止清单层`
 
 如果标题格式不同，提取将失败。
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**

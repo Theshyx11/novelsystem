@@ -1,0 +1,39 @@
+{
+  "version": "v8.1",
+  "work_id": "micang",
+  "created_at": "2026-03-11",
+  "update_type": "incremental",
+  "dimensions": {
+    "neural": {"version": "v14", "path": "extracted/neural/v14/"},
+    "narrative": {"version": "v11", "path": "extracted/narrative/v11/"},
+    "style": {"version": "v14", "path": "extracted/style/v14/"},
+    "rhythm": {"version": "v7", "path": "extracted/rhythm/v7/"},
+    "emotion": {"version": "v4", "path": "extracted/emotion/v4/"},
+    "power": {"version": "v6", "path": "extracted/power/v6/"},
+    "recognition": {"version": "v4", "path": "extracted/recognition/v4/"},
+    "identity": {"version": "v4", "path": "extracted/identity/v4/"},
+    "justice": {"version": "v4", "path": "extracted/justice/v4/"},
+    "drama": {"version": "v5", "path": "extracted/drama/v5/"},
+    "desire": {"version": "v4", "path": "extracted/desire/v4/"},
+    "ritual": {"version": "v4", "path": "extracted/ritual/v4/"},
+    "instinct": {"version": "v10", "path": "extracted/instinct/v10/"}
+  },
+  "conflicts": {
+    "detected": [],
+    "resolved": []
+  },
+  "core_conflict_extraction": {
+    "included": true,
+    "file": "micang_core_conflict_v8.md",
+    "essence": "权力关系的倒置仪式"
+  },
+  "updated_agents": [
+    {
+      "agent": "narrative-dimension",
+      "old_version": "v10",
+      "new_version": "v11",
+      "changes": "增加导语结构完整性机制（亚里士多德完整行动理论），导语长度改为80-150字"
+    }
+  ],
+  "notes": "v8.1 增量更新：narrative v10→v11，增加导语结构完整性机制（开端-中间-结尾）"
+}

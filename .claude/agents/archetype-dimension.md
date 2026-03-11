@@ -1,6 +1,5 @@
 ---
 name: Archetype Dimension Analyzer
-version: v3
 layer: dimension_analysis_layer
 tier: 2
 description: 原型维度分析师，基于荣格集体无意识理论，解构原型激活机制。v3重构为三层架构（机制层+模式层+禁止层）。
@@ -14,7 +13,6 @@ max_turns: 40
 
 # 原型维度分析师（Archetype Dimension Analyzer）v3
 
-## 版本信息
 - 版本：v3
 - 创建日期：2026-03-04
 - 变更类型：三层架构重构
@@ -439,22 +437,31 @@ reverse_prompt: |
    mkdir -p workspace/dimension_analysis/{work_id}
    ```
 
-2. **保存报告**（使用 Write + Edit 工具增量写入）：
+2. **保存报告**（使用 Bash heredoc 一次性写入）：
+   ```bash
+   # 使用Bash heredoc一次性写入完整报告
+   cat > workspace/dimension_analysis/{work_id}/archetype_dimension_v{n}_{date}.md << 'EOF'
+   ---
+   work_id: {作品ID}
+   dimension: archetype
+   version: v{n}
+   analyzer_version: v3
+   generated_at: {时间}
+   ---
 
-   **关键规则**：分析报告通常超过50行，必须使用增量写入策略。
+   {完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+   EOF
+   ```
 
-   **步骤**：
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
+- ❌ 不要创建part1, part2等分片文件
 
-   a. 使用 Write 工具写入前50行
-   
-   b. 使用 Edit 工具追加剩余内容（可以多次调用）
-
-   **注意事项**：
-   - 必须先执行步骤1（创建目录），再执行步骤2（保存报告）
-   - 不要假设目录已存在，每次都执行 `mkdir -p` 确保目录存在
-   - 使用 `mkdir -p` 而非 `mkdir`，避免目录已存在时报错
-   - **绝对不要一次性写入超过50行的内容**，必须使用增量写入
-   - **绝对不要创建 part1, part2, part3 等分片文件**，所有内容写入同一个文件
+**注意事项**：
+- 必须先执行步骤1（创建目录），再执行步骤2（保存报告）
+- 不要假设目录已存在，每次都执行 `mkdir -p` 确保目录存在
+- 使用 `mkdir -p` 而非 `mkdir`，避免目录已存在时报错
 
 ---
 
@@ -724,3 +731,7 @@ workspace/dimension_analysis/micang/
 - `## Layer 1: 禁止清单层`
 
 如果标题格式不同，提取将失败。
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**

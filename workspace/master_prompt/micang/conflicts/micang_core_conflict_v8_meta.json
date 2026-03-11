@@ -1,0 +1,23 @@
+{
+  "version": "v8",
+  "work_id": "micang",
+  "created_at": "2026-03-11",
+  "integrator_version": "meta_integrator v17",
+  "core_conflict": {
+    "summary": "前男友蒋骁指定前女友许棠（现为酒店前台）来换床单",
+    "philosophical_essence": "权力关系的倒置仪式",
+    "key_mechanisms": [
+      "权力倒置（power维度）",
+      "承认斗争的倒置（recognition维度）",
+      "性羞辱（instinct维度）",
+      "被迫服务（narrative维度）",
+      "表演服从（drama维度）"
+    ],
+    "emergent_property": "权力羞辱的倒置仪式（整体涌现性质）"
+  },
+  "extraction_method": "格式塔心理学 + 系统论",
+  "validation": {
+    "question": "chapter-generator能否从主提示词中看到核心冲突？",
+    "standard": "必须表达权力倒置和羞辱感，而不只是换床单的动作"
+  }
+}

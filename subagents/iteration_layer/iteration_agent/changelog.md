@@ -536,3 +536,53 @@ v2.1 缺少超长文件处理策略，默认假设所有文件都可以用 Write
 3. 执行"外科手术"
 4. 生成新版
 5. 记录变更
+
+## v4.1 (2026-03-07)
+
+### 核心变更
+- 修复矛盾指令：统一文件保存策略为 Bash heredoc
+- 删除"使用Write工具"的错误指令（line 422）
+- 删除"使用Edit工具更新changelog"的错误指令（line 428）
+
+### 触发问题
+- iteration-agent 执行时出现 "Bash failed: The required parameter 'command' is missing" 错误
+- 提示词同时要求使用 Write 工具和 Bash heredoc，导致执行混乱
+
+### 根本原因
+- 步骤5要求"必须使用Bash heredoc"，但约束1要求"使用Write工具"
+- 矛盾指令导致 agent 不知道该用哪个工具，可能尝试调用 Bash 但构造失败
+
+### 解决方案
+- 统一为 Bash heredoc 策略（因为新版本文件通常>1000行，Write 会超限）
+- 约束1改为："使用Bash heredoc一次性写入"
+- 约束3改为："使用Bash heredoc追加changelog"
+
+### 预期效果
+- 消除 Bash 参数错误
+- 提升迭代执行效率和稳定性
+
+## v4.2 (2026-03-08)
+
+### 核心变更
+- 修复Bash工具调用方式：明确command参数格式
+- 将所有 ```bash 代码块示例改为实际的工具调用格式
+- 在约束中增加Bash工具调用示例
+
+### 触发问题
+- iteration-agent 执行时仍然出现 "Bash failed: The required parameter 'command' is missing" 错误
+- v4.1的修复不完整，提示词中没有明确说明如何调用Bash工具
+
+### 根本原因
+- 提示词中使用 ```bash 代码块作为示例，但没有说明这是工具调用格式
+- Agent看到"使用Bash heredoc"但不知道如何构造Bash工具的command参数
+- 缺少实际的工具调用示例：`Bash(command="...", description="...")`
+
+### 解决方案
+- 步骤5：将 ```bash 代码块改为 Bash工具调用示例
+- 步骤6：同样改为 Bash工具调用示例
+- 约束1/2/3：增加具体的工具调用格式示例
+
+### 预期效果
+- 彻底消除 Bash 参数错误
+- Agent能够正确调用Bash工具，传递command参数
+- 提升迭代执行的稳定性

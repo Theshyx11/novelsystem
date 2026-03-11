@@ -1,0 +1,55 @@
+{
+  "version": "v5.1",
+  "work_id": "micang",
+  "created_at": "2026-03-09",
+  "based_on": "v5",
+  "updated_dimensions": ["neural v13→v14", "instinct v7→v8"],
+  "update_reason": "迭代优化：neural修复机制4理论冲突（差异化重复），instinct增加载体多样性清单",
+  "dimensions": {
+    "neural": {"version": "v14", "path": "extracted/neural/v14/"},
+    "narrative": {"version": "v9", "path": "extracted/narrative/v9/"},
+    "style": {"version": "v12", "path": "extracted/style/v12/"},
+    "rhythm": {"version": "v7", "path": "extracted/rhythm/v7/"},
+    "emotion": {"version": "v4", "path": "extracted/emotion/v4/"},
+    "power": {"version": "v6", "path": "extracted/power/v6/"},
+    "recognition": {"version": "v4", "path": "extracted/recognition/v4/"},
+    "identity": {"version": "v4", "path": "extracted/identity/v4/"},
+    "justice": {"version": "v4", "path": "extracted/justice/v4/"},
+    "drama": {"version": "v4", "path": "extracted/drama/v4/"},
+    "desire": {"version": "v4", "path": "extracted/desire/v4/"},
+    "ritual": {"version": "v4", "path": "extracted/ritual/v4/"},
+    "instinct": {"version": "v8", "path": "extracted/instinct/v8/"}
+  },
+  "conflicts": {
+    "detected": [
+      {
+        "dimension_a": "instinct",
+        "dimension_b": "power",
+        "type": "keyword",
+        "keyword_a": "显性",
+        "keyword_b": "隐性",
+        "layer": "layer3",
+        "resolved": true,
+        "resolution": "方案A1（高优先级覆盖）",
+        "priority_a": 8,
+        "priority_b": 5,
+        "note": "instinct v8移除'显性'关键词，冲突可能已消失，但保留记录"
+      },
+      {
+        "dimension_a": "instinct+neural",
+        "dimension_b": "narrative",
+        "type": "keyword",
+        "keyword_a": "压缩",
+        "keyword_b": "留白",
+        "layer": "layer1",
+        "resolved": true,
+        "resolution": "方案A2（加权平均）",
+        "priority_a": 8,
+        "priority_b": 9,
+        "weight_a": 0.47,
+        "weight_b": 0.53,
+        "note": "neural v14优化'压缩'机制（差异化重复），但关键词仍存在，沿用已有加权方案"
+      }
+    ]
+  }
+}

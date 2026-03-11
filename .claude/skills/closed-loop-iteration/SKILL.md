@@ -8,12 +8,12 @@
 - `执行迭代`
 
 ## 功能描述
-执行完整的迭代循环：对比分析 → 定责 → 迭代Agent → 重新分析 → 重新整合 → 重新生成草稿。
+执行完整的迭代循环：诊断根本原因 → 质疑原理 → 重构Agent → 重新分析 → 重新整合 → 重新生成草稿。
 一轮结束后停下，等待用户决定是否继续下一轮。
 
 ## 前置条件
 - `workspace/drafts/{work_id}/` 下有草稿文件
-- `workspace/feedback/{work_id}/` 下有人类反馈
+- `workspace/feedback/{work_id}/drafts/` 下有人类反馈
 
 ## 操作步骤
 
@@ -22,42 +22,42 @@
 - 要迭代哪个作品（work_id）
 - 要迭代哪个草稿版本（draft_version）
 
-### 步骤2：执行对比分析
-调用comparison-agent生成AI对比报告（如果还没有）：
+### 步骤2：执行诊断分析
+调用diagnostic-agent诊断根本原因：
 ```
 Task(
-  subagent_type="comparison-agent",
-  description="对比分析{work_id}",
-  prompt="对比 {work_id} 的草稿 v{n} 与对标作品，生成AI对比报告，追加到 workspace/feedback/{work_id}/{work_id}_draft_v{n}_feedback.md"
+  subagent_type="diagnostic-agent",
+  description="诊断{work_id}",
+  prompt="根据 workspace/feedback/{work_id}/drafts/{work_id}_draft_v{n}_feedback.md 中的人类反馈，诊断根本原因，保存到 workspace/feedback/{work_id}/diagnostics/{work_id}_v{n}_diagnostic_v6.md"
 )
 ```
 
-### 步骤3：执行定责分析
-调用attribution-agent v4进行定责：
+### 步骤3：执行哲学质疑
+调用philosopher-agent质疑原理：
 ```
 Task(
-  subagent_type="attribution-agent",
-  description="定责分析{work_id}",
-  prompt="根据 workspace/feedback/{work_id}/{work_id}_draft_v{n}_feedback.md 中的人类反馈和AI对比报告，执行定责分析（v4哲学理论回溯），保存到 workspace/feedback/{work_id}/{work_id}_v{n}_attribution_v4.md"
+  subagent_type="philosopher-agent",
+  description="质疑{work_id}原理",
+  prompt="根据诊断报告 workspace/feedback/{work_id}/diagnostics/{work_id}_v{n}_diagnostic_v6.md，质疑相关Agent的哲学基础，保存到 workspace/feedback/{work_id}/philosophers/{work_id}_v{n}_philosopher_v6.md"
 )
 ```
 
-### 步骤4：向用户展示定责摘要
-读取定责报告，向用户展示：
-- 失效机制列表
+### 步骤4：向用户展示质疑摘要
+读取质疑报告，向用户展示：
+- 哲学质疑要点
 - 问题层级（Layer 3/1/2）
 - 责任Agent
-- 迭代优先级（P0/P1/P2）
+- 重构建议
 
-询问用户是否确认执行迭代。
+询问用户是否确认执行重构。
 
-### 步骤5：执行迭代优化（需用户确认）
-调用iteration-agent v4迭代对应的Agent：
+### 步骤5：执行架构重构（需用户确认）
+调用architect-agent重构对应的Agent：
 ```
 Task(
-  subagent_type="iteration-agent",
-  description="迭代优化{agent_name}",
-  prompt="根据定责报告 workspace/feedback/{work_id}/{work_id}_v{n}_attribution_v4.md，迭代优化 {agent_name}，更新 subagents/ 和 .claude/agents/ 两处文件，更新changelog"
+  subagent_type="architect-agent",
+  description="重构{agent_name}",
+  prompt="根据质疑报告 workspace/feedback/{work_id}/philosophers/{work_id}_v{n}_philosopher_v6.md，从哲学原理重构 {agent_name}，更新 subagents/ 和 .claude/agents/ 两处文件，更新changelog"
 )
 ```
 
@@ -93,7 +93,7 @@ Task(
 ### 步骤9：创建新反馈模板
 创建新版本的反馈模板：
 ```
-workspace/feedback/{work_id}/{work_id}_draft_v{n+1}_feedback.md
+workspace/feedback/{work_id}/drafts/{work_id}_draft_v{n+1}_feedback.md
 ```
 
 ### 步骤10：报告完成
@@ -110,8 +110,8 @@ workspace/feedback/{work_id}/{work_id}_draft_v{n+1}_feedback.md
 闭环迭代完成！
 
 本轮迭代摘要：
-- 迭代Agent：neural-dimension v10 → v11
-- 问题层级：Layer 1（禁止清单不完整）
+- 重构Agent：neural-dimension v10 → v11
+- 问题层级：Layer 3（哲学机制层）
 - 新版草稿：workspace/drafts/micang/micang_draft_v2.md
 
 请阅读新版草稿，然后决定：

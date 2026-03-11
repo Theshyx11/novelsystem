@@ -50,7 +50,7 @@ Task(
 作品文件：{作品路径}
 对标作品：{对标路径}
 
-请生成分诊报告，保存到 workspace/feedback/{work_id}/{work_id}_platform_triage_v{n}_{date}.md"
+请生成分诊报告，保存到 workspace/feedback/{work_id}/diagnostics/{work_id}_platform_triage_v{n}_{date}.md"
 )
 ```
 
@@ -77,12 +77,12 @@ Task(
   description="诊断{work_id}{科室名}",
   prompt="你的角色定义在 subagents/diagnosis_layer/content_diagnostician/v1.md，请先读取该文件作为你的系统提示词，然后执行以下任务：
 
-根据分诊报告 workspace/feedback/{work_id}/{work_id}_platform_triage_v{n}_{date}.md 中的分诊指令{N}，对 {work_id} 进行{科室名}诊断。
+根据分诊报告 workspace/feedback/{work_id}/diagnostics/{work_id}_platform_triage_v{n}_{date}.md 中的分诊指令{N}，对 {work_id} 进行{科室名}诊断。
 
 作品文件：{作品路径}
 对标作品：{对标路径}
 
-请生成诊断报告，保存到 workspace/feedback/{work_id}/{work_id}_diagnosis_{科室}_{date}.md"
+请生成诊断报告，保存到 workspace/feedback/{work_id}/diagnostics/{work_id}_diagnosis_{科室}_{date}.md"
 )
 ```
 
@@ -102,18 +102,19 @@ Task(
 
 ### Step 7: 执行迭代（需用户确认）
 
-用户确认后，调用迭代流程：
+用户确认后，调用迭代流程（新的三步流程）：
 
-1. 如诊断报告已包含充分的责任追溯，可跳过 attribution-agent，直接调用 iteration-agent
-2. 否则先调用 attribution-agent 做定责，再调用 iteration-agent
+1. diagnostic-agent：诊断根本原因
+2. philosopher-agent：质疑原理的哲学基础
+3. architect-agent：从哲学原理重构Agent
 
 ```
 Task(
   subagent_type="general-purpose",
-  description="迭代优化{agent_name}",
-  prompt="你的角色定义在 subagents/iteration_layer/iteration_agent/ 下最新版本，请先读取该文件作为你的系统提示词，然后执行以下任务：
+  description="重构{agent_name}",
+  prompt="你的角色定义在 subagents/iteration_layer/architect_agent/ 下最新版本，请先读取该文件作为你的系统提示词，然后执行以下任务：
 
-根据诊断报告 workspace/feedback/{work_id}/{work_id}_diagnosis_{科室}_{date}.md 优化 {agent_name}。
+根据诊断报告 workspace/feedback/{work_id}/diagnostics/{work_id}_diagnosis_{科室}_{date}.md 重构 {agent_name}。
 更新 subagents/ 和 .claude/agents/ 两处文件。"
 )
 ```
@@ -141,4 +142,4 @@ Agent 迭代完成。后续步骤：
    - 留存科：点击→15秒→30秒（前200字）
    - 沉浸科：30秒→60秒（200-400字）
    - 追读科：60秒→触底+书架（400字-结尾+整体）
-4. **与迭代层共享管线**：诊断完成后复用 attribution-agent → iteration-agent 的现有流程
+4. **与迭代层共享管线**：诊断完成后复用 diagnostic-agent → philosopher-agent → architect-agent 的现有流程

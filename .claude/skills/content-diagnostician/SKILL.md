@@ -22,7 +22,7 @@ Skill 只负责编排和用户交互，诊断分析的重活交给 general-purpo
 需要以下信息（如上下��已有则跳过询问）：
 
 1. **work_id**：要诊断哪个作品
-2. **分诊报告路径**：`workspace/feedback/{work_id}/{work_id}_platform_triage_v{n}_{date}.md`
+2. **分诊报告路径**：`workspace/feedback/{work_id}/diagnostics/{work_id}_platform_triage_v{n}_{date}.md`
 3. **分诊指令编号**：要执行哪条分诊指令（或"全部"）
 4. **科室名**：点击科 / 留存科 / 沉浸科 / 追读科
 
@@ -42,12 +42,12 @@ Task(
   description="诊断{work_id}{科室名}",
   prompt="你的角色定义在 subagents/diagnosis_layer/content_diagnostician/v1.md，请先读取该文件作为你的系统提示词，然后执行以下任务：
 
-根据分诊报告 workspace/feedback/{work_id}/{work_id}_platform_triage_v{n}_{date}.md 中的分诊指令{N}，对 {work_id} 进行{科室名}诊断。
+根据分诊报告 workspace/feedback/{work_id}/diagnostics/{work_id}_platform_triage_v{n}_{date}.md 中的分诊指令{N}，对 {work_id} 进行{科室名}诊断。
 
 作品文件：{作品路径}
 对标作品：{对标路径}
 
-请生成诊断报告，保存到 workspace/feedback/{work_id}/{work_id}_diagnosis_{科室}_{date}.md"
+请生成诊断报告，保存到 workspace/feedback/{work_id}/diagnostics/{work_id}_diagnosis_{科室}_{date}.md"
 )
 ```
 
@@ -68,9 +68,10 @@ Task(
 
 ### Step 5: 后续衔接
 
-用户确认后，衔接迭代流程：
-- 如诊断报告已包含充分的责任追溯，可跳过 attribution-agent，直接调用 iteration-agent
-- 否则先调用 attribution-agent 做定责，再调用 iteration-agent
+用户确认后，衔接迭代流程（新的三步流程）：
+- diagnostic-agent：诊断根本原因
+- philosopher-agent：质疑原理的哲学基础
+- architect-agent：从哲学原理重构Agent
 - 迭代完成后按 CLAUDE.md 约定的两步重新生成流程提示用户
 
 ## 注意事项
@@ -82,4 +83,4 @@ Task(
    - 沉浸科：30秒→60秒（200-400字）
    - 追读科：60秒→触底+书架（400字-结尾+整体）
 3. **诊断报告版本管理**：文件名包含日期，不覆盖旧报告
-4. **与迭代层共享管线**：诊断完成后复用 attribution-agent → iteration-agent 的现有流程
+4. **与迭代层共享管线**：诊断完成后复用 diagnostic-agent → philosopher-agent → architect-agent 的现有流程

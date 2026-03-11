@@ -45,7 +45,7 @@ bash .claude/scripts/detect_conflicts.sh {work_id}
 
 **输出**:
 - 退出码0: 无冲突
-- 退出码1: 有冲突，生成 `workspace/master_prompt/{work_id}/conflicts_detected.json`
+- 退出码1: 有冲突，生成 `workspace/master_prompt/{work_id}/conflicts/conflicts_detected.json`
 
 ### Step 2a: 无冲突场景（90%）- 直接拼接
 
@@ -79,7 +79,7 @@ rm v{n}_part1.md v{n}_part2.md v{n}_part3.md
 如果Step 1退出码=1，读取冲突详情:
 
 ```bash
-cat workspace/master_prompt/{work_id}/conflicts_detected.json
+cat workspace/master_prompt/{work_id}/conflicts/conflicts_detected.json
 ```
 
 **分析冲突类型**:
@@ -124,7 +124,7 @@ Agent(
 
 冲突信息:
   work_id: {work_id}
-  冲突类型: {从conflicts_detected.json读取}
+  冲突类型: {从conflicts/conflicts_detected.json读取}
   冲突维度:
     - 维度A: {dimensionA} v{n}, 优先级{p1}
       layer3_path: workspace/dimension_analysis/{work_id}/extracted/{dimensionA}/v{n}/layer3.md
@@ -132,7 +132,7 @@ Agent(
       layer3_path: workspace/dimension_analysis/{work_id}/extracted/{dimensionB}/v{n}/layer3.md
 
 请生成融合规则，保存到:
-workspace/master_prompt/{work_id}/conflict_resolution_{dimensionA}_vs_{dimensionB}.md
+workspace/master_prompt/{work_id}/conflicts/conflict_resolution_{dimensionA}_vs_{dimensionB}.md
 """
 )
 ```
@@ -148,8 +148,8 @@ workspace/master_prompt/{work_id}/conflict_resolution_{dimensionA}_vs_{dimension
 cat ... > v{n}_part1.md
 
 # 如果有冲突融合规则，插入到part1末尾
-if [ -f conflict_resolution_*.md ]; then
-  cat conflict_resolution_*.md >> v{n}_part1.md
+if [ -f conflicts/conflict_resolution_*.md ]; then
+  cat conflicts/conflict_resolution_*.md >> v{n}_part1.md
 fi
 
 # 生成part2和part3

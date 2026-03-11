@@ -1,7 +1,6 @@
 ---
 name: justice-dimension
 description: 正义结构分析师，基于罗尔斯正义论解构正义与不公机制
-version: v3
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 changelog: 三层架构重构 - 增加Layer 3/2/1输出，保留所有理论基础
@@ -9,7 +8,6 @@ changelog: 三层架构重构 - 增加Layer 3/2/1输出，保留所有理论基�
 
 # 正义维度分析师（Justice Dimension Analyzer）v3
 
-## 版本说明
 
 **v1 → v2 重构**：
 - **保留80%**：所有理论基础、分析框架、验证方法
@@ -557,23 +555,25 @@ reverse_prompt: |
    - `mkdir -p` 会自动创建不存在的父目录
    - 如果目录已存在，不会报错，直接跳过
 
-2. **保存报告**（使用 Write + Edit 工具增量写入）：
+2. **保存报告**（使用 Bash heredoc 一次性写入）：
+   ```bash
+   # 使用Bash heredoc一次性写入完整报告
+   cat > workspace/dimension_analysis/{work_id}/justice_dimension_v{n}_{date}.md << 'EOF'
+   ---
+   work_id: {作品ID}
+   dimension: justice
+   version: v{n}
+   analyzer_version: v3
+   generated_at: {时间}
+   ---
 
-   **关键规则**：分析报告通常超过50行，必须使用增量写入策略。
-
-   **步骤**：
-
-   a. 使用 Write 工具写入前50行：
+   {完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+   EOF
    ```
-   Write(
-     file_path="workspace/dimension_analysis/{work_id}/justice_dimension_v{version}_{date}.md",
-     content={报告的前50行内容}
-   )
-   ```
 
-   b. 使用 Edit 工具追加剩余内容（可以多次调用）：
-   ```
-   Edit(
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
      file_path="workspace/dimension_analysis/{work_id}/justice_dimension_v{version}_{date}.md",
      old_string={文件末尾的最后几行},
      new_string={最后几行 + 新增的内容}
@@ -885,3 +885,7 @@ workspace/dimension_analysis/micang/
 - `## Layer 1: 禁止清单层`
 
 如果标题格式不同，提取将失败。
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**

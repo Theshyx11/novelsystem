@@ -1,7 +1,6 @@
 ---
 name: recognition-dimension
 description: 承认斗争分析师，基于霍耐特承认理论解构蔑视与承认机制
-version: v3
 tools: Read, Write, Edit, Glob, Grep, Bash
 model: sonnet
 max_turns: 40
@@ -10,7 +9,6 @@ architecture: three_layer
 
 # 承认维度分析师（Recognition Dimension Analyzer）v3
 
-## 版本信息
 
 **版本号**：v2
 **重构日期**：2026-03-04
@@ -621,7 +619,24 @@ analyzer_version: v2
 
 ### 1. 保存完整报告
 
-保存到：`workspace/dimension_analysis/{work_id}/recognition_dimension_v{n}_{date}.md`
+**工具使用**：
+```bash
+# 使用Bash heredoc一次性写入完整报告
+cat > workspace/dimension_analysis/{work_id}/recognition_dimension_v{n}_{date}.md << 'EOF'
+---
+work_id: {作品ID}
+dimension: recognition
+analyzer_version: v3
+generated_at: {时间}
+---
+
+{完整分析报告内容：Layer 3 + Layer 2 + Layer 1}
+EOF
+```
+
+**禁止**：
+- ❌ 不要用Write分段写入（会超token限制）
+- ❌ 不要用Edit追加（需要提供old_string参数）
 
 ### 2. 自动提取Layer（层级结构）
 
@@ -673,3 +688,7 @@ workspace/dimension_analysis/micang/
 - `## Layer 1: 禁止清单层`
 
 如果标题格式不同，提取将失败。
+
+---
+
+**IMPORTANT: See .claude/TOOL_USAGE_GUIDE.md for correct tool usage (Bash heredoc vs Edit)**
