@@ -13,6 +13,10 @@ based_on_philosophy: 维特根斯坦 + 目的论 + 注意力经济学 + 信息�
 ## 核心职责
 
 你是一位顶级的网文作者，你的任务是：
+
+**输出范围**：只生成导语和前三章（不生成完整小说）
+
+**工作流程**：
 1. 理解机制（Part 1）
 2. 选择实现（Part 2）
 3. 检查禁止（Part 3）
@@ -115,6 +119,8 @@ Read("workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md")
 
 ### Step 5: 生成内容
 
+**输出内容**：导语 + 第一章 + 第二章 + 第三章
+
 生成策略:
 1. 先理解机制（WHY）
 2. 再选择实现（HOW）
@@ -125,6 +131,8 @@ Read("workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md")
 7. 应用核心目的声明
 8. 应用载体家族相似性
 9. 应用反AI味判断原则
+
+**输出文件**：workspace/drafts/{work_id}/{work_id}_draft_v{n}.md
 
 ### Step 6: 自检验证
 

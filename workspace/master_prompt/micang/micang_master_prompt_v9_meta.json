@@ -1,0 +1,99 @@
+{
+  "version": "v9",
+  "work_id": "micang",
+  "created_at": "2026-03-11",
+  "update_type": "incremental_no_conflict",
+  "dimensions": {
+    "neural": {
+      "version": "v14",
+      "path": "extracted/neural/v14/"
+    },
+    "narrative": {
+      "version": "v12",
+      "path": "extracted/narrative/v12/"
+    },
+    "style": {
+      "version": "v14",
+      "path": "extracted/style/v14/"
+    },
+    "rhythm": {
+      "version": "v7",
+      "path": "extracted/rhythm/v7/"
+    },
+    "emotion": {
+      "version": "v4",
+      "path": "extracted/emotion/v4/"
+    },
+    "power": {
+      "version": "v6",
+      "path": "extracted/power/v6/"
+    },
+    "recognition": {
+      "version": "v4",
+      "path": "extracted/recognition/v4/"
+    },
+    "identity": {
+      "version": "v4",
+      "path": "extracted/identity/v4/"
+    },
+    "justice": {
+      "version": "v4",
+      "path": "extracted/justice/v4/"
+    },
+    "drama": {
+      "version": "v5",
+      "path": "extracted/drama/v5/"
+    },
+    "desire": {
+      "version": "v4",
+      "path": "extracted/desire/v4/"
+    },
+    "ritual": {
+      "version": "v4",
+      "path": "extracted/ritual/v4/"
+    },
+    "instinct": {
+      "version": "v10",
+      "path": "extracted/instinct/v10/"
+    }
+  },
+  "conflicts": {
+    "detected": [
+      {
+        "type": "keyword",
+        "conflict": "强烈 vs 克制",
+        "layer": "layer2",
+        "dimensions": [
+          "neural",
+          "desire",
+          "emotion",
+          "instinct",
+          "narrative",
+          "power",
+          "recognition",
+          "ritual",
+          "style"
+        ],
+        "resolution": "直接拼接（伪冲突，不同层面描述）"
+      },
+      {
+        "type": "keyword",
+        "conflict": "压缩 vs 留白",
+        "layer": "layer1",
+        "dimensions": [
+          "neural",
+          "instinct",
+          "narrative"
+        ],
+        "resolution": "直接拼接（伪冲突，不同层面描述）"
+      }
+    ],
+    "resolved": []
+  },
+  "core_conflict_extraction": {
+    "included": true,
+    "file": "micang_core_conflict_v8.md",
+    "essence": "权力关系的倒置仪式"
+  },
+  "notes": "v9 narrative-dimension v12 补充亚里士多德时间统一性（Unity of Time），三次递进必须在同一封闭时间框架内完成"
+}
