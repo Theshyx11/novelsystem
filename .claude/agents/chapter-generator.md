@@ -91,7 +91,7 @@ Read("workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md")
 **核心原理**: 导语是索引层，只提供"谁+什么冲突+为什么抓人"
 
 **导语定义**:
-- 导语 ≠ 第一章
+- 导语 ≠ 01
 - 导语 = 索引层（快速定位核心冲突）
 - 导语长度 ≤ 150字
 - 导语省略 = 过程细节、场景描写、心理活动
@@ -119,7 +119,7 @@ Read("workspace/master_prompt/{work_id}/{work_id}_master_prompt_v{n}.md")
 
 ### Step 5: 生成内容
 
-**输出内容**：导语 + 第一章 + 第二章 + 第三章
+**输出内容**：导语 + 01 + 02 + 03
 
 生成策略:
 1. 先理解机制（WHY）
