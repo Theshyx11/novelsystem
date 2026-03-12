@@ -138,9 +138,32 @@ Layer 1（禁止清单）保持不变。
 
 ### 步骤9：保存文件
 
+**⚠️ 重要：必须使用分段写入避免大文件写入失败**
+
+由于重建的 Agent 提示词通常 20-50KB，必须使用 Bash heredoc 分两次写入：
+
+**第一步：写入前半部分**
+```bash
+cat > subagents/dimension_analysis_layer/{agent_name}_analyzer/v{n+1}.md << 'EOF'
+{提示词的前半部分，约到 Part 2 的中间位置}
+EOF
+```
+
+**第二步：追加后半部分**
+```bash
+cat >> subagents/dimension_analysis_layer/{agent_name}_analyzer/v{n+1}.md << 'EOF'
+{提示词的后半部分，从 Part 2 中间到结尾}
+EOF
+```
+
+**第三步：同步到运行时配置**
+```bash
+cp subagents/dimension_analysis_layer/{agent_name}_analyzer/v{n+1}.md .claude/agents/{agent_name}.md
+```
+
 保存到两个位置：
-1. `subagents/dimension_analysis_layer/{agent_name}_analyzer/v{n+1}.md`
-2. `.claude/agents/{agent_name}.md`
+1. `subagents/dimension_analysis_layer/{agent_name}_analyzer/v{n+1}.md`（分段写入）
+2. `.claude/agents/{agent_name}.md`（复制）
 
 ### 步骤10：更新changelog
 

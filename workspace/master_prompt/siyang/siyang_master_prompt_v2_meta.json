@@ -1,0 +1,49 @@
+{
+  "version": "v2",
+  "work_id": "siyang",
+  "created_at": "2026-03-12",
+  "dimensions": {
+    "neural": {"version": "v15", "path": "extracted/neural/v15/"},
+    "narrative": {"version": "v1", "path": "extracted/narrative/v1/"},
+    "style": {"version": "v1", "path": "extracted/style/v1/"},
+    "rhythm": {"version": "v7", "path": "extracted/rhythm/v7/"},
+    "emotion": {"version": "v4", "path": "extracted/emotion/v4/"},
+    "power": {"version": "v6", "path": "extracted/power/v6/"},
+    "recognition": {"version": "v1", "path": "extracted/recognition/v1/"},
+    "identity": {"version": "v1", "path": "extracted/identity/v1/"},
+    "justice": {"version": "v3", "path": "extracted/justice/v3/"},
+    "drama": {"version": "v5", "path": "extracted/drama/v5/"},
+    "desire": {"version": "v1", "path": "extracted/desire/v1/"},
+    "instinct": {"version": "v10", "path": "extracted/instinct/v10/"}
+  },
+  "conflicts": {
+    "detected": [
+      {
+        "dimension_a": "desire",
+        "dimension_b": "instinct",
+        "type": "keyword",
+        "keyword_a": "直接",
+        "keyword_b": "含蓄",
+        "layer": "layer1",
+        "priority_a": 4,
+        "priority_b": 8,
+        "resolved": true,
+        "resolution": "方案A1（高优先级覆盖）- 保留instinct的含蓄策略"
+      },
+      {
+        "dimension_a": "drama",
+        "dimension_b": "narrative",
+        "type": "keyword",
+        "keyword_a": "爆发",
+        "keyword_b": "持续",
+        "layer": "layer1",
+        "priority_a": 4,
+        "priority_b": 9,
+        "resolved": true,
+        "resolution": "方案A1（高优先级覆盖）- 保留narrative的持续策略"
+      }
+    ]
+  },
+  "updated_dimensions": ["rhythm", "neural", "emotion"],
+  "iteration_trigger": "philosopher-agent v6质疑报告"
+}

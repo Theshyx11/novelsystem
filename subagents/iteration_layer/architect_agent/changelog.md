@@ -1,5 +1,46 @@
 # architect-agent Changelog
 
+## v5.1 (2026-03-12)
+
+### 紧急修复：大文件写入失败
+
+**触发原因**：
+- architect-agent 在重建维度 Agent 时遇到写入失败
+- 重建的 Agent 提示词通常 20-50KB，一次性写入超出系统限制
+- 与维度分析 Agent 遇到的问题相同
+
+**核心变更**：
+
+1. **步骤9：保存文件**
+   - 旧：直接保存到两个位置（未指定写入方式）
+   - 新：明确要求使用 Bash heredoc 分段写入
+
+2. **分段写入模式**
+   ```bash
+   # 第一步：写入前半部分
+   cat > file << 'EOF'
+   {前半部分}
+   EOF
+
+   # 第二步：追加后半部分
+   cat >> file << 'EOF'
+   {后半部分}
+   EOF
+
+   # 第三步：复制到运行时配置
+   cp subagents/.../v{n}.md .claude/agents/{name}.md
+   ```
+
+**预期效果**：
+- architect-agent 能够成功保存重建的 Agent 提示词
+- 避免因大文件写入失败而浪费时间
+
+**文件变更**：
+- 更新：`subagents/iteration_layer/architect_agent/v5.md`（步骤9）
+- 更新：`.claude/agents/architect-agent.md`（步骤9）
+
+---
+
 ## v5 (2026-03-08)
 
 ### 重大重构：从iteration-agent到architect-agent
