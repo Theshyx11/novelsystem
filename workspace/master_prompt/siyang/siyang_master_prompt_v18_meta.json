@@ -1,0 +1,248 @@
+{
+  "version": "v18",
+  "work_id": "siyang",
+  "work_title": "如何饲养一只听话魅魔（对标作品）",
+  "story_title": "全新原创故事（龙族·苏念·陵·焰）",
+  "created_at": "2026-03-19",
+  "agent": "master-prompt-integrator-v2.1",
+  "spec_version": "v3.0",
+  "creation_mode": "全新角色设定",
+  "creation_note": "v18与v17核心区别：所有角色名、世界观设定、具体情节均为原创。从13个维度的机制提取角色原型（回避型非人类→龙族·陵；依赖型非人类→龙族·焰；善意付出者→苏念），不抄对标作品任何姓名/金额/情节。",
+  "character_derivation": {
+    "source": "从instinct维度layer2高强度替代方案2（龙族契约）派生",
+    "protagonist": {
+      "derived_from": "对标作品的'善意付出者'机制原型",
+      "name": "苏念",
+      "gender": "female",
+      "role": "第一人称叙述者，竞拍者，善意付出者",
+      "key_traits": ["系统性低估陵的感情", "不反击不解释", "以放手为最高权力表达"]
+    },
+    "character_a": {
+      "derived_from": "攻击性阴影+回避型依恋+生物本能抗拒型机制",
+      "name": "陵",
+      "gender": "male",
+      "species": "龙族",
+      "role": "攻击性阴影，双生兄弟（哥哥），被竞拍者，回避型依恋",
+      "instinct_mechanism": "龙族认主本能（保护主人+龙息联结），但意志拒绝承认",
+      "emotion_external": "颈侧鳞纹（不可伪装的情绪外显器，替代对标作品的尾巴）"
+    },
+    "character_b": {
+      "derived_from": "依赖性阴影+本能过度型+感激→偏执机制",
+      "name": "焰",
+      "gender": "male",
+      "species": "龙族",
+      "role": "依赖性阴影，双生弟弟，被救助者，讨好→偏执轨迹"
+    }
+  },
+  "world_building_derivation": {
+    "ownership_mechanism": {
+      "original": "黑市+契约书",
+      "new": "异族拍卖行+龙晶契约",
+      "mechanism_preserved": "持有者对非人类有庇护协议权（制度性权力），放弃=真实权力获得"
+    },
+    "sacrifice_form": {
+      "original": "花光800万积蓄+卖房",
+      "new": "花光560万积蓄竞拍陵+典当家传玉石+借债救焰",
+      "mechanism_preserved": "不可逆的沉没成本递增结构，每次牺牲都有可量化代价"
+    },
+    "instinct_carrier": {
+      "original": "尾巴（情绪外显）+咬痕+气味",
+      "new": "鳞纹（情绪外显，无法伪装）+龙息联结+龙族认主本能",
+      "mechanism_preserved": "不可言说之物通过可见的生物特征被展示；话语否认但身体泄露"
+    }
+  },
+  "dimensions": {
+    "neural": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/neural/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三套身体反应词公式（A/B/C系，已适配新角色：A系=苏念，B系=陵，C系=焰）",
+        "间歇性强化结构（负向确认→微小反差→负向强化→意外失守）",
+        "奖励节点位置（1/3, 1/2, 2/3, 3/4, 结尾）",
+        "章节最后一句必须用A系或B系身体词结尾"
+      ]
+    },
+    "narrative": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/narrative/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "情感投资沉没成本递增结构（560万→典当玉石→借债，每次加倍）",
+        "镜像对比：焰作为对照组（200-300%差距）",
+        "蔡格尼克多线悬置（已解决:未解决 = 1:1到2:1）",
+        "制衡式闭环均衡结局",
+        "开篇前20字≥2个冲突点，≤150字完成第一场景"
+      ]
+    },
+    "style": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/style/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "奇幻外壳+现实内核（龙族设定只做放大器/合法化）",
+        "匮乏性表达（用失去而非获得表达变化）",
+        "口嫌体正直双层语言机制（陵：话语嫌弃+鳞纹诚实）",
+        "经济叙事精度（具体金额，读者月薪3-5倍）",
+        "对话标签五种类型混用规则"
+      ]
+    },
+    "rhythm": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/rhythm/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "情绪曲线：中→波谷→上行→峰值→收束",
+        "峰终定律：峰值80-90%处，结尾平静温暖",
+        "高/中/低速区间40/45/15分布",
+        "闪回规则：≤150字，触发式，增加沉没成本信息",
+        "章节长度：标准200-300字，高潮≤400字，结尾≤200字"
+      ]
+    },
+    "emotion": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/emotion/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "延迟净化（70-85%处释放，积累强度≥9/10）",
+        "倒置同情：道德愤慨（而非嫉妒）驱动读者站苏念",
+        "回避→焦虑型依恋转变（陵维持纯度≥8/10到60%全文）",
+        "认知失调：客观行为事实型（典当玉石行为）优先于解释",
+        "牺牲可见性：被动发现型（苏念不主动表功）",
+        "崩溃必须有≥2个身体特征（含鳞纹外显）"
+      ]
+    },
+    "identity": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/identity/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "身份错位-延迟揭示结构（苏念误读陵身份的过程）",
+        "无意识泄露-裂缝机制（控制节奏：施压×2→泄露×1，泄露=鳞纹变化）",
+        "牺牲-不可知机制（苏念不主动让陵知道她的牺牲）",
+        "欲望三角中介机制（焰作为欲望竞争中介）"
+      ]
+    },
+    "drama": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/drama/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "前后台差距机制（陵前台=嫌弃，后台=依恋）",
+        "三阶段渐进崩溃：身体载体（鳞纹）→行为载体→语言载体",
+        "龙晶作为前台叙事终结器（苏念放弃龙晶=触发陵自我揭示）",
+        "竞争者入场时机（全文1/2处后）",
+        "双崩溃镜像：陵（过度压抑）↔焰（过度暴露）"
+      ]
+    },
+    "power": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/power/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "权力基石：竞拍+龙晶=庇护协议权（制度性权力）",
+        "三层权力结构：制度权力（苏念）/实际嫌弃（陵）/真实情感权力（苏念不自知）",
+        "双生制衡机制（焰作为完美替代者摧毁陵的不可替代性）",
+        "纳什均衡结局：两只龙互相制衡才会稳定",
+        "苏念放弃龙晶=获得真实权力"
+      ]
+    },
+    "recognition": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/recognition/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三重承认剥夺：爱的承认+团结承认+法律承认",
+        "对照组承认（焰的感激放大多巴胺）",
+        "撤退式承认斗争（放手触发反转，绕过回避型防御）",
+        "承认过度补偿：焰的讨好型病态依附",
+        "亲密观众效应（苏念独特性提升承认价值）"
+      ]
+    },
+    "desire": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/desire/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "双引擎欲望流动（陵线+焰线交替推进）",
+        "五层欲望同时激活：占有/被认可/拯救/对比嫉妒/窥探",
+        "微连接+硬切断节奏（给小满足，立刻打断更大问题）",
+        "三个BwO高点：苏念典当玉石/陵崩溃哭泣/焰讨好变偏执",
+        "双引擎交接时机：全文1/2处"
+      ]
+    },
+    "justice": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/justice/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三层嵌套不公：制度不公+关系不公+存在不公",
+        "非暴力渐进型正义恢复（救助→放手→均衡，而非惩罚）",
+        "善良资本累积-兑现机制（每次善意行动读者都记录）",
+        "弱势者共情：苏念同情值计算",
+        "最终满足：善良资本兑现（不是打败陵）"
+      ]
+    },
+    "archetype": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/archetype/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "双阴影覆盖机制：陵（攻击性极）+焰（依赖性极）",
+        "阴影整合满足（取代打败：放手触发整合产生双重满足）",
+        "信息不对称原型共鸣（读者认知优势1/3前建立）",
+        "读者'终于'满足感的构建"
+      ]
+    },
+    "instinct": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/instinct/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "五个核心身体载体（新版）：龙晶/龙息联结/鳞纹/体温/气息",
+        "生物形式冲突（陵应保护认主者→主动排斥；焰应服从→偏执服从）",
+        "地位倒错激活（苏念持有龙晶但被实际嫌弃）",
+        "话语-生物场域绑定：竞拍关系×0.4+异族社会规范×0.3+身体政治×0.2+龙族知识体系×0.1",
+        "性张力策略：脉冲式（全文均值目标0.36+，峰值0.6+），生物冲突强度×感官呈现强度"
+      ]
+    }
+  },
+  "structure": {
+    "part0_lines_estimated": 75,
+    "part1_lines_estimated": 220,
+    "part2_lines_estimated": 65,
+    "total_lines_estimated": 360,
+    "total_within_1500_limit": true
+  },
+  "conflicts": {
+    "detected": false,
+    "notes": "所有13个维度在核心机制上协调一致：均支持'放手触发崩溃'的核心动力机制；rhythm与emotion在节奏上一致（延迟净化与情绪曲线峰值位置吻合）；neural与narrative的奖励节点位置一致。新角色鳞纹替代尾巴作为情绪外显器，机制等价且强度相当。",
+    "meta_integrator_called": false
+  },
+  "key_characters": {
+    "protagonist": {
+      "name": "苏念",
+      "gender": "female",
+      "role": "第一人称叙述者，竞拍者，善意付出者"
+    },
+    "character_a": {
+      "name": "陵",
+      "gender": "male",
+      "species": "龙族",
+      "role": "攻击性阴影，双生哥哥，被竞拍者，回避型依恋"
+    },
+    "character_b": {
+      "name": "焰",
+      "gender": "male",
+      "species": "龙族",
+      "role": "依赖性阴影，双生弟弟，被救助者，讨好→偏执轨迹"
+    }
+  },
+  "core_resolution": "两只龙互相制衡才会稳定（纳什均衡型结局，非惩罚型）",
+  "previous_version": "v17",
+  "diff_from_v17": "v17使用对标作品原角色名（廖书桐/珈岚/珈刃）和原情节（800万/契约书/卖房/黑市）；v18全部替换为原创设定（苏念/陵/焰 + 560万/龙晶/典当玉石/拍卖行），机制结构完全保留",
+  "next_actions": [
+    "使用此主提示词调用chapter-generator生成草稿",
+    "建议work_id: siyang, draft_version: v19（全新原创角色版）"
+  ]
+}

@@ -5,7 +5,7 @@
 本项目旨在构建一个**模块化、可迭代、可追溯**的网文创作AI辅助系统。通过人机协作，以文件夹作为"外部记忆"和"生产车间"，将网文创作流程拆解为一系列可独立调用和优化的Agent模块。
 
 核心特点：
-- **19维度哲学分析**：基于维特根斯坦、福柯、德勒兹等哲学家理论，从神经奖励、叙事结构、权力关系、本能激活等19个维度深度解析爆款内容
+- **11维度哲学分析**：基于维特根斯坦、福柯、德勒兹等哲学家理论，从读者心理、叙事结构、权力关系、本能激活、原型共鸣等11个维度深度解析爆款内容
 - **智能维度选择**：通过维特根斯坦分析师识别作品的"语言游戏"类型，动态选择最相关的分析维度
 - **逆向工程提示词**：将分析结果转化为可执行的创作指令
 - **闭环迭代机制**：通过人类反馈+AI对比，精准定位问题并迭代优化
@@ -18,51 +18,37 @@ webnovel_agent_system/
 ├── CLAUDE.md                          # 项目说明书（本文件）
 ├── .claude/                           # Claude Code 配置目录
 │   ├── agents/                        # Agent 配置文件（运行时调用）
+│   │   │   # === 元分析层 ===
+│   │   ├── wittgenstein-dimension-selector.md  # 维特根斯坦维度选择器
+│   │   │   # === Tier 1 通用维度（5个，总是调用） ===
+│   │   ├── reader-psychology-dimension.md # 读者心理维度（合并原attention_flow+neural，7机制）
+│   │   ├── narrative-dimension.md     # 叙事维度（格雷马斯+普罗普）
+│   │   ├── style-dimension.md         # 风格维度（语言游戏）
+│   │   ├── rhythm-dimension.md        # 节奏维度（柏格森绵延）
+│   │   ├── emotion-dimension.md       # 情感维度（所罗门/努斯鲍姆）
+│   │   │   # === Tier 2 合并维度（4个，按语言游戏选择） ===
+│   │   ├── performance-identity-dimension.md # 表演-认同维度（合并原drama+identity，5机制）
+│   │   ├── social-dynamics-dimension.md  # 社会动力学维度（合并原power+recognition+justice，6机制）
+│   │   ├── desire-instinct-dimension.md  # 欲望-本能维度（合并原desire+instinct，5机制）
+│   │   ├── archetypal-resonance-dimension.md # 原型共鸣维度（合并原archetype+myth+ritual，5机制）
+│   │   │   # === 生成层 ===
+│   │   ├── master-prompt-integrator-v2.md # 主提示词整合器v2
+│   │   ├── chapter-generator.md       # 章节生成师
+│   │   ├── novel-generator.md         # 完整小说生成师
+│   │   │   # === 迭代层 ===
+│   │   ├── diagnostic-agent.md        # 诊断师（哲学溯源）
+│   │   ├── philosopher-agent.md       # 哲学家（苏格拉底式质疑）
+│   │   └── architect-agent.md         # 架构师（从哲学基础重构）
 │   └── skills/                        # Skill 配置文件
-│       └── session-summary/           # 对话总结技能
+│       ├── session-summary/           # 对话总结技能
 │       ├── dimension-analysis-team/   # 维度分析团队（一键编排，已从agent转为skill）
 │       ├── platform-triage/           # 数据分诊师（已从agent转为skill）
 │       ├── content-diagnostician/     # 专科诊断师（已从agent转为skill）
 │       ├── inspiration-analyzer/      # 灵感分析师（已从agent转为skill）
 │       ├── integrating-master-prompt/ # 整合主提示词技能
-│       │
-│       │   # === 元分析层 ===
-│       ├── wittgenstein-dimension-selector.md  # 维特根斯坦维度选择器（语言游戏识别+智能路由，合并原wittgenstein-analyzer+dimension-selector）
-│       │
-│       │   # === Tier 1 通用维度（5个，总是调用） ===
-│       ├── neural-dimension.md        # 神经维度（多巴胺奖励）
-│       ├── narrative-dimension.md     # 叙事维度（格雷马斯+普罗普）
-│       ├── style-dimension.md         # 风格维度（语言游戏）
-│       ├── rhythm-dimension.md        # 节奏维度（柏格森绵延）
-│       ├── emotion-dimension.md       # 情感维度（所罗门/努斯鲍姆）
-│       │
-│       │   # === Tier 2 游戏特定维度（8个，按语言游戏选择） ===
-│       ├── power-dimension.md         # 权力维度（福柯）
-│       ├── recognition-dimension.md   # 承认维度（霍耐特）
-│       ├── identity-dimension.md      # 身份维度（拉康）
-│       ├── justice-dimension.md       # 正义维度（罗尔斯）
-│       ├── drama-dimension.md         # 戏剧维度（戈夫曼）
-│       ├── desire-dimension.md        # 欲望维度（德勒兹）
-│       ├── archetype-dimension.md     # 原型维度（荣格）
-│       ├── ritual-dimension.md        # 仪式维度（特纳）
-│       │
-│       │   # === Tier 2.5 本能维度（1个，跨游戏通用） ===
-│       ├── instinct-dimension.md      # 本能维度（进化心理学+维特根斯坦）
-│       │
-│       │   # === Tier 3 情境维度（5个，已移至 agents_archive/，通过 fallback 调用） ===
-│       │   # space-dimension.md / time-dimension.md / body-dimension.md / game-dimension.md / myth-dimension.md
-│       │
-│       │   # === 生成层 ===
-│       ├── meta-integrator.md         # 元整合器
-│       ├── chapter-generator.md       # 章节生成师
-│       ├── novel-generator.md         # 完整小说生成师
-│       │
-│       │   # === 迭代层 ===
-│       ├── diagnostic-agent.md        # 诊断师（哲学溯源）
-│       ├── philosopher-agent.md       # 哲学家（苏格拉底式质疑）
-│       ├── architect-agent.md         # 架构师（从哲学基础重构）
-│       │
-│       │   # === 诊断层、灵感层已迁移至 skills/ 目录 ===
+│       ├── incremental-update-master-prompt/ # 增量更新主提示词技能
+│       ├── iterate-dimension/         # 维度迭代器（苏格拉底式对话升级维度）
+│       └── closed-loop-iteration/     # 闭环迭代技能
 │
 ├── subagents/                         # 子智能体库（版本管理）
 │   │
@@ -72,31 +58,44 @@ webnovel_agent_system/
 │   │       ├── v1.md
 │   │       └── changelog.md
 │   │
-│   │   # === 维度分析层（19个Agent） ===
+│   │   # === 维度分析层（9个Active Agent + 归档） ===
 │   ├── dimension_analysis_layer/
 │   │   │   # Tier 1 通用维度（5个）
-│   │   ├── neural_dimension_analyzer/     # 神经维度
-│   │   ├── narrative_dimension_analyzer/  # 叙事维度
+│   │   ├── reader_psychology_dimension_analyzer/ # 读者心理（合并原attention_flow+neural，7机制）
+│   │   ├── narrative_dimension_analyzer/  # 叙事-角色维度（含原角色维度）
 │   │   ├── style_dimension_analyzer/      # 风格维度
-│   │   ├── rhythm_dimension_analyzer/     # 节奏维度
+│   │   ├── rhythm_dimension_analyzer/     # 节奏维度（含原时间维度紧迫感机制）
 │   │   ├── emotion_dimension_analyzer/    # 情感维度
-│   │   │   # Tier 2 游戏特定维度（8个）
-│   │   ├── power_dimension_analyzer/      # 权力维度
-│   │   ├── recognition_dimension_analyzer/# 承认维度
-│   │   ├── identity_dimension_analyzer/   # 身份维度
-│   │   ├── justice_dimension_analyzer/    # 正义维度
-│   │   ├── drama_dimension_analyzer/      # 戏剧维度
-│   │   ├── desire_dimension_analyzer/     # 欲望维度
-│   │   ├── archetype_dimension_analyzer/  # 原型维度
-│   │   ├── ritual_dimension_analyzer/     # 仪式维度
-│   │   │   # Tier 2.5 本能维度（1个）
-│   │   ├── instinct_dimension_analyzer/   # 本能维度
-│   │   │   # Tier 3 情境维度（5个）
+│   │   │   # Tier 2 合并维度（4个）
+│   │   ├── performance_identity_dimension_analyzer/ # 表演-认同（合并原drama+identity，5机制）
+│   │   ├── social_dynamics_dimension_analyzer/  # 社会动力学（合并原power+recognition+justice，6机制）
+│   │   ├── desire_instinct_dimension_analyzer/  # 欲望-本能（合并原desire+instinct，5机制）
+│   │   ├── archetypal_resonance_dimension_analyzer/ # 原型共鸣（合并原archetype+myth+ritual，5机制）
+│   │   │   # 已归档（deprecated，保留版本追溯，移至 archive/ 子目录）
+│   │   └── archive/
+│   │       ├── character_dimension_analyzer/  # → 合并至 narrative
+│   │       ├── neural_dimension_analyzer/     # → 合并至 reader_psychology
+│   │       ├── attention_flow_dimension_analyzer/ # → 合并至 reader_psychology
+│   │       ├── desire_dimension_analyzer/     # → 合并至 desire_instinct
+│   │       ├── instinct_dimension_analyzer/   # → 合并至 desire_instinct
+│   │       ├── archetype_dimension_analyzer/  # → 合并至 archetypal_resonance
+│   │       ├── ritual_dimension_analyzer/     # → 合并至 archetypal_resonance
+│   │       ├── myth_dimension_analyzer/       # → 合并至 archetypal_resonance
+│   │       ├── power_dimension_analyzer/      # → 合并至 social_dynamics
+│   │       ├── recognition_dimension_analyzer/# → 合并至 social_dynamics
+│   │       ├── justice_dimension_analyzer/    # → 合并至 social_dynamics
+│   │       ├── identity_dimension_analyzer/   # → 合并至 performance_identity
+│   │       ├── drama_dimension_analyzer/      # → 合并至 performance_identity
+│   │       ├── narrative_dimension_analyzer/  # → 已升级（含原角色维度）
+│   │       ├── emotion_dimension_analyzer/    # → 已升级
+│   │       ├── rhythm_dimension_analyzer/     # → 已升级（含原time紧迫感机制）
+│   │       ├── style_dimension_analyzer/      # → 已升级
+│   │       ├── time_dimension_analyzer/       # → 合并至 rhythm（deprecated）
+│   │       └── position_orchestrator/         # → 废弃（见MEMORY）
+│   │   │   # Tier 3 情境维度（3个，深度模式，fallback调用）
 │   │   ├── space_dimension_analyzer/      # 空间维度
-│   │   ├── time_dimension_analyzer/       # 时间维度
 │   │   ├── body_dimension_analyzer/       # 身体维度
-│   │   ├── game_dimension_analyzer/       # 游戏维度
-│   │   └── myth_dimension_analyzer/       # 神话维度
+│   │   └── game_dimension_analyzer/       # 游戏维度
 │   │
 │   │   # === 生成层（3个Agent） ===
 │   ├── generation_layer/
@@ -106,9 +105,9 @@ webnovel_agent_system/
 │   │
 │   │   # === 迭代层（3个Agent） ===
 │   └── iteration_layer/
-│       ├── comparison_agent/          # 对比分析师
-│       ├── attribution_agent/         # 定责分析师
-│       └── iteration_agent/           # 迭代优化师
+│       ├── architect_agent/           # 架构师
+│       ├── diagnostic_agent/          # 诊断师
+│       └── philosopher_agent/         # 哲学家
 │
 │   │   # === 诊断层（2个Agent，平台数据驱动） ===
 │   ├── diagnosis_layer/
@@ -131,36 +130,28 @@ webnovel_agent_system/
     ├── project_config.json            # 项目配置
     ├── reference_works/               # 对标作品存放目录
     │
-    ├── dimension_analysis/            # 维度分析报告（19维度）
+    ├── dimension_analysis/            # 维度分析报告（11维度）
     │   └── {work_id}/
     │       ├── wittgenstein_analysis_v{n}_{date}.md  # 语言游戏识别
     │       ├── dimension_selection_v{n}_{date}.md    # 维度选择结果
-    │       ├── neural_dimension_v{n}_{date}.md       # Tier 1（完整报告）
-    │       ├── narrative_dimension_v{n}_{date}.md
+    │       ├── reader_psychology_dimension_v{n}_{date}.md  # Tier 1（合并原attention_flow+neural）
+    │       ├── narrative_dimension_v{n}_{date}.md    # Tier 1（完整报告，含角色维度）
     │       ├── style_dimension_v{n}_{date}.md
     │       ├── rhythm_dimension_v{n}_{date}.md
     │       ├── emotion_dimension_v{n}_{date}.md
-    │       ├── power_dimension_v{n}_{date}.md        # Tier 2（按需）
-    │       ├── recognition_dimension_v{n}_{date}.md
-    │       ├── identity_dimension_v{n}_{date}.md
-    │       ├── justice_dimension_v{n}_{date}.md
-    │       ├── drama_dimension_v{n}_{date}.md
-    │       ├── desire_dimension_v{n}_{date}.md
-    │       ├── archetype_dimension_v{n}_{date}.md
-    │       ├── ritual_dimension_v{n}_{date}.md
-    │       ├── instinct_dimension_v{n}_{date}.md   # Tier 2.5（本能维度）
+    │       ├── performance_identity_dimension_v{n}_{date}.md  # Tier 2（合并原drama+identity）
+    │       ├── social_dynamics_dimension_v{n}_{date}.md  # Tier 2（合并原power+recognition+justice）
+    │       ├── desire_instinct_dimension_v{n}_{date}.md  # Tier 2（合并原desire+instinct）
+    │       ├── archetypal_resonance_dimension_v{n}_{date}.md  # Tier 2（合并原archetype+myth+ritual）
     │       ├── space_dimension_v{n}_{date}.md        # Tier 3（深度模式）
-    │       ├── time_dimension_v{n}_{date}.md
     │       ├── body_dimension_v{n}_{date}.md
     │       ├── game_dimension_v{n}_{date}.md
-    │       ├── myth_dimension_v{n}_{date}.md
     │       └── extracted/                            # 层级结构缓存（自动生成）
-    │           ├── neural/v{n}/                      # 按维度+版本组织
-    │           │   ├── layer3.md                     # 哲学机制层
-    │           │   ├── layer2.md                     # 实现模式层
-    │           │   └── layer1.md                     # 禁止清单层
+    │           ├── reader_psychology/v{n}/           # 按维度+版本组织
+    │           │   ├── layer3.md                     # 哲学机制层（WHY）
+    │           │   └── layer2.md                     # 实现方式层（HOW）
     │           ├── narrative/v{n}/
-    │           └── ...（19个维度）
+    │           └── ...（9个维度）
     │
     ├── master_prompt/                 # 主生成提示词
     │   └── {work_id}/                # 按作品分子文件夹
@@ -226,48 +217,38 @@ webnovel_agent_system/
 
 ---
 
-### 4.2 维度分析层（19个Agent）
+### 4.2 维度分析层（11个Active Agent）
 
-> 基于哲学理论的深度分析系统，分为四个层级（Tier）。
+> 基于哲学理论的深度分析系统。2026-03-21从19维度合并为11维度（减少8个冗余维度）。
 
-#### Tier 1：通用维度（5个，总是调用）
+#### Tier 1：通用维度（4个，总是调用）
 
 | Agent | 哲学基础 | 职责 | 输出 |
 |:---|:---|:---|:---|
-| **神经维度分析师** | 神经美学 | 分析多巴胺奖励机制、成瘾性设计 | 神经维度报告 |
-| **叙事维度分析师** | 格雷马斯+普罗普 | 分析行动元模型、功能序列 | 叙事维度报告 |
+| **读者心理维度分析师** | 维特根斯坦语言游戏+詹姆斯意识流+卡尼曼注意力经济学+神经美学 | 分析注意力捕获与刺激投放、信息密度控制、情绪节奏编排等（7个机制） | 读者心理维度报告 |
+| **叙事-角色维度分析师** | 福柯+德勒兹+马斯洛+梅洛-庞蒂 | 分析叙事结构机制（6个）+角色设计机制（4个） | 叙事-角色维度报告 |
 | **风格维度分析师** | 维特根斯坦 | 分析语言游戏、家族相似性 | 风格维度报告 |
-| **节奏维度分析师** | 柏格森绵延理论 | 分析时间体验、节奏控制 | 节奏维度报告 |
+| **节奏维度分析师** | 柏格森绵延+海德格尔时间性 | 分析节奏控制（5个机制）+时间紧迫感（1个机制） | 节奏维度报告 |
 | **情感维度分析师** | 所罗门/努斯鲍姆 | 分析情感认知、情绪调动 | 情感维度报告 |
 
-#### Tier 2：游戏特定维度（8个，根据语言游戏类型选择）
+#### Tier 2：游戏特定维度（4个合并，根据语言游戏类型选择）
 
 | Agent | 哲学基础 | 职责 | 适用游戏类型 |
 |:---|:---|:---|:---|
-| **权力维度分析师** | 福柯 | 分析知识-权力关系、规训机制 | 打脸/逆袭/宫斗 |
-| **承认维度分析师** | 霍耐特 | 分析蔑视与承认斗争 | 打脸/逆袭/复仇 |
-| **身份维度分析师** | 拉康 | 分析镜像认同、欲望机制 | 重生/穿越/身份 |
-| **正义维度分析师** | 罗尔斯 | 分析正义缺失与恢复 | 复仇/惩恶/扬善 |
-| **戏剧维度分析师** | 戈夫曼 | 分析前后台、面子机制 | 扮猪吃虎/装逼 |
-| **欲望维度分析师** | 德勒兹 | 分析欲望流动、解域化 | 升级/收集/后宫 |
-| **原型维度分析师** | 荣格 | 分析集体无意识、原型共鸣 | 英雄/冒险/成长 |
-| **仪式维度分析师** | 特纳 | 分析阈限状态、社会剧 | 仪式/庆典/转化 |
+| **表演-认同维度分析师** | 戈夫曼+拉康+福柯 | 分析双重自我、欲望辩证、符号秩序压迫、面子威胁、表演崩溃（5个机制）（合并原drama+identity） | 扮猪吃虎/装逼/重生/穿越/身份 |
+| **社会动力学维度分析师** | 福柯+霍耐特+罗尔斯+行为经济学+进化心理学 | 分析权力结构、不公感知、地位剥夺、话语-知识权力、地位反转、社会见证放大（6个机制）（合并原power+recognition+justice） | 打脸/逆袭/宫斗/复仇/惩恶 |
+| **欲望-本能维度分析师** | 德勒兹+巴塔耶+进化心理学+维特根斯坦+梅洛-庞蒂+福柯 | 分析欲望流动、禁忌逾越、本能激活、感官呈现、强度累积（5个机制）（合并原desire+instinct） | 升级/收集/后宫/本能驱动 |
+| **原型共鸣维度分析师** | 荣格+坎贝尔+埃利亚德+特纳+奥托 | 分析原型激活、阴影整合、英雄旅程、阈限转化、社会剧（5个机制）（合并原archetype+myth+ritual） | 英雄/冒险/成长/仪式/转化 |
 
-#### Tier 2.5：本能维度（1个，跨游戏通用）
-
-| Agent | 哲学基础 | 职责 | 适用场景 |
-|:---|:---|:---|:---|
-| **本能维度分析师** | 进化心理学+维特根斯坦 | 分析语言"逻辑形式"如何激活深层本能反应 | 所有涉及本能驱动的作品 |
-
-#### Tier 3：情境维度（5个，深度模式或手动指定）
+#### Tier 3：情境维度（3个，深度模式或手动指定）
 
 | Agent | 哲学基础 | 职责 | 适用场景 |
 |:---|:---|:---|:---|
 | **空间维度分析师** | 列斐伏尔 | 分析空间生产、权力空间化 | 空间叙事强的作品 |
-| **时间维度分析师** | 柏格森/海德格尔 | 分析时间性、绵延体验 | 时间叙事强的作品 |
 | **身体维度分析师** | 梅洛-庞蒂 | 分析具身化体验、身体知觉 | 动作/武侠/修炼 |
 | **游戏维度分析师** | 赫伊津哈/卡约瓦 | 分析游戏化体验、魔圈效应 | 游戏/竞技/规则 |
-| **神话维度分析师** | 埃利亚德/坎贝尔 | 分析神圣体验、英雄之旅 | 史诗/神话/宿命 |
+
+> **注**：时间维度分析师已于2026-03-19合并至节奏维度。神话维度分析师已于2026-03-21合并至原型共鸣维度。
 
 ---
 
@@ -347,8 +328,8 @@ webnovel_agent_system/
 
 | Subagent 目录 | 调用命令 | Agent 配置文件 |
 |:---|:---|:---|
-| `dimension_analysis_layer/neural_dimension_analyzer` | `/neural-dimension` | `.claude/agents/neural-dimension.md` |
-| `dimension_analysis_layer/narrative_dimension_analyzer` | `/narrative-dimension` | `.claude/agents/narrative-dimension.md` |
+| `dimension_analysis_layer/reader_psychology_dimension_analyzer` | `reader-psychology-dimension`（合并原attention_flow+neural） | `.claude/agents/reader-psychology-dimension.md` |
+| `dimension_analysis_layer/narrative_dimension_analyzer` | `/narrative-dimension`（含角色维度） | `.claude/agents/narrative-dimension.md` |
 | `dimension_analysis_layer/style_dimension_analyzer` | `/style-dimension` | `.claude/agents/style-dimension.md` |
 | `dimension_analysis_layer/rhythm_dimension_analyzer` | `/rhythm-dimension` | `.claude/agents/rhythm-dimension.md` |
 | `dimension_analysis_layer/emotion_dimension_analyzer` | `/emotion-dimension` | `.claude/agents/emotion-dimension.md` |
@@ -357,30 +338,18 @@ webnovel_agent_system/
 
 | Subagent 目录 | 调用命令 | Agent 配置文件 |
 |:---|:---|:---|
-| `dimension_analysis_layer/power_dimension_analyzer` | `/power-dimension` | `.claude/agents/power-dimension.md` |
-| `dimension_analysis_layer/recognition_dimension_analyzer` | `/recognition-dimension` | `.claude/agents/recognition-dimension.md` |
-| `dimension_analysis_layer/identity_dimension_analyzer` | `/identity-dimension` | `.claude/agents/identity-dimension.md` |
-| `dimension_analysis_layer/justice_dimension_analyzer` | `/justice-dimension` | `.claude/agents/justice-dimension.md` |
-| `dimension_analysis_layer/drama_dimension_analyzer` | `/drama-dimension` | `.claude/agents/drama-dimension.md` |
-| `dimension_analysis_layer/desire_dimension_analyzer` | `/desire-dimension` | `.claude/agents/desire-dimension.md` |
-| `dimension_analysis_layer/archetype_dimension_analyzer` | `/archetype-dimension` | `.claude/agents/archetype-dimension.md` |
-| `dimension_analysis_layer/ritual_dimension_analyzer` | `/ritual-dimension` | `.claude/agents/ritual-dimension.md` |
-
-#### 维度分析层 - Tier 2.5 本能维度
-
-| Subagent 目录 | 调用命令 | Agent 配置文件 |
-|:---|:---|:---|
-| `dimension_analysis_layer/instinct_dimension_analyzer` | `/instinct-dimension` | `.claude/agents/instinct-dimension.md` |
+| `dimension_analysis_layer/performance_identity_dimension_analyzer` | `performance-identity-dimension`（合并原drama+identity） | `.claude/agents/performance-identity-dimension.md` |
+| `dimension_analysis_layer/social_dynamics_dimension_analyzer` | `social-dynamics-dimension`（合并原power+recognition+justice） | `.claude/agents/social-dynamics-dimension.md` |
+| `dimension_analysis_layer/desire_instinct_dimension_analyzer` | `desire-instinct-dimension`（合并原desire+instinct） | `.claude/agents/desire-instinct-dimension.md` |
+| `dimension_analysis_layer/archetypal_resonance_dimension_analyzer` | `archetypal-resonance-dimension`（合并原archetype+myth+ritual） | `.claude/agents/archetypal-resonance-dimension.md` |
 
 #### 维度分析层 - Tier 3 情境维度（已移至 agents_archive/，通过 fallback 调用）
 
 | Subagent 目录 | 调用方式 | 提示词文件 |
 |:---|:---|:---|
 | `dimension_analysis_layer/space_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../space_dimension_analyzer/` 最新版本 |
-| `dimension_analysis_layer/time_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../time_dimension_analyzer/` 最新版本 |
 | `dimension_analysis_layer/body_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../body_dimension_analyzer/` 最新版本 |
 | `dimension_analysis_layer/game_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../game_dimension_analyzer/` 最新版本 |
-| `dimension_analysis_layer/myth_dimension_analyzer` | fallback: `general-purpose` | `subagents/.../myth_dimension_analyzer/` 最新版本 |
 
 #### 生成层
 
@@ -449,12 +418,13 @@ webnovel_agent_system/
 | # | Skill名称 | 触发词 | 功能描述 | 详细文档 |
 |:---|:---|:---|:---|:---|
 | 1 | 初始化项目 | `初始化项目` | 创建项目结构，配置对标作品 | 内置流程 |
-| 2 | 执行维度分析 | `执行维度分析` | 19维度哲学分析（标准/深度模式） | `.claude/skills/dimension-analysis-team/` |
-| 3 | 整合主提示词 | `整合主提示词` | 两阶段智能整合（冲突检测+融合） | `.claude/skills/integrating-master-prompt/` |
+| 2 | 执行维度分析 | `执行维度分析` | 11维度哲学分析（标准/深度模式） | `.claude/skills/dimension-analysis-team/` |
+| 3 | 整合主提示词 | `整合主提示词` | v2.0生成规则提取（从8416行精简到708行） | `.claude/skills/integrating-master-prompt/` |
 | 3.5 | 增量更新主提示词 | `增量更新主提示词` | 智能增量更新（只处理变化的维度） | `.claude/skills/incremental-update-master-prompt/` |
 | 4 | 生成初稿 | `生成初稿` | 根据主提示词生成导语+前三章 | 内置流程 |
 | 5 | 执行对比分析 | `执行对比分析` | AI对比草稿与对标作品 | 内置流程 |
-| 6 | 闭环迭代 | `闭环迭代` / `开始迭代` | 完整迭代循环（对比→定责→迭代→重新生成） | 内置流程 |
+| 6 | 闭环迭代 | `闭环迭代` / `开始迭代` | 完整迭代循环（对比→定责→迭代→重新生成） | `.claude/skills/closed-loop-iteration/` |
+| 6.5 | 维度迭代 | `迭代维度` | 苏格拉底式对话，将维度从现象记录升级为第一性原理分析 | `.claude/skills/iterate-dimension/` |
 | 7 | 归档配置 | `归档配置` | 归档成功配置到archive目录 | 内置流程 |
 | 8 | 查看状态 | `当前状态` | 展示项目当前状态 | 内置流程 |
 | 9 | 生成完整短篇 | `生成完整短篇` | 基于初稿扩展为16000字完整短篇 | 内置流程 |
@@ -503,20 +473,20 @@ webnovel_agent_system/
         ▼                     ▼                     ▼
 ┌───────────────┐   ┌───────────────┐   ┌───────────────┐
 │   Tier 1      │   │   Tier 2      │   │   Tier 3      │
-│  通用维度(5)  │   │ 游戏特定(8)  │   │  情境维度(5)  │
+│  通用维度(4)  │   │ 游戏特定(5)  │   │  情境维度(3)  │
 │  (总是调用)   │   │ (按类型选择) │   │  (深度模式)   │
 └───────────────┘   └───────────────┘   └───────────────┘
         │                     │                     │
         │     ┌───────────────┤                     │
-        │     │   神经维度    │                     │
-        │     │   叙事维度    │    权力/承认/身份   │    空间/时间
-        │     │   风格维度    │    正义/戏剧/欲望   │    身体/游戏
-        │     │   节奏维度    │    原型/仪式        │    神话
-        │     │   情感维度    │                     │
+        │     │  读者心理维度  │                     │
+        │     │   叙事维度    │    权力/承认/身份   │    空间
+        │     │   风格维度    │    正义/戏剧        │    身体/游戏
+        │     │   节奏维度    │    欲望-本能        │
+        │     │   情感维度    │    原型共鸣         │
         │     └───────────────┘                     │
         │                     │                     │
         └─────────────────────┼─────────────────────┘
-                              │ 5-19份维度报告
+                              │ 4-14份维度报告
                               ▼
                     ┌───────────────────┐
                     │    元整合器       │ ← 冲突解决 + 加权整合
@@ -629,9 +599,9 @@ webnovel_agent_system/
 | 任务类型 | 必须调用的 subagent_type | 禁止的行为 |
 |:---|:---|:---|
 | 维特根斯坦分析+维度选择 | `wittgenstein-dimension-selector` | 直接在主会话识别语言游戏或决定维度 |
-| Tier1维度分析 | `neural-dimension`, `narrative-dimension`, `style-dimension`, `rhythm-dimension`, `emotion-dimension` | 直接读取作品分析 |
-| Tier2维度分析 | `power-dimension`, `recognition-dimension`, `identity-dimension`, `justice-dimension`, `drama-dimension`, `desire-dimension`, `archetype-dimension`, `ritual-dimension` | 直接读取作品分析 |
-| Tier3维度分析 | `space-dimension`, `time-dimension`, `body-dimension`, `game-dimension`, `myth-dimension` | 直接读取作品分析 |
+| Tier1维度分析 | `reader-psychology-dimension`, `narrative-dimension`, `style-dimension`, `rhythm-dimension`, `emotion-dimension` | 直接读取作品分析 |
+| Tier2维度分析 | `performance-identity-dimension`, `social-dynamics-dimension`, `desire-instinct-dimension`, `archetypal-resonance-dimension` | 直接读取作品分析 |
+| Tier3维度分析 | `space-dimension`, `body-dimension`, `game-dimension` | 直接读取作品分析 |
 | 主提示词整合 | 通过 Skill `integrating-master-prompt` 触发（两阶段智能整合） | 直接读取报告并整合 |
 | 章节生成 | `chapter-generator` | 直接在主会话写小说内容 |
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
@@ -697,16 +667,20 @@ Task(
 ```
 
 **当前已知不可用的 agent**（已从 `.claude/agents/` 移至 `agents_archive/`，固定走 fallback）：
-- Tier 3 情境维度（5个，深度模式才用，日常不需要直接加载）：
+- Tier 3 情境维度（3个，深度模式才用，日常不需要直接加载）：
   - `space-dimension` → fallback 读取 `subagents/dimension_analysis_layer/space_dimension_analyzer/` 最新版本
-  - `time-dimension` → fallback 读取 `subagents/dimension_analysis_layer/time_dimension_analyzer/` 最新版本
   - `body-dimension` → fallback 读取 `subagents/dimension_analysis_layer/body_dimension_analyzer/` 最新版本
   - `game-dimension` → fallback 读取 `subagents/dimension_analysis_layer/game_dimension_analyzer/` 最新版本
-  - `myth-dimension` → fallback 读取 `subagents/dimension_analysis_layer/myth_dimension_analyzer/` 最新版本
+- 已合并的旧维度（5个，功能已由合并后的新维度覆盖）：
+  - `drama-dimension` → 合并至 `performance-identity-dimension`
+  - `identity-dimension` → 合并至 `performance-identity-dimension`
+  - `power-dimension` → 合并至 `social-dynamics-dimension`
+  - `recognition-dimension` → 合并至 `social-dynamics-dimension`
+  - `justice-dimension` → 合并至 `social-dynamics-dimension`
 
 > **注意**：`inspiration-analyzer`、`platform-triage`、`content-diagnostician` 已从 agent 转为 skill，不再受 agent 槽位限制。
 
-**注意**：当前 `.claude/agents/` 共 21 个文件，在 24 上限内。如果未来新增 agent 导致再次超限，优先将低频使用的 agent 移至 archive。每次新会话如果调用某个 agent 报错，按此 fallback 机制处理即可。
+**注意**：当前 `.claude/agents/` 共 16 个文件，在 24 上限内。如果未来新增 agent 导致再次超限，优先将低频使用的 agent 移至 archive。每次新会话如果调用某个 agent 报错，按此 fallback 机制处理即可。
 
 ---
 
@@ -746,9 +720,8 @@ Task(
   ├── dimension_analysis/{work_id}/          # 维度分析报告
   │   └── extracted/                         # 层级结构（自动生成）
   │       ├── {dimension}/v{n}/
-  │       │   ├── layer3.md                  # 哲学机制层
-  │       │   ├── layer2.md                  # 实现模式层
-  │       │   └── layer1.md                  # 禁止清单层
+  │       │   ├── layer3.md                  # 哲学机制层（WHY）
+  │       │   └── layer2.md                  # 实现方式层（HOW）
   ├── master_prompt/{work_id}/               # 主生成提示词
   ├── drafts/{work_id}/                      # 章节草稿
   ├── novel/{work_id}/                       # 完整短篇
@@ -793,9 +766,8 @@ workspace/dimension_analysis/{work_id}/
 └── extracted/
     ├── neural/
     │   ├── v11/
-    │   │   ├── layer3.md    # 哲学机制层
-    │   │   ├── layer2.md    # 实现模式层
-    │   │   └── layer1.md    # 禁止清单层
+    │   │   ├── layer3.md    # 哲学机制层（WHY）
+    │   │   └── layer2.md    # 实现方式层（HOW）
     │   ├── v12/
     │   └── v13/
     ├── narrative/
@@ -1040,9 +1012,60 @@ AI味定义:
 
 #### 适用场景
 
-- 设计Agent的Layer 1（禁止清单层）时
-- 遇到"如何避免X特征"的问题时
+- 遇到"如何避免X特征"的问题时（追问本质，而非设计禁止清单层）
 - 某个规则清单不断膨胀时
 - 需要让生成器"学会判断"而非"记忆规则"时
 
 **记住**：维特根斯坦说"定义清晰才能教会别人"。当你发现自己在列举具体例子时，停下来，追问本质。
+
+---
+
+### 11.4 反低熵原则：不要像AI一样说话
+
+**核心问题**：AI的默认状态是极度"低熵（平庸）"——倾向于输出最安全、最符合大众预期、概率最高的词汇。这在分析读者心理和创作内容时是致命的。
+
+**强制要求**：在以下场景中，必须用真实人类的口吻、反应和用词，禁止使用学术化的抽象描述：
+
+1. **维度分析报告**：分析读者心理时，必须站在真实读者的视角，用读者会有的真实反应来描述
+2. **生成文章/草稿**：写出来的内容必须像人写的，不是AI写的
+3. **所有涉及"读者会怎么想"的分析**：必须用接地气的语言
+
+**对比示例**：
+
+| 场景 | ❌ 低熵（AI默认） | ✅ 高熵（真实读者） |
+|:---|:---|:---|
+| 读者读到"花光积蓄买了他，他嫌弃她" | "读者产生不公平感" | "花光钱买的男人，床上不配合？这个畜生" |
+| 读者读到"她卖了房子买哥哥" | "沉没成本累积，读者感知到投入加深" | "她疯了，把房子都卖了" |
+| 读者读到"弟弟眼眶红了" | "权力关系发生反转，读者预期被打破" | "他哭了？那个一直嫌弃她骂她丑的男人哭了？" |
+| 分析性暗示效果 | "建立了性质框架，读者认知模型被更新" | "操，黑市买男人？还是魅魔？还双胞胎？" |
+
+**原则**：
+- 分析读者心理时，想象一个真实的人躺在床上刷手机读到这句话，她/他的第一反应是什么——用那个反应来写
+- 禁止用"认知模型"、"信息缺口被打开"、"预期被打破"这类学术词汇替代真实的情绪反应
+- 可以用脏话、口语、感叹句——因为真实读者就是这么反应的
+- 这不是"风格偏好"，这是**分析准确性的要求**——低熵的学术描述会掩盖真实的读者心理机制
+
+---
+
+### 11.5 核心假说：未完成感 = 情绪的净流入始终为正
+
+**验证状态**：高置信度结论（三篇爆款对标例文逐句验证通过）
+
+**定义**：爆款内容的底层机制是"未完成感"。未完成感的本质不是"情绪不让出"，而是"出的永远比进的少"。每次情绪刚要流出，文本立刻用更大的流入量堵回来或覆盖。
+
+**机制描述**：
+- 每一句话都在往读者心里灌情绪（愤怒/心疼/好奇/性兴奋/优越感/爽感）
+- 偶尔有情绪要流出（比如"原来她出轨过"动摇了同情），但立刻被更大的流入覆盖（"我知道"暗示真相另有隐情）
+- 净流入始终 > 0，读者的情绪水位只升不降（或降了立刻回升更高）
+- **必要约束**：流入中必须持续夹带"会好的"方向信号（希望/期待/小满足），使读者相信情绪投资会有回报。纯负面灌入无方向信号 = 读者在某个阈值放弃
+
+**验证证据**（三篇对标例文）：
+1. 《如何饲养一只听话魅魔》导语：性功能框架+商品化+不配合，每句灌入，零流出
+2. 《22》导语：赌约愤怒→她知道（震惊+佩服）→药膏（性暗示）→信息差（优越感），每句灌入，零流出
+3. 《我们的迷藏》导语+前4章：阶级落差→床单羞辱→性暗示→出轨真相动摇同情→"我知道"立刻堵回，净流入始终为正
+
+**应用要求**：
+- 维度分析师的layer3每个机制，必须能回答"这个机制如何制造情绪净流入"
+- 主提示词的每条规则，必须能回答"这条规则保证了哪个位置的情绪净流入为正"
+- 草稿检查时，逐句验证：这句话灌入了什么情绪？有没有让之前的情绪白白流出？
+- 如果某句话既没灌入新情绪，也没维持旧情绪，这句话就是废话，删掉

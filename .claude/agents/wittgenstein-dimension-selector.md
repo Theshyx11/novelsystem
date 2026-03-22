@@ -1,7 +1,6 @@
 ---
 name: wittgenstein-dimension-selector
 description: 识别对标作品的语言游戏类型，并智能选择分析维度（合并原 wittgenstein-analyzer + dimension-selector）
-version: v1
 tools: Read, Grep, Glob, Bash, Write
 model: sonnet
 ---

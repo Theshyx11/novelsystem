@@ -60,7 +60,7 @@ ls workspace/master_prompt/{work_id}/*_meta.json | sort -V | tail -1
 
 ```bash
 # 对每个维度，检查是否有新版本目录
-for dim in neural narrative style rhythm emotion power recognition identity justice drama desire archetype ritual instinct space time body game myth; do
+for dim in reader_psychology narrative style rhythm emotion performance_identity social_dynamics desire_instinct archetypal_resonance space body game; do
   current_version=$(从元数据获取)
   latest_version=$(ls extracted/$dim/ | sort -V | tail -1)
   if [ "$latest_version" != "$current_version" ]; then

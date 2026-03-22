@@ -1,0 +1,171 @@
+{
+  "version": "v20",
+  "work_id": "siyang",
+  "created_at": "2026-03-20",
+  "integrator_version": "master-prompt-integrator-v2.1",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "neural": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/neural/v2/",
+      "analyzer_version": "neural_dimension_analyzer v15",
+      "tier": "Tier1"
+    },
+    "narrative": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/narrative/v2/",
+      "analyzer_version": "narrative_dimension_analyzer v9",
+      "tier": "Tier1"
+    },
+    "style": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/style/v2/",
+      "analyzer_version": "style_dimension_analyzer v7",
+      "tier": "Tier1"
+    },
+    "rhythm": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/rhythm/v2/",
+      "analyzer_version": "rhythm_dimension_analyzer v6",
+      "tier": "Tier1"
+    },
+    "emotion": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/emotion/v2/",
+      "analyzer_version": "emotion_dimension_analyzer v4",
+      "tier": "Tier1"
+    },
+    "identity": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/identity/v2/",
+      "analyzer_version": "identity_dimension_analyzer v3",
+      "tier": "Tier2"
+    },
+    "drama": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/drama/v2/",
+      "analyzer_version": "drama_dimension_analyzer v5",
+      "tier": "Tier2"
+    },
+    "power": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/power/v2/",
+      "analyzer_version": "power_dimension_analyzer v6",
+      "tier": "Tier2"
+    },
+    "recognition": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/recognition/v2/",
+      "analyzer_version": "recognition_dimension_analyzer v3",
+      "tier": "Tier2"
+    },
+    "desire": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/desire/v2/",
+      "analyzer_version": "desire_dimension_analyzer v3",
+      "tier": "Tier2"
+    },
+    "justice": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/justice/v2/",
+      "analyzer_version": "justice_dimension_analyzer v3",
+      "tier": "Tier2"
+    },
+    "archetype": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/archetype/v2/",
+      "analyzer_version": "archetype_dimension_analyzer v4",
+      "tier": "Tier2"
+    },
+    "instinct": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/instinct/v2/",
+      "analyzer_version": "instinct_dimension_analyzer v12",
+      "tier": "Tier2.5"
+    }
+  },
+  "conflicts": {
+    "neural": [],
+    "narrative": ["rhythm"],
+    "style": [],
+    "rhythm": ["narrative"],
+    "emotion": [],
+    "identity": [],
+    "drama": [],
+    "power": [],
+    "recognition": [],
+    "desire": [],
+    "justice": [],
+    "archetype": [],
+    "instinct": []
+  },
+  "conflict_notes": {
+    "narrative_vs_rhythm": "narrative维度要求叙事钩子密度高（快节奏），rhythm维度要求微章节中有呼吸空间（非匀速）。解决方案：采用rhythm维度的'结构层钩子'原则（通过章节结构而非内容制造钩子），兼顾两者：每章末尾1个结构钩子，章节内部允许呼吸段落。"
+  },
+  "characters": {
+    "protagonist": {
+      "name": "顾晚",
+      "gender": "female",
+      "species": "human",
+      "role": "契约主人（硬权力持有者）"
+    },
+    "subject_B": {
+      "name": "凌珏",
+      "gender": "male",
+      "species": "缚灵族",
+      "type": "抗拒型（Type B）",
+      "special_feature": "颈侧泪痣（金色）+ 深灰色尾巴"
+    },
+    "subject_A": {
+      "name": "凌珩",
+      "gender": "male",
+      "species": "缚灵族",
+      "type": "过度依附型（Type A）",
+      "relation_to_B": "同源双生，外貌完全相同，性格完全相反"
+    }
+  },
+  "world_setting": {
+    "type": "现代架空",
+    "key_system": "缚灵族黑市契约体系",
+    "species": "缚灵族（需要契约主人气息/能量维持生命）",
+    "power_structure": "硬权力错位（主人有去留权但情感弱势）"
+  },
+  "language_games": {
+    "primary": "占有-嫌弃-放手-挽回游戏",
+    "secondary": ["认主游戏", "双极镜像游戏", "资源竞争游戏"]
+  },
+  "structure": {
+    "part0_lines": "~200",
+    "part1_lines": "~1000",
+    "part2_lines": "~300",
+    "total_estimated_lines": "~1500"
+  },
+  "previous_version": "v19",
+  "change_summary": "在v19基础上补充四项结构性规则，修复philosopher-agent v2质疑报告（siyang_v19_philosopher_v2_20260320.md）识别的四个问题：A1（双层并行构造规则，Step 2.1）、A2（Zeigarnik机制原理说明，Step 4.4）、B1（截点类型分类，Step 4.4）、B2（章节间省略规则，Step 4.4）。同步更新检查清单Section B和D，增加对应验证项。维度版本不变。",
+  "v20_patches": {
+    "A1": {
+      "location": "Step 2.1（八大叙事机制，阶段1）",
+      "rule": "双层并行构造规则",
+      "theory": "卡尼曼注意资源理论（3-5秒注意窗口内，世界观信息和情感信息必须同时到达）",
+      "fix": "开篇第一句必须同时承载世界观标记词和情感冲突核心，禁止串行结构"
+    },
+    "A2": {
+      "location": "Step 4.4（节奏控制规则）",
+      "rule": "微型章节结构原理说明",
+      "theory": "Zeigarnik效应（截断本身触发未完成感）+ 米勒工作记忆限制（7±2信息块，300字上限的认知依据）",
+      "fix": "明确字数约束是Zeigarnik机制实现方式，不是字数管理，不允许以内容连贯为理由超过上限"
+    },
+    "B1": {
+      "location": "Step 4.4（节奏控制规则）",
+      "rule": "截点类型分类",
+      "theory": "格式塔完整性原则（格式塔开放截点有效，格式塔闭合截点无效）",
+      "fix": "明确三种有效截点（行为/信息/时间），明确禁止情绪截点，给出判断标准"
+    },
+    "B2": {
+      "location": "Step 4.4（节奏控制规则）",
+      "rule": "章节间省略规则",
+      "theory": "热奈特叙事省略理论 + 认知缺口机制（省略将认知工作转移给读者，维持主动参与）",
+      "fix": "禁止章节间时间过渡语，直接切入新场景，仅当时间信息是叙事关键时例外"
+    }
+  }
+}

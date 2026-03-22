@@ -4,8 +4,8 @@
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-v1.0-purple.svg)
-![Dimensions](https://img.shields.io/badge/哲学维度-19个-orange.svg)
-![Agents](https://img.shields.io/badge/Agents-30+-green.svg)
+![Dimensions](https://img.shields.io/badge/哲学维度-11个-orange.svg)
+![Agents](https://img.shields.io/badge/Agents-16个-green.svg)
 
 一个基于 Claude Code 的模块化、可迭代、可追溯的网文创作AI辅助系统
 
@@ -157,6 +157,37 @@ claude
 ---
 
 ## 版本迭代记录
+
+### v0.4.0 (2026-03-22) - 19维度合并为11维度 + 整合层修复
+
+**核心变更**：
+
+**维度合并（三批）**：
+- Batch 1: attention_flow + neural → **reader_psychology**（7机制）
+- Batch 2: archetype + myth + ritual → **archetypal_resonance**（5机制）
+- Batch 3: desire + instinct → **desire_instinct**（5机制）
+- Batch 4: power + recognition + justice → **social_dynamics**（6机制）
+- Batch 5: drama + identity → **performance_identity**（5机制）
+- 结果：19维度 → 11维度（Tier1×5 + Tier2×4 + Tier3×3），agents 从21个降至16个
+
+**整合层修复**：
+- 修复 master-prompt-integrator-v2 维度名称映射过时（旧名→合并后新名）
+- 在第二步新增"性功能框架提取要求"，防止开篇种族本能框架被降维翻译为外貌描写
+- 修复主提示词规则 O-4：从"具体感官信号"精确化为"种族/生物设定性功能框架"
+
+**生成层修复**：
+- chapter-generator v17 格式修复：章节标识从 `# 第一章` + `**01**` 双重格式，统一为只用 `**01**` `**02**` `**03**`
+
+**siyang 项目**：
+- 维度分析 v2（9维度，含3批合并后新维度）
+- 主提示词 v25（基于修复后的整合器重新整合）
+- draft v25（导语已正确建立魅魔种族性功能框架）
+
+**架构文档更新**：
+- CLAUDE.md 更新维度架构（§4.2）、文件结构（§2）、层级结构缓存（已移除 layer1）
+- subagents/meta_analysis_layer 清理废弃的 dimension_selector、wittgenstein_analyzer 目录
+
+---
 
 ### v0.3.0 (2026-03-01) - Agent槽位优化与Skill 3动态扫描
 

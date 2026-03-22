@@ -1,0 +1,37 @@
+{
+  "version": "v24",
+  "work_id": "siyang",
+  "created_at": "2026-03-22",
+  "integrator": "master-prompt-integrator-v2.3",
+  "specification": "v3.1",
+  "dimensions": {
+    "reader_psychology": {"version": "v4", "key_mechanisms": ["注意力捕获错配悖论", "显性预设目的地", "信息缺口三层架构", "信息差双阶段", "差异化维持", "视角颠覆", "循环回响结尾"]},
+    "desire_instinct": {"version": "v3", "key_mechanisms": ["欲望机器连接-断裂节奏", "禁忌逾越三维度", "五大本能激活配方", "感官呈现四压缩类型", "多层欲望BwO叠加"]},
+    "narrative": {"version": "v5", "key_mechanisms": ["权力关系动态平衡", "欲望流动反转", "认知失调解决", "蔡格尼克未完成感", "注意力窗口捕获", "信息密度压缩", "章节间省略驱动"]},
+    "style": {"version": "v4", "key_mechanisms": ["生活形式自洽性", "生活形式四角载体", "双层语言机制", "生活形式一致机制", "对话标签变体"]},
+    "rhythm": {"version": "v5", "key_mechanisms": ["时间权重机制", "质变递进节奏", "回忆穿插节奏", "场景循环节奏", "钩子密度节奏", "时间紧迫感机制"]},
+    "emotion": {"version": "v3", "key_mechanisms": ["同情三要素", "净化时机", "雌竞激活", "情感曲线递进", "依恋模式转变", "认知失调驱动"]},
+    "social_dynamics": {"version": "v2", "key_mechanisms": ["倒置主权", "三通道不公共振", "维度螺旋地位剥夺", "背后真话核武器", "退出式反转", "镜像替代", "话语框架翻转"]},
+    "performance_identity": {"version": "v2", "key_mechanisms": ["三角镜像系统", "前后台分离渐进暴露", "三层欲望结构", "符号秩序日常化压迫", "偷听场景面子威胁", "反向放手", "两次崩溃对称设计"]},
+    "archetypal_resonance": {"version": "v3", "key_mechanisms": ["殉道英雄+忘恩阴影+辅助原型三角", "替代威胁触发阴影转化", "阈限空间神圣感", "英雄旅程奖赏双重反转", "社会剧双层结构", "辅助原型位移"]}
+  },
+  "structure": {
+    "part0_core_setup": {"lines": "~180", "sources": ["narrative", "performance_identity", "social_dynamics", "archetypal_resonance"]},
+    "part1_generation_rules": {
+      "total_lines": "~980",
+      "section_O_opening": {"rules": 5, "sources": ["reader_psychology", "desire_instinct", "narrative", "style"]},
+      "section_N_narrative": {"rules": 11, "sources": ["narrative", "rhythm", "emotion", "reader_psychology"]},
+      "section_S_scene": {"rules": 8, "sources": ["style", "performance_identity", "desire_instinct", "social_dynamics", "archetypal_resonance"]},
+      "section_L_language": {"rules": 6, "sources": ["style", "rhythm", "emotion", "reader_psychology", "desire_instinct"]}
+    },
+    "part2_checklist": {"lines": "~220", "sections": ["开局检查", "叙事结构检查", "场景构造检查", "语言打磨检查", "情绪净流入校验", "原型与社会剧校验"]}
+  },
+  "dedup_decisions": {
+    "认知失调机制": "保留在N-3（叙事结构），emotion的同机制内容已整合，避免重复",
+    "循环回响": "保留在L-6（语言打磨），reader_psychology的相关规则已整合",
+    "嵌入式修复器": "保留在N-5（差异化维持），独立成规则，emotion的喘息节点已整合",
+    "偷听场景": "保留在S-4（场景构造），social_dynamics和performance_identity的相关规则已整合",
+    "退出式反转": "保留在S-5（场景构造），social_dynamics和narrative的相关规则已整合",
+    "欲望流动": "开局规则O-4（欲望对象前置）整合desire_instinct和narrative的欲望流动规则"
+  }
+}

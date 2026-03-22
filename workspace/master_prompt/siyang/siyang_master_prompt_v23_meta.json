@@ -1,0 +1,98 @@
+{
+  "version": "v23",
+  "work_id": "siyang",
+  "created_at": "2026-03-21",
+  "integrator_version": "master-prompt-integrator-v2.2",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "reader_psychology": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/reader_psychology/v1/",
+      "tier": "Tier1"
+    },
+    "narrative": {
+      "version": "v4",
+      "path": "workspace/dimension_analysis/siyang/extracted/narrative/v4/",
+      "analyzer_version": "narrative_dimension_analyzer v3.0",
+      "tier": "Tier1"
+    },
+    "style": {
+      "version": "v3",
+      "path": "workspace/dimension_analysis/siyang/extracted/style/v3/",
+      "tier": "Tier1"
+    },
+    "rhythm": {
+      "version": "v4",
+      "path": "workspace/dimension_analysis/siyang/extracted/rhythm/v4/",
+      "analyzer_version": "rhythm_dimension_analyzer v3.0",
+      "tier": "Tier1"
+    },
+    "emotion": {
+      "version": "v3",
+      "path": "workspace/dimension_analysis/siyang/extracted/emotion/v3/",
+      "analyzer_version": "emotion_dimension_analyzer v5.0",
+      "tier": "Tier1"
+    },
+    "performance_identity": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/performance_identity/v1/",
+      "tier": "Tier2"
+    },
+    "social_dynamics": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/social_dynamics/v1/",
+      "tier": "Tier2"
+    },
+    "desire_instinct": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/desire_instinct/v1/",
+      "tier": "Tier2"
+    },
+    "archetypal_resonance": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/archetypal_resonance/v1/",
+      "tier": "Tier2"
+    }
+  },
+  "conflicts": {
+    "narrative": ["rhythm"],
+    "rhythm": ["narrative"]
+  },
+  "conflict_notes": {
+    "narrative_vs_rhythm": "narrative机制要求章节间禁止时间过渡语（省略驱动），rhythm机制要求宏观时间权重用显性标注（年/月级）。融合方案：宏观时间权重用显性标注（年/月级），章节间微观过渡禁止时间连接词，两者作用于不同层级，不冲突执行。"
+  },
+  "characters": {
+    "protagonist": {
+      "name": "顾晚",
+      "gender": "female",
+      "species": "human",
+      "role": "契约主人（硬权力持有者）"
+    },
+    "subject_B": {
+      "name": "凌珏",
+      "gender": "male",
+      "species": "缚灵族",
+      "type": "抗拒型（Type B）",
+      "special_feature": "颈侧泪痣（金色）+ 深灰色尾巴"
+    },
+    "subject_A": {
+      "name": "凌珩",
+      "gender": "male",
+      "species": "缚灵族",
+      "type": "过度依附型（Type A）",
+      "relation_to_B": "同源双生，外貌完全相同，性格完全相反"
+    }
+  },
+  "world_setting": {
+    "type": "现代架空",
+    "key_system": "缚灵族黑市契约体系",
+    "species": "缚灵族（需要契约主人气息/能量维持生命）",
+    "power_structure": "硬权力错位（主人有去留权但情感弱势）"
+  },
+  "language_games": {
+    "primary": "占有-嫌弃-放手-挽回游戏",
+    "secondary": ["认主游戏", "双极镜像游戏", "资源竞争游戏"]
+  },
+  "previous_version": "v22",
+  "change_summary": "增量更新v23（新维度体系）：narrative v3→v4（反低熵升级）；rhythm v3→v4（反低熵升级）；emotion v2→v3（反低熵升级）；维度体系迁移至新合并架构（reader_psychology/performance_identity/social_dynamics/desire_instinct/archetypal_resonance）。"
+}

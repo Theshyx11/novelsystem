@@ -1,0 +1,87 @@
+{
+  "version": "v25",
+  "work_id": "siyang",
+  "created_at": "2026-03-22",
+  "integrator_version": "master-prompt-integrator-v2.3",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "desire_instinct": {
+      "version": "v3",
+      "path": "workspace/dimension_analysis/siyang/extracted/desire_instinct/v3/",
+      "analyzer_version": "Desire-Instinct Dimension Analyzer v3",
+      "merged_from": "desire_dimension_analyzer v1 + instinct_dimension_analyzer v1",
+      "analysis_date": "2026-03-22"
+    },
+    "reader_psychology": {
+      "version": "v4",
+      "path": "workspace/dimension_analysis/siyang/extracted/reader_psychology/v4/",
+      "analyzer_version": "reader-psychology-dimension v3",
+      "merged_from": "attention_flow_dimension_analyzer v1 + neural_dimension_analyzer v1",
+      "analysis_date": "2026-03-22"
+    },
+    "performance_identity": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/performance_identity/v2/",
+      "analyzer_version": "Performance-Identity Dimension Analyzer v1",
+      "merged_from": "drama_dimension_analyzer v1 + identity_dimension_analyzer v1",
+      "analysis_date": "2026-03-21"
+    },
+    "social_dynamics": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/siyang/extracted/social_dynamics/v2/",
+      "analyzer_version": "Social Dynamics Dimension Analyzer v2",
+      "merged_from": "power_dimension_analyzer v1 + recognition_dimension_analyzer v1 + justice_dimension_analyzer v1",
+      "analysis_date": "2026-03-21"
+    },
+    "narrative": {
+      "version": "v5",
+      "path": "workspace/dimension_analysis/siyang/extracted/narrative/v5/",
+      "analyzer_version": "narrative-dimension v3.0",
+      "analysis_date": "2026-03-21"
+    },
+    "emotion": {
+      "version": "v3",
+      "path": "workspace/dimension_analysis/siyang/extracted/emotion/v3/",
+      "analyzer_version": "emotion-dimension v2",
+      "analysis_date": "2026-03-21"
+    },
+    "rhythm": {
+      "version": "v5",
+      "path": "workspace/dimension_analysis/siyang/extracted/rhythm/v5/",
+      "analyzer_version": "rhythm-dimension",
+      "analysis_date": "2026-03-22"
+    },
+    "style": {
+      "version": "v4",
+      "path": "workspace/dimension_analysis/siyang/extracted/style/v4/",
+      "analyzer_version": "style-dimension v2",
+      "analysis_date": "2026-03-21"
+    },
+    "archetypal_resonance": {
+      "version": "v3",
+      "path": "workspace/dimension_analysis/siyang/extracted/archetypal_resonance/v3/",
+      "analyzer_version": "Archetypal Resonance Dimension Analyzer v1",
+      "merged_from": "archetype_dimension_analyzer v1 + myth_dimension_analyzer v1 + ritual_dimension_analyzer v1",
+      "analysis_date": "2026-03-22"
+    }
+  },
+  "conflicts": {
+    "detected": false,
+    "notes": "9个维度之间无机制冲突。desire_instinct的性功能框架建立与reader_psychology的开篇注意力捕获机制协同增强（而非冲突）：两者均要求开篇第一段/前100字完成，且内容互补（一个建立生物本能框架，一个完成错配悖论激活）。social_dynamics的地位剥夺机制与emotion的净化时机机制时序对齐：地位剥夺积累期覆盖前40%，净化在3-5个积累节点后触发，无冲突。narrative的短节结构（200-400字）与rhythm的质变递进机制完全兼容。"
+  },
+  "structure": {
+    "part0_lines": "角色设定+关系设定+冲突设定，约70行",
+    "part1_lines": "生成规则，共23条规则，约770行",
+    "part2_lines": "检查清单，共30条检查点，约200行",
+    "total_estimated_lines": "约1500行"
+  },
+  "key_innovations_vs_v24": {
+    "1": "desire_instinct升级至v3：五机制完整提取（欲望流动+禁忌逾越+本能激活+感官呈现+强度累积），性功能框架完整表述保留",
+    "2": "reader_psychology升级至v4：7机制提取完整（注意力捕获+目的地预设+信息缺口+信息差+差异化维持+视角颠覆+注意力释放）",
+    "3": "archetypal_resonance升级至v3：新增三项被低估机制（辅助原型位移/英雄旅程双重反转奖赏/第二层社会剧道德满足感）",
+    "4": "四种性暗示压缩类型完整保留，禁止只用一种（per v2.2要求）",
+    "5": "性功能框架提取完整：\"以性吸引为种族本能的生物却拒绝配合\"完整表述，禁止降维为外貌描写",
+    "6": "第0部分核心设定中明确女主性别（女）和欲望对象A/B性别（男），来源narrative/layer3要求性别明确"
+  },
+  "change_summary": "v25基于9个最新维度版本整合。相比v24的主要升级：desire_instinct v3带来最完整的五机制提取（包含所有作品群的交叉验证数据），性功能框架建立获得最高优先级处理（生物本能冲突强度0.81）；reader_psychology v4带来7机制的完整规则体系；archetypal_resonance v3新增三层深化分析（辅助角色动态位移+双重反转奖赏+隐性社会剧道德满足感）。四种性暗示压缩类型完整保留。"
+}

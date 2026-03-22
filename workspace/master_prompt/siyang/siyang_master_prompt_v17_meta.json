@@ -1,0 +1,201 @@
+{
+  "version": "v17",
+  "work_id": "siyang",
+  "work_title": "如何饲养一只听话魅魔",
+  "created_at": "2026-03-19",
+  "agent": "master-prompt-integrator-v2.1",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "neural": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/neural/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三套身体反应词公式（A/B/C系）",
+        "间歇性强化结构（负向确认→微小反差→负向强化→意外失守）",
+        "奖励节点位置（1/3, 1/2, 2/3, 3/4, 结尾）",
+        "章节最后一句必须用身体词结尾"
+      ]
+    },
+    "narrative": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/narrative/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "情感投资沉没成本递增结构",
+        "镜像对比：珈刃作为对照组（200-300%差距）",
+        "蔡格尼克多线悬置（已解决:未解决 = 1:1到2:1）",
+        "制衡式闭环均衡结局",
+        "开篇前20字≥2个冲突点，≤150字完成第一场景"
+      ]
+    },
+    "style": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/style/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "奇幻外壳+现实内核（奇幻只做放大器/合法化）",
+        "匮乏性表达（用失去而非获得表达变化）",
+        "口嫌体正直双层语言机制",
+        "经济叙事精度（具体金额，读者月薪3-5倍）",
+        "对话标签五种类型混用规则",
+        "章节200-400字，结尾必须有钩子"
+      ]
+    },
+    "rhythm": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/rhythm/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "情绪曲线：中→波谷→上行→峰值→收束",
+        "峰终定律：峰值80-90%处，结尾平静温暖",
+        "高/中/低速区间40/45/15分布",
+        "闪回规则：≤150字，触发式，增加沉没成本信息",
+        "章节长度：标准200-300字，高潮≤400字，结尾≤200字"
+      ]
+    },
+    "emotion": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/emotion/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "延迟净化（70-85%处释放，积累强度≥9/10）",
+        "倒置同情：道德愤慨（而非嫉妒）驱动读者站廖书桐",
+        "回避→焦虑型依恋转变（维持纯度≥8/10到60%全文）",
+        "认知失调：客观行为事实型（卖房行为）优先于解释",
+        "牺牲可见性：被动发现型（廖书桐不主动表功）",
+        "崩溃必须有≥2个身体特征"
+      ]
+    },
+    "identity": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/identity/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "身份错位-延迟揭示结构（廖书桐误读珈岚身份的过程）",
+        "无意识泄露-裂缝机制（控制节奏：施压×2→泄露×1）",
+        "牺牲-不可知机制（廖书桐不主动让珈岚知道她的牺牲）",
+        "欲望三角中介机制（珈刃作为欲望竞争中介）"
+      ],
+      "note": "此维度文件可能参照不同故事版本，结构规则已提取并适配当前故事"
+    },
+    "drama": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/drama/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "前后台差距机制（珈岚前台=嫌弃，后台=依恋）",
+        "三阶段渐进崩溃：身体载体→行为载体→语言载体",
+        "契约书作为前台叙事终结器（触发自我揭示而非外部羞辱）",
+        "竞争者入场时机（全文1/2处后）",
+        "双崩溃镜像：珈岚（过度压抑）↔珈刃（过度暴露）"
+      ]
+    },
+    "power": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/power/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "权力基石：购买+契约=生死控制权",
+        "三层权力结构：制度权力（廖书桐）/实际嫌弃（珈岚）/真实情感权力（廖书桐不自知）",
+        "双胞胎制衡机制（完美替代者摧毁不可替代性）",
+        "纳什均衡结局：互相制衡才会变乖",
+        "廖书桐放弃契约书=获得真实权力"
+      ]
+    },
+    "recognition": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/recognition/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三重承认剥夺：爱的承认+团结承认+法律承认",
+        "对照组承认（珈刃的感激放大多巴胺）",
+        "撤退式承认斗争（放手触发反转，绕过回避型防御）",
+        "承认过度补偿：珈刃的讨好型病态依附",
+        "亲密观众效应（廖书桐独特性提升承认价值）"
+      ]
+    },
+    "desire": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/desire/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "双引擎欲望流动（珈岚线+珈刃线交替推进）",
+        "五层欲望同时激活：占有/被认可/拯救/对比嫉妒/窥探",
+        "微连接+硬切断节奏（给小满足，立刻打断更大问题）",
+        "三个BwO高点：生日求活/崩溃哭泣/讨好变偏执",
+        "双引擎交接时机：全文1/2处"
+      ]
+    },
+    "justice": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/justice/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "三层嵌套不公：制度不公+关系不公+存在不公",
+        "非暴力渐进型正义恢复（救助→放手→均衡，而非惩罚）",
+        "善良资本累积-兑现机制（每次善意行动读者都记录）",
+        "弱势者共情：廖书桐同情值计算",
+        "最终满足：善良资本兑现（不是打败珈岚）"
+      ]
+    },
+    "archetype": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/archetype/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "双阴影覆盖机制：珈岚（攻击性极）+珈刃（依赖性极）",
+        "阴影整合满足（取代打败：放手触发整合产生双重满足）",
+        "信息不对称原型共鸣（读者认知优势1/3前建立）",
+        "读者'终于'满足感的构建"
+      ]
+    },
+    "instinct": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/siyang/extracted/instinct/v1/",
+      "layers_used": ["layer3", "layer2"],
+      "key_contributions": [
+        "五个核心身体载体：契约书/绳/咬痕/尾巴/气味",
+        "生物形式冲突（珈岚应服从→主动拒绝；珈刃应服从→偏执服从）",
+        "地位倒错激活（廖书桐有制度权力但被实际嫌弃）",
+        "话语-身体场域绑定：权力关系×0.4+社会规范×0.3+身体政治×0.2+知识体系×0.1=0.85",
+        "性张力公式：生物冲突强度×感官呈现强度（全文均值0.36，峰值0.64）"
+      ]
+    }
+  },
+  "structure": {
+    "part0_lines_estimated": 95,
+    "part1_lines_estimated": 280,
+    "part2_lines_estimated": 95,
+    "total_lines_estimated": 470,
+    "total_within_1500_limit": true
+  },
+  "conflicts": {
+    "detected": false,
+    "notes": "所有13个维度在核心机制上协调一致：均支持'放手触发崩溃'的核心动力机制；rhythm与emotion在节奏上一致（延迟净化与情绪曲线峰值位置吻合）；neural与narrative的奖励节点位置一致",
+    "meta_integrator_called": false
+  },
+  "key_characters": {
+    "protagonist": {
+      "name": "廖书桐",
+      "gender": "female",
+      "role": "第一人称叙述者，购买者，善意付出者"
+    },
+    "character_a": {
+      "name": "珈岚",
+      "gender": "male",
+      "role": "攻击性阴影，双胞胎哥哥，被购买者，回避型依恋"
+    },
+    "character_b": {
+      "name": "珈刃",
+      "gender": "male",
+      "role": "依赖性阴影，双胞胎弟弟，被救助者，讨好→偏执轨迹"
+    }
+  },
+  "core_resolution": "互相制衡才会变乖（纳什均衡型结局，非惩罚型）",
+  "previous_version": "v16",
+  "next_actions": [
+    "使用此主提示词调用chapter-generator生成草稿",
+    "建议work_id: siyang, draft_version: v19"
+  ]
+}

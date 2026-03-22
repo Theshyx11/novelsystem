@@ -19,7 +19,7 @@ description: Use when user says "执行维度分析" - orchestrates the full dim
 
 1. 询问用户：
    - 要分析哪个对标作品（work_id）
-   - 选择分析模式：`[1] 标准模式`（Tier 1 + Tier 2 + Tier 2.5，约13维度） / `[2] 深度模式`（全部19维度）
+   - 选择分析模式：`[1] 标准模式`（Tier 1 + Tier 2，约11维度） / `[2] 深度模式`（全部14维度，含Tier 3）
 2. 可选参数（不主动询问，用户提到时接受）：
    - `extra_dimensions`：额外指定维度
    - `exclude_dimensions`：排除维度
@@ -67,7 +67,7 @@ Task(
 同时发起3个Task（后台运行）：
 
 ```
-Task(subagent_type="Neural Dimension Analyzer", description="神经维度分析{work_id}",
+Task(subagent_type="reader-psychology-dimension", description="读者心理维度分析{work_id}",
      prompt="分析 {work_id}，读取 workspace/reference_works/ 下对应文件，保存到 workspace/dimension_analysis/{work_id}/",
      run_in_background=true)
 Task(subagent_type="Narrative Dimension Analyzer", description="叙事维度分析{work_id}",
@@ -99,37 +99,31 @@ Task(subagent_type="Emotion Dimension Analyzer", description="情感维度分析
 
 | 维度ID | subagent_type |
 |:---|:---|
-| power_dimension | power-dimension |
-| recognition_dimension | recognition-dimension |
-| identity_dimension | identity-dimension |
-| justice_dimension | justice-dimension |
-| drama_dimension | drama-dimension |
-| desire_dimension | desire-dimension |
-| archetype_dimension | archetype-dimension |
-| ritual_dimension | ritual-dimension |
+| performance_identity_dimension | performance-identity-dimension |
+| social_dynamics_dimension | social-dynamics-dimension |
+| desire_instinct_dimension | desire-instinct-dimension |
+| archetypal_resonance_dimension | archetypal-resonance-dimension |
 
-示例（假设选中6个Tier 2维度）：
+示例（假设选中4个Tier 2维度）：
 
 **批次3a（前3个）**：
 ```
-Task(subagent_type="power-dimension", ..., run_in_background=true)
-Task(subagent_type="recognition-dimension", ..., run_in_background=true)
-Task(subagent_type="identity-dimension", ..., run_in_background=true)
+Task(subagent_type="social-dynamics-dimension", ..., run_in_background=true)
+Task(subagent_type="performance-identity-dimension", ..., run_in_background=true)
+Task(subagent_type="desire-instinct-dimension", ..., run_in_background=true)
 ```
 
 等待批次3a完成后，继续批次3b
 
-**批次3b（后3个）**：
+**批次3b（后1个）**：
 ```
-Task(subagent_type="justice-dimension", ..., run_in_background=true)
-Task(subagent_type="drama-dimension", ..., run_in_background=true)
-Task(subagent_type="desire-dimension", ..., run_in_background=true)
+Task(subagent_type="archetypal-resonance-dimension", ..., run_in_background=true)
 ```
 
-**批次4：Tier 2.5本能维度**（跨游戏通用，标准模式也调用）：
+**批次4：Tier 2 合并维度**（如被选中）：
 
 ```
-Task(subagent_type="instinct-dimension", description="本能维度分析{work_id}", prompt="...", run_in_background=true)
+Task(subagent_type="archetypal-resonance-dimension", description="原型共鸣维度分析{work_id}", prompt="...", run_in_background=true)
 ```
 
 **批次5：Tier 3情境维度（仅深度模式，每批最多3个）**
@@ -137,10 +131,8 @@ Task(subagent_type="instinct-dimension", description="本能维度分析{work_id
 | 维度ID | subagent_type |
 |:---|:---|
 | space_dimension | space-dimension |
-| time_dimension | time-dimension |
 | body_dimension | body-dimension |
 | game_dimension | game-dimension |
-| myth_dimension | myth-dimension |
 
 按3个一批分批调用（与批次3相同策略）。
 
