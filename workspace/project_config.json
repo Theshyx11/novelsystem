@@ -1,0 +1,54 @@
+{
+  "project_name": "网文创作工程",
+  "created_at": "2026-01-14",
+  "updated_at": "2026-03-21",
+  "dimension_order": [
+    "reader_psychology",
+    "narrative",
+    "style",
+    "rhythm",
+    "emotion",
+    "performance_identity",
+    "social_dynamics",
+    "desire_instinct",
+    "archetypal_resonance",
+    "space",
+    "body",
+    "game"
+  ],
+  "dimension_merge_history": {
+    "2026-03-21": {
+      "reader_psychology": "合并自 attention_flow + neural",
+      "desire_instinct": "合并自 desire + instinct",
+      "archetypal_resonance": "合并自 archetype + myth + ritual",
+      "social_dynamics": "合并自 power + recognition + justice",
+      "performance_identity": "合并自 drama + identity"
+    }
+  },
+  "reference_works": [
+    {
+      "work_id": "flower_beginning",
+      "work_name": "一束花的开始",
+      "file_path": "reference_works/一束花的开始.docx",
+      "genre": "都市穿书/甜虐",
+      "added_at": "2026-01-14",
+      "status": "completed"
+    },
+    {
+      "work_id": "micang",
+      "work_name": "我们的迷藏",
+      "file_path": "reference_works/我们的迷藏.txt",
+      "genre": "都市言情",
+      "added_at": "2026-02-10",
+      "status": "initialized"
+    },
+    {
+      "work_id": "siyang",
+      "work_name": "如何饲养一只听话魅魔",
+      "file_path": "reference_works/如何饲养一只听话魅魔.txt",
+      "genre": "现代奇幻/魅魔饲养",
+      "added_at": "2026-03-12",
+      "status": "initialized"
+    }
+  ]
+}

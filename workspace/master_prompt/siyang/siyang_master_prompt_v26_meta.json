@@ -1,0 +1,19 @@
+{
+  "version": "v26",
+  "work_id": "siyang",
+  "created_at": "2026-03-22",
+  "integrator_version": "master-prompt-integrator-v2.4",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "desire_instinct": "v3",
+    "reader_psychology": "v4",
+    "performance_identity": "v2",
+    "social_dynamics": "v2",
+    "narrative": "v5",
+    "emotion": "v3",
+    "rhythm": "v5",
+    "style": "v4",
+    "archetypal_resonance": "v3"
+  },
+  "change_summary": "v26 相比 v25 的主要变更：1. narrative 维度新增'场景作为空间锚点机制'（机制12），解决导语场景跳跃和对话指代混乱问题；2. reader_psychology 维度精确化'显性预设'规则，明确投放高光瞬间而非困惑；3. 新增'信息差合理性验证'规则，确保角色知道某事的前提是有渠道知道"
+}

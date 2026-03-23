@@ -1,0 +1,66 @@
+{
+  "version": "v1",
+  "work_id": "bilibili_titles",
+  "created_at": "2026-03-22",
+  "content_type": "title_generation",
+  "target_platform": "bilibili",
+  "language_game_type": "逆袭游戏 + 权力翻转游戏",
+  "dimensions": {
+    "wittgenstein": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/wittgenstein_dimension_selection_v1_20260322.md"
+    },
+    "narrative": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/narrative_dimension_v1_20260322.md"
+    },
+    "style": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/style_dimension_v1_20260322.md"
+    },
+    "reader_psychology": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/reader_psychology_dimension_v1_20260322.md"
+    },
+    "social_dynamics": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/social_dynamics_dimension_v1_20260322.md"
+    },
+    "performance_identity": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/performance_identity_dimension_v1_20260322.md"
+    },
+    "desire_instinct": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/desire_instinct_dimension_v1_20260322.md"
+    },
+    "archetypal_resonance": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/archetypal_resonance_dimension_v1_20260322.md"
+    },
+    "emotion": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/emotion_dimension_v1_20260322.md"
+    },
+    "rhythm": {
+      "version": "v1",
+      "date": "2026-03-22",
+      "path": "workspace/dimension_analysis/bilibili_titles/rhythm_dimension_v1_20260322.md"
+    }
+  },
+  "conflicts": {},
+  "integration_method": "manual_extraction",
+  "total_lines": 1200,
+  "formula_count": 5,
+  "target_audience": "有性功能焦虑的男性",
+  "core_mechanism": "绝望起点 → 方法悬念 → 她的反应（支配感）"
+}
