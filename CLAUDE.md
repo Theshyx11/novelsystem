@@ -35,6 +35,7 @@ webnovel_agent_system/
 │   │   ├── master-prompt-integrator-v2.md # 主提示词整合器v2
 │   │   ├── chapter-generator.md       # 章节生成师
 │   │   ├── novel-generator.md         # 完整小说生成师
+│   │   ├── quality-checker.md         # 质检师（生成后定点修复）
 │   │   │   # === 迭代层 ===
 │   │   ├── diagnostic-agent.md        # 诊断师（哲学溯源）
 │   │   ├── philosopher-agent.md       # 哲学家（苏格拉底式质疑）
@@ -358,6 +359,7 @@ webnovel_agent_system/
 | `generation_layer/meta_integrator` | `/meta-integrator` | `.claude/agents/meta-integrator.md` |
 | `generation_layer/chapter_generator` | `/chapter-generator` | `.claude/agents/chapter-generator.md` |
 | `generation_layer/novel_generator` | `/novel-generator` | `.claude/agents/novel-generator.md` |
+| `generation_layer/quality_checker` | `/quality-checker` | `.claude/agents/quality-checker.md` |
 
 #### 迭代层
 
@@ -432,6 +434,7 @@ webnovel_agent_system/
 | 11 | 保存对话摘要 | `保存对话` / `/session-summary` | 保存对话到conversations目录 | `.claude/skills/session-summary/` |
 | 12 | 收录灵感 | `收录灵感` | 收录灵感素材并提取技法 | `.claude/skills/inspiration-analyzer/` |
 | 13 | 平台数据迭代 | `平台数据迭代` | 基于平台数据驱动的迭代入口 | `.claude/skills/platform-triage/` + `.claude/skills/content-diagnostician/` |
+| 14 | 打磨章节 | `打磨章节` / `/polish-chapter` | 诊断章节结构问题 + 生成导语替代方案（quality-checker 跑完后手动触发） | `.claude/skills/polish-chapter/` |
 
 **注意事项**：
 - "内置流程"表示操作步骤直接在本文档中（历史遗留，未来可能迁移到独立Skill）
@@ -605,6 +608,7 @@ webnovel_agent_system/
 | 主提示词整合 | 通过 Skill `integrating-master-prompt` 触发（两阶段智能整合） | 直接读取报告并整合 |
 | 章节生成 | `chapter-generator` | 直接在主会话写小说内容 |
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
+| 生成后质检修复 | `quality-checker` | 读取检查清单，定点修复问题句 |
 | 对比分析 | `diagnostic-agent` | 直接对比草稿和原作 |
 | 定责分析 | `philosopher-agent` | 直接分析问题归因 |
 | 迭代优化 | `architect-agent` | 直接修改Agent提示词 |
