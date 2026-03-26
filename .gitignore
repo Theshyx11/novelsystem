@@ -47,3 +47,7 @@ env/
 # 临时文件
 *.tmp
 *.temp
+
+# 投稿系统敏感配置（含邮箱密码）
+tools/submission/config.json
+tools/submission/history.json

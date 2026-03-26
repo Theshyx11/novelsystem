@@ -1,0 +1,8 @@
+{editor_name}编辑您好：
+
+冒昧打扰，我是{sender_name}，附件是我的稿件《{manuscript_title}》，字数约{word_count}字，类型为{genre}。
+
+烦请查收，期待您的回复。
+
+祝好
+{sender_name}
