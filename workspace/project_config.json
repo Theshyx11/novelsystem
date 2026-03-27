@@ -49,6 +49,14 @@
       "genre": "现代奇幻/魅魔饲养",
       "added_at": "2026-03-12",
       "status": "initialized"
+    },
+    {
+      "work_id": "22",
+      "work_name": "22",
+      "file_path": "reference_works/22.txt",
+      "genre": "都市言情/双胞胎替身/禁忌",
+      "added_at": "2026-03-26",
+      "status": "initialized"
     }
   ]
 }

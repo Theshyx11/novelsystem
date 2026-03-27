@@ -1,0 +1,43 @@
+{
+  "version": "v2",
+  "work_id": "22",
+  "created_at": "2026-03-27",
+  "integrator_version": "master-prompt-integrator-v2.3",
+  "spec_version": "v3.0",
+  "dimensions": {
+    "performance_identity": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/22/extracted/performance_identity/v2/"
+    },
+    "social_dynamics": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/22/extracted/social_dynamics/v2/"
+    },
+    "archetypal_resonance": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/22/extracted/archetypal_resonance/v2/"
+    },
+    "desire_instinct": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/22/extracted/desire_instinct/v2/"
+    },
+    "rhythm": {
+      "version": "v2",
+      "path": "workspace/dimension_analysis/22/extracted/rhythm/v2/"
+    },
+    "style": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/22/extracted/style/v1/"
+    },
+    "narrative": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/22/extracted/narrative/v1/"
+    },
+    "emotion": {
+      "version": "v1",
+      "path": "workspace/dimension_analysis/22/extracted/emotion/v1/"
+    }
+  },
+  "conflicts": {},
+  "change_summary": "v2从v1全量重新整合。所有维度升级至v2（performance_identity/social_dynamics/archetypal_resonance/desire_instinct/rhythm已修复，零具体内容）。主提示词严格控制在1200行以内，检查清单单独输出为22_checklist_v2.md。核心改进：第0部分明确性别/角色/关系/冲突；每条规则包含原理层（为什么）+规则层（怎么做）；严格去重，多维度同一机制只保留一次；禁止引用对标作品角色名/情节/原文词汇。"
+}

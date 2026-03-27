@@ -1,0 +1,17 @@
+{
+  "version": "v1",
+  "work_id": "22",
+  "created_at": "2026-03-26",
+  "dimensions": {
+    "style": {"version": "v1", "path": "extracted/style/v1/"},
+    "narrative": {"version": "v1", "path": "extracted/narrative/v1/"},
+    "rhythm": {"version": "v1", "path": "extracted/rhythm/v1/"},
+    "emotion": {"version": "v1", "path": "extracted/emotion/v1/"},
+    "performance_identity": {"version": "v1", "path": "extracted/performance_identity/v1/"},
+    "social_dynamics": {"version": "v1", "path": "extracted/social_dynamics/v1/"},
+    "desire_instinct": {"version": "v1", "path": "extracted/desire_instinct/v1/"},
+    "archetypal_resonance": {"version": "v1", "path": "extracted/archetypal_resonance/v1/"}
+  },
+  "conflicts": {},
+  "note": "reader_psychology维度层级文件缺失，待补充"
+}

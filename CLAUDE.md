@@ -35,6 +35,7 @@ webnovel_agent_system/
 │   │   ├── master-prompt-integrator-v2.md # 主提示词整合器v2
 │   │   ├── chapter-generator.md       # 章节生成师
 │   │   ├── novel-generator.md         # 完整小说生成师
+│   │   ├── story-seed-generator.md    # 故事设定生成器（推导具体故事设定，供chapter/novel-generator共享）
 │   │   ├── quality-checker.md         # 质检师（生成后定点修复）
 │   │   │   # === 迭代层 ===
 │   │   ├── diagnostic-agent.md        # 诊断师（哲学溯源）
@@ -359,6 +360,7 @@ webnovel_agent_system/
 | `generation_layer/meta_integrator` | `/meta-integrator` | `.claude/agents/meta-integrator.md` |
 | `generation_layer/chapter_generator` | `/chapter-generator` | `.claude/agents/chapter-generator.md` |
 | `generation_layer/novel_generator` | `/novel-generator` | `.claude/agents/novel-generator.md` |
+| `generation_layer/story_seed_generator` | `/story-seed-generator` | `.claude/agents/story-seed-generator.md` |
 | `generation_layer/quality_checker` | `/quality-checker` | `.claude/agents/quality-checker.md` |
 
 #### 迭代层
@@ -606,6 +608,7 @@ webnovel_agent_system/
 | Tier2维度分析 | `performance-identity-dimension`, `social-dynamics-dimension`, `desire-instinct-dimension`, `archetypal-resonance-dimension` | 直接读取作品分析 |
 | Tier3维度分析 | `space-dimension`, `body-dimension`, `game-dimension` | 直接读取作品分析 |
 | 主提示词整合 | 通过 Skill `integrating-master-prompt` 触发（两阶段智能整合） | 直接读取报告并整合 |
+| 故事设定生成 | `story-seed-generator` | 直接在主会话推导故事设定 |
 | 章节生成 | `chapter-generator` | 直接在主会话写小说内容 |
 | 完整小说生成 | `novel-generator` | 直接在主会话写长篇内容 |
 | 生成后质检修复 | `quality-checker` | 读取检查清单，定点修复问题句 |
