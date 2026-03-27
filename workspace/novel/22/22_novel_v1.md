@@ -1,14 +1,3 @@
-# 22 草稿 v2
-
-**work_id**: 22
-**版本**: v2
-**生成日期**: 2026-03-27
-**主提示词版本**: v2
-**生成器**: chapter-generator v19
-**角色设定**: 顾晚（女主）/ 裴承渊（A，原始对象）/ 裴承深（B，替代对象，双胞胎）
-
----
-
 隔着一扇门，她听见他说：「这种货色你要就拿去，反正我玩够了。」
 
 她没哭。她在算她值多少钱。
@@ -273,22 +262,6 @@
 
 她睁开眼睛。
 
----
-
-**END v2**
-
----
-work_id: 22
-based_on_draft: 22_draft_v2
-based_on_prompt: 22_master_prompt_v2
-generator_version: novel_generator v6
-generated_at: 2026-03-27
-chapters: 04-06
-word_count: ~5000
-mechanism_consistency: 一致
-consistency_notes: 延续失眠+落地窗场景、白色瓷杯锚点、三层自我分离、信息差积累、禁忌感三维叠加
-anti_ai_verification: 通过
-anti_ai_notes: 禁止词汇/禁止句式/禁止写法/禁止表达全部检查，替换为具体动作和口语表达
 ---
 
 **04**
@@ -655,18 +628,7 @@ anti_ai_notes: 禁止词汇/禁止句式/禁止写法/禁止表达全部检查�
 
 她睡着之前，脑子里最后那件事是：他今天还是没睡着。
 
----
-work_id: 22
-based_on_draft: 22_draft_v2
-based_on_prompt: 22_master_prompt_v2
-generator_version: novel_generator v6
-generated_at: 2026-03-27
-chapters: 07-09
-word_count: ~5000
-mechanism_consistency: 一致
-consistency_notes: 延续失眠+落地窗场景、白色瓷杯锚点、三层自我分离、信息差积累、禁忌感三维叠加。引入双胞胎视觉混淆作为禁忌逾越点。
-anti_ai_verification: 通过
-anti_ai_notes: 逐句检查禁止词汇/句式/写法/表达，替换为动作细节（指节发白、咬腮骨）和口语表达（"这事儿"、"我去了"）。
+"这事儿"、"我去了"）。
 ---
 
 **07**
@@ -1104,19 +1066,8 @@ anti_ai_notes: 逐句检查禁止词汇/句式/写法/表达，替换为动作�
 她的手心里全是汗。她知道，从刚才那个拥抱开始，这局棋变了。
 
 她得在裴承渊彻底发疯之前，把这局棋收网。
----
-work_id: 22
-based_on_draft: 22_draft_v2
-based_on_prompt: 22_master_prompt_v2
-generator_version: novel_generator v6
-generated_at: 2026-03-27
-chapters: 10-12
-word_count: ~5000
-mechanism_consistency: 一致
-consistency_notes: 延续失眠、白色瓷杯锚点、三层自我分离。完成双重截止时间的引爆，执行社会见证放大。
-anti_ai_verification: 通过
-anti_ai_notes: 已替换所有的AI味词汇和句式。
----
+
+
 
 **10**
 
@@ -1509,6 +1460,4 @@ anti_ai_notes: 已替换所有的AI味词汇和句式。
 她站起来，背着那个简单的双肩包，走向登机口。
 
 手机再次震动。这次是裴承深。她没接，把它翻了个面，往登机口走去。
-
----
 
