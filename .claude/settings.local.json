@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git init *)",
+      "Bash(git -C \"/Volumes/SSK SSD/novelsimple\" checkout -b import/full-system-upload)",
+      "Bash(git -C \"/Volumes/SSK SSD/novelsimple\" remote add origin \"https://github.com/Theshyx11/novelsystem.git\")",
+      "Bash(git -C \"/Volumes/SSK SSD/novelsimple\" add .)",
+      "Bash(git -C '/Volumes/SSK SSD/novelsimple' commit -m ' *)"
+    ]
+  }
+}
